@@ -4,11 +4,12 @@
  *
  *  - Hover over a book (web) or tap it (phone) and it slides out of the row,
  *    and the panel at the bottom shows its title and the hook you kept.
- *  - The panel's × puts it back.
+ *  - To put it back: tap it again (touch screens), the panel's ×, or swipe
+ *    the panel down.
  *  - From the panel: read the passage, or remove it (Saved and Liked only).
  */
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BookDetail } from '@/components/library/BookDetail';
@@ -42,13 +43,20 @@ export default function LibraryScreen() {
   const wood = WOOD[mode];
   const pad = { paddingLeft: insets.left + 18, paddingRight: insets.right + 18 };
 
-  // Tap or click: pull the book out. (Not a toggle: with a mouse, hovering
-  // has already pulled it out, and the click would push it straight back.)
-  const onPress = (bookId: number) => setOutId(bookId);
-  // Hover (web): pull the book out and leave it out, so you can move the
-  // mouse down to the panel without it disappearing.
+  // Hover (web, mouse only): pull the book out and leave it out, so you can
+  // move the mouse down to the panel without it disappearing.
+  const hovered = useRef<number | null>(null); // the book under the mouse, if any
   const onHover = (bookId: number | null) => {
+    hovered.current = bookId;
     if (bookId !== null) setOutId(bookId);
+  };
+  // Tap: pull the book out, or put it back if it's already out. A mouse click
+  // on the book under the pointer only keeps it out: hovering already pulled
+  // it out, and toggling would push it straight back in. Touch screens never
+  // hover, so for them a second tap puts the book back.
+  const onPress = (bookId: number) => {
+    const underMouse = hovered.current === bookId;
+    setOutId((id) => (id === bookId && !underMouse ? null : bookId));
   };
 
   const remove = (passageId: string) => {

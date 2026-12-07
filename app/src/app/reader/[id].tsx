@@ -7,7 +7,7 @@
  * and the reader's Text size / Font settings, and records reading: a passage
  * counts as read (a page toward the daily goal, and Bookshelf progress) once
  * you've scrolled 70% of the way through it. Reading every page to the end
- * puts it on the "Completed reading" shelf.
+ * puts it on the Bookshelf's "Read" shelf.
  */
 import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -56,7 +56,7 @@ export default function ReaderScreen() {
         markRead(passage.book_id, partId);
       }
     }
-    // Every page of this reading done: it goes on the "Completed reading" shelf.
+    // Every page of this reading done: it goes on the Bookshelf's "Read" shelf.
     const parts = passageWithContinuation(passage);
     if (parts.every((part) => marked.current.has(part.id))) markFinished(passage.id);
   };

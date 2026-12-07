@@ -1,6 +1,6 @@
 /**
  * The Bookshelf overview. Three sections, in this order:
- *   Completed reading · Saved · Liked
+ *   Read · Saved · Liked
  * Each shows its 4 most recent books as compact rows. "Open shelf" (or
  * tapping a row) opens that section as a library bookcase (shelf/[kind].tsx).
  */

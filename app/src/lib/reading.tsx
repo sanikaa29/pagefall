@@ -7,7 +7,7 @@
  *  - Progress per book, for books opened with "Continue reading": which of
  *    the book's passages in our sample you've read.
  *  - Completed readings: passages you opened in the reader and read to the
- *    end (through every continuation page). The Bookshelf lists these.
+ *    end (through every continuation page). The Bookshelf's "Read" shelf.
  *
  * The streak is the number of days in a row you hit your daily goal, ending
  * today (or yesterday, if today's goal isn't reached yet).
