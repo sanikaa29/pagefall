@@ -49,6 +49,16 @@ QUOTES = "\"“‘'"
 CARD_MIN_WORDS = 100  # card_text window size
 CARD_MAX_WORDS = 160
 
+# The smallest card we design for: an iPhone SE (375x667) at the app's 14 px
+# minimum Medium text size. Measured in the web build: the text box is 283 px
+# wide and 403 px tall; Literata at 14 px averages ~6.6 px per character and
+# lines are 22 px apart: about 43 characters per line, 18 lines. We plan for
+# 41 x 17, a small safety margin (real word-wrap is less tidy than our
+# estimate), which also covers slightly smaller Android phones (360x640).
+SE_CHARS_PER_LINE = 41
+SE_LINES = 17
+SE_TARGET_WORDS = 90  # a card showing fewer words than this is too thin to hook
+
 
 def sentences(text: str) -> list[str]:
     """Rough sentence split on . ! ? followed by a space."""
@@ -83,8 +93,10 @@ def split_sentences(paragraph: str) -> list[str]:
 
 
 def is_complete(sentence: str) -> bool:
-    """Ends like a finished sentence (a paragraph can end on "—" in dialogue)."""
-    return bool(re.search(r"([.!?]|—|--)[\"”’')\]]*$", sentence))
+    """Ends like a finished sentence: . ! ? (plus closing quotes), or a broken-off
+    line of dialogue ("I thought you—”). A dash outside quotes ("he cried out--")
+    introduces speech, so it doesn't count."""
+    return bool(re.search(r"([.!?][\"”’')\]]*|(—|--)[\"”’]+)$", sentence))
 
 
 def suspense(sentence: str, is_dialogue: bool) -> float:
@@ -100,14 +112,56 @@ def suspense(sentence: str, is_dialogue: bool) -> float:
     return 0.6 if is_dialogue else 0.0
 
 
+def lines_needed(paragraph: str) -> int:
+    """How many lines a paragraph takes on the SE card (greedy word wrap).
+
+    This is where short dialogue lines cost space: "Hark!" alone still takes
+    a whole line.
+    """
+    lines, used = 1, 0
+    for word in paragraph.split():
+        if used and used + 1 + len(word) > SE_CHARS_PER_LINE:
+            lines, used = lines + 1, len(word)
+        else:
+            used += (1 if used else 0) + len(word)
+    return lines
+
+
+def se_words(units: list[tuple[int, str]], opening: bool) -> int:
+    """How many words of this window an iPhone SE card would show at 14 px.
+
+    Mirrors the app's FittedProse: if the window needs more than SE_LINES
+    lines, whole sentences are dropped (from the start, or from the end for an
+    opening passage) until it fits. One very long sentence is expensive here:
+    it can only be kept or dropped whole.
+    """
+    window = list(units)
+    while window:
+        paragraphs: dict[int, str] = {}
+        for p_index, sentence in window:
+            paragraphs[p_index] = (paragraphs[p_index] + " " + sentence) if p_index in paragraphs else sentence
+        if sum(lines_needed(p) for p in paragraphs.values()) <= SE_LINES:
+            return sum(len(sentence.split()) for _, sentence in window)
+        window = window[:-1] if opening else window[1:]
+    return 0
+
+
 def card_window(text: str, opening: bool) -> str:
     """The best CARD_MIN_WORDS-CARD_MAX_WORDS window of full sentences.
 
     Every run of whole sentences in that size range is a candidate. Each one is
-    scored by how suspenseful its last sentence is, with small bonuses for
-    starting at the beginning of a paragraph (cleaner to read cold) and for
-    being longer. A book's opening passage always starts at its first
-    sentence, because first lines are famous hooks.
+    scored on:
+      - Small screens: how many words an iPhone SE card would still show
+        (se_words). Windows that keep SE_TARGET_WORDS or more get a bonus big
+        enough to beat any window that doesn't, so they always win when one
+        exists; among the rest, more visible words is better. This is what
+        penalises runs of short dialogue lines and very long sentences.
+      - The cliffhanger: how suspenseful the last sentence is (the SE card
+        keeps the ending, so this still shows on small phones).
+      - Small bonuses for starting at the beginning of a paragraph (cleaner
+        to read cold) and for being longer (big phones show it all).
+    A book's opening passage always starts at its first sentence, because
+    first lines are famous hooks.
     Paragraph breaks inside the window are kept.
     """
     # Every sentence, with the paragraph it belongs to.
@@ -132,7 +186,14 @@ def card_window(text: str, opening: bool) -> str:
             paragraph_start = i == 0 or units[i - 1][0] != units[i][0]
             # Dialogue: the sentence has a quote mark, or its paragraph opens with one.
             dialogue = paragraphs[p_index].lstrip()[:1] in QUOTES or any(q in last for q in "\"“”")
-            score = 2 * suspense(last, dialogue) + 0.5 * paragraph_start + 0.5 * total / CARD_MAX_WORDS
+            on_se = se_words(units[i: j + 1], opening)
+            score = (
+                3.0 * (on_se >= SE_TARGET_WORDS)              # fits a small phone well: always preferred
+                + 1.0 * min(on_se, SE_TARGET_WORDS) / SE_TARGET_WORDS  # otherwise, the closer the better
+                + 2.0 * suspense(last, dialogue)              # cliffhanger ending
+                + 0.5 * paragraph_start
+                + 0.5 * total / CARD_MAX_WORDS
+            )
             if score > best_score:
                 best, best_score = (i, j), score
     if best is None and opening:
@@ -248,6 +309,14 @@ def main() -> None:
     lengths = sorted(len(p["card_text"].split()) for p in fitted)
     print(f"card_text: {len(fitted)}/{len(cards)} cards fitted to {CARD_MIN_WORDS}-{CARD_MAX_WORDS} words "
           f"(median {lengths[len(lengths) // 2]}), {len(cliff)} end on a suspenseful line")
+    # Predicted words on an iPhone SE card at 14 px, using the same model as the scoring.
+    def predicted(p: dict) -> int:
+        paras = [x for x in p["card_text"].split("\n\n") if x.strip()]
+        keeps_start = p["position"] == 0 and p["text"].startswith(p["card_text"][:40])  # as the app decides
+        return se_words([(k, s) for k, para in enumerate(paras) for s in split_sentences(para)], keeps_start)
+    se = sorted(predicted(p) for p in cards)
+    print(f"predicted on iPhone SE at 14 px: median {se[len(se) // 2]} words, lowest {se[0]}, "
+          f"{sum(w >= SE_TARGET_WORDS for w in se)}/{len(se)} cards at {SE_TARGET_WORDS}+")
     if size > MAX_BYTES:
         raise SystemExit(f"Too big: {size:,} bytes (limit {MAX_BYTES:,}). Lower HOOKS_PER_BOOK.")
 

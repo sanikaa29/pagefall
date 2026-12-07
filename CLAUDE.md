@@ -70,9 +70,14 @@ from reading signals (dwell time, quick skips, saves, continues).
      today's goal + flame + streak days (days in a row the goal was met); a pulse, sparks and a short
      toast when the goal is hit.
    - Cliffhanger cards: `make_feed_sample.py` adds `card_text` to each hook, the best 100-160 word
-     window of full sentences, preferring a suspenseful last sentence (rule-based for now). The card's
-     `FittedProse` drops whole sentences if it still doesn't fit (from the start, or from the end
-     for a book's opening passage), so cards never show "…". The reader shows the full passage.
+     window of full sentences. Scoring: windows an iPhone SE card shows 90+ words of at 14 px always
+     win (`se_words` simulates word-wrap + sentence dropping on a 41-char x 17-line card, so short
+     dialogue lines and very long sentences cost space), then a suspenseful last sentence
+     (rule-based for now), then paragraph start and length. The card's
+     `FittedProse` first shrinks the font if the card would show < ~90 words (never below the
+     Text size's floor in `MIN_CARD_SIZE`: S 12.5, M 14, L 15.5, XL 17 px), then drops as few whole
+     sentences as fit (from the start, or from the end for a book's opening passage, never after
+     "…he said:"), so cards never show "…". Small phones get tighter padding and no chapter line. The reader shows the full passage.
 4. **Supabase:** store passages, users, and reading events; save the taste profile, settings,
    Bookshelf and reading progress per user (swap the body of `lib/storage.ts`).
 5. **AI layer:** local embeddings for every passage; LLM hook score + spoiler check + one-line setup

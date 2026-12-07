@@ -14,6 +14,13 @@ import { KEYS, usePersistedState } from './storage';
 export const TEXT_SIZES = { S: 0.88, M: 1, L: 1.14, XL: 1.3 } as const; // multiplier on the base size
 export type TextSize = keyof typeof TEXT_SIZES;
 
+/**
+ * The smallest a feed card may shrink its text to, per Text size setting (px).
+ * Cards shrink a little on small screens to fit more of the passage, but never
+ * below this, so the size you picked still means something.
+ */
+export const MIN_CARD_SIZE: Record<TextSize, number> = { S: 12.5, M: 14, L: 15.5, XL: 17 };
+
 export type ProseFont = 'literata' | 'atkinson' | 'sans';
 export type NightSetting = 'off' | 'on' | 'auto';
 export type Mode = 'light' | 'dark' | 'night';
