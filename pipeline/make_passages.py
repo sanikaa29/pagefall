@@ -342,7 +342,7 @@ def tidy_hint(hint: str) -> str:
     if hint.isupper():
         # Title-case words but keep Roman numerals like IV in capitals.
         # Title-case each word but keep Roman numerals like XXXVIII in capitals.
-        hint = re.sub(r"[A-Za-z']+", lambda m: m[0] if re.fullmatch(r"[IVXLC]+", m[0]) else m[0].capitalize(), hint)
+        hint = re.sub(r"[A-Za-z'’]+", lambda m: m[0] if re.fullmatch(r"[IVXLC]+", m[0]) else m[0].capitalize(), hint)
     return hint
 
 
