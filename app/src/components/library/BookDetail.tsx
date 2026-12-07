@@ -6,20 +6,23 @@
  *
  * It's pinned to the bottom of the screen rather than placed next to the
  * book, so the shelves never jump around while you move between books.
+ * Swipe it down (or tap ×) to close it.
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, PanResponder, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { getBook } from '@/lib/data';
 import { useReading } from '@/lib/reading';
 import type { ShelfBook } from '@/lib/shelf';
 import { FONTS, type Palette } from '@/lib/theme';
 
+const CLOSE_DISTANCE = 80; // drag down this far (or flick) to close
+
 type Props = {
   book: ShelfBook;
   c: Palette;
   onRead: (passageId: string) => void;
-  onRemove?: (passageId: string) => void; // missing on "Completed reading"
+  onRemove?: (passageId: string) => void; // missing on the "Read" shelf
   onClose: () => void;
   bottomInset: number;
 };
@@ -32,8 +35,36 @@ export function BookDetail({ book, c, onRead, onRemove, onClose, bottomInset }: 
   const passage = book.passages[i];
   const colour = c.genre[info.genre];
 
+  // Swipe down to close: the panel follows your finger down (never up). Let
+  // go far enough, or flick, and it slides away; otherwise it springs back.
+  const [drag] = useState(() => new Animated.Value(0));
+  const [pan] = useState(() =>
+    PanResponder.create({
+      // Only take over for a mostly-vertical downward drag, so taps on the
+      // buttons and sideways moves still work.
+      onMoveShouldSetPanResponder: (_, g) => g.dy > 8 && Math.abs(g.dy) > Math.abs(g.dx),
+      onPanResponderMove: (_, g) => drag.setValue(Math.max(0, g.dy)),
+      onPanResponderRelease: (_, g) => {
+        const native = Platform.OS !== 'web';
+        if (g.dy > CLOSE_DISTANCE || g.vy > 0.8) {
+          Animated.timing(drag, { toValue: 600, duration: 180, useNativeDriver: native }).start(onClose);
+        } else {
+          Animated.spring(drag, { toValue: 0, useNativeDriver: native }).start();
+        }
+      },
+    }),
+  );
+
   return (
-    <View style={[styles.panel, { backgroundColor: c.paper, borderColor: c.line, paddingBottom: bottomInset + 14 }]}>
+    <Animated.View
+      {...pan.panHandlers}
+      style={[
+        styles.panel,
+        { backgroundColor: c.paper, borderColor: c.line, paddingBottom: bottomInset + 14, transform: [{ translateY: drag }] },
+      ]}
+    >
+      {/* Grab handle: a hint that the panel can be swiped down. */}
+      <View style={[styles.handle, { backgroundColor: c.line }]} />
       <View style={styles.head}>
         <View style={[styles.dot, { backgroundColor: colour }]} />
         <Text style={[styles.genre, { color: c.mute }]}>
@@ -89,7 +120,7 @@ export function BookDetail({ book, c, onRead, onRemove, onClose, bottomInset }: 
           </Pressable>
         ) : null}
       </View>
-    </View>
+    </Animated.View>
   );
 }
 
@@ -104,6 +135,7 @@ const styles = StyleSheet.create({
     paddingTop: 8,
     boxShadow: '0 -6px 16px rgba(0,0,0,0.18)',
   },
+  handle: { alignSelf: 'center', width: 40, height: 5, borderRadius: 3, marginBottom: 2 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   dot: { width: 10, height: 10, borderRadius: 5 },
   genre: { flex: 1, fontFamily: FONTS.ui, fontSize: 13 },

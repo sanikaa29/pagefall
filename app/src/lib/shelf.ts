@@ -1,7 +1,8 @@
 /**
  * The Bookshelf's three shelves and how books are arranged on them.
  *
- *   completed  passages you read to the end in the reader
+ *   completed  "Read": passages you read to the end in the reader
+ *              (a true "Completed" shelf for whole books comes after Step 4)
  *   saved      bookmarked passages
  *   liked      hearted passages
  *
@@ -18,7 +19,7 @@ export type ShelfKind = (typeof SHELF_KINDS)[number];
 
 export const SHELVES: Record<ShelfKind, { title: string; icon: 'checkmark-done' | 'bookmark' | 'heart'; empty: string }> = {
   completed: {
-    title: 'Completed reading',
+    title: 'Read',
     icon: 'checkmark-done',
     empty: 'Nothing finished yet. Tap “Continue reading” and read to the end of a passage.',
   },
@@ -56,7 +57,7 @@ export function bookHash(bookId: number): number {
 
 /**
  * The passage ids on a shelf, and a toggle to take one off (or put it back,
- * for Undo). Completed reading is history, so it has no toggle.
+ * for Undo). The Read shelf is history, so it has no toggle.
  */
 export function useShelf(kind: ShelfKind): { ids: string[]; toggle?: (id: string) => void } {
   const { saved, hearted, toggleSave, toggleHeart } = useTaste();
