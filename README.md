@@ -14,7 +14,7 @@ All books come from [Project Gutenberg](https://www.gutenberg.org) through the f
 | `prototype/` | Clickable HTML prototype of the swipe feed (UI reference) |
 | `pipeline/` | Python scripts that build the passage dataset |
 | `data/` | `books.json` (book metadata) and `passages.json` (the feed's content) |
-| `app/` | Expo + React Native app (coming in Step 3) |
+| `app/` | Expo + React Native app (TypeScript, Expo Router) |
 
 ## Build the dataset
 
@@ -25,13 +25,22 @@ pip install -r requirements.txt
 
 python pipeline/fetch_books.py     # ~50 books -> data/raw/*.txt + data/books.json
 python pipeline/make_passages.py   # -> data/passages.json
+python pipeline/make_feed_sample.py  # -> app/assets/feed_sample.json (bundled in the app)
+```
+
+## Run the app
+
+```bash
+cd app
+npm install
+npx expo start        # scan the QR code with Expo Go, or press w for the web
 ```
 
 ## Roadmap
 
 1. HTML prototype ✅
 2. Data pipeline (Gutendex → passages) ✅
-3. Expo app
+3. Expo app ✅
 4. Supabase (users, reading events, taste profiles)
 5. AI layer (local embeddings, hook scores, recommender)
 6. Extras (summaries, vibe search, quote cards, audio)

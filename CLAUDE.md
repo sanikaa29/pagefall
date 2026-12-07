@@ -39,7 +39,13 @@ from reading signals (dwell time, quick skips, saves, continues).
      gutenberg.pglaf.org mirror.
    - Public-domain rule in code: Gutenberg says public domain in the USA **and** every author died
      70+ years ago (so it's also free in UK/EU). This excluded Agatha Christie.
-3. **Expo app:** rebuild the prototype feed in React Native, reading from `passages.json`.
+3. ✅ **Expo app:** rebuild the prototype feed in React Native, reading from `passages.json`.
+   - `pipeline/make_feed_sample.py` → `app/assets/feed_sample.json` (~3.3 MB, committed): 13 hook
+     passages per book (simple heuristic, skips the last 15%) + the 2 passages after each, for the reader.
+   - Expo SDK 58 + Expo Router; screens in `app/src/app/` (feed `index.tsx`, `reader/[id].tsx`),
+     logic in `app/src/lib/`, UI in `app/src/components/`. Taste profile in AsyncStorage (`pf-taste`).
+   - Feed cards clamp the passage to the lines that fit (no nested scrolling); the reader shows the
+     full passage + continuation, then links to Project Gutenberg. Step 4 should serve whole books.
 4. **Supabase:** store passages, users, and reading events; save the taste profile per user.
 5. **AI layer:** local embeddings for every passage; LLM hook score + spoiler check + one-line setup
    per passage (offline batch); taste-vector recommender with ~15% exploration.
