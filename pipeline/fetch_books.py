@@ -73,6 +73,12 @@ GENRE_TOPICS: dict[str, str] = {
     "Classic": "classics of literature",  # "Category: Classics of Literature"
 }
 
+# Hand corrections where Gutenberg's subject tags put a book in an odd genre.
+# Applied after picking, so the genre counts can end up uneven (e.g. 6 / 8).
+GENRE_OVERRIDES: dict[int, str] = {
+    2554: "Classic",  # Crime and Punishment: tagged "Detective and mystery stories"
+}
+
 # Backup list: well-known Gutenberg IDs per genre, used only when the topic
 # search fails. Metadata for these comes from gutenberg.org's RDF records.
 SEED_IDS: dict[str, list[int]] = {
@@ -323,6 +329,8 @@ def pick_books() -> list[dict]:
 def main() -> None:
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     books = pick_books()
+    for book in books:
+        book["genre"] = GENRE_OVERRIDES.get(book["book_id"], book["genre"])
 
     # Warn about genres that came up short (usually a temporary outage).
     short = [g for g in GENRE_TOPICS if sum(b["genre"] == g for b in books) < BOOKS_PER_GENRE]
