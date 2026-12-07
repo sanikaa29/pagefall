@@ -8,15 +8,13 @@
  *   Heart (I loved this)     +2.5
  *   Continue reading         +3
  *
- * Scores, saved and hearted passages are stored on the phone with AsyncStorage, so
- * they survive app restarts. In Step 5 this becomes a taste *vector* built
+ * Scores, saved and hearted passages are saved through storage.ts, so they
+ * survive app restarts. In Step 5 this becomes a taste *vector* built
  * from passage embeddings.
  */
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, type ReactNode } from 'react';
+import { KEYS, usePersistedState } from './storage';
 import { GENRES, type Genre } from './theme';
-
-const STORAGE_KEY = 'pf-taste';
 
 export type Scores = Record<Genre, number>;
 
@@ -43,28 +41,13 @@ const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter(
 const TasteContext = createContext<TasteApi | null>(null);
 
 export function TasteProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<TasteState>(empty);
-  const [loaded, setLoaded] = useState(false);
+  const [state, setState] = usePersistedState<TasteState>(KEYS.taste, empty, (stored) => ({
+    ...empty(),
+    ...stored,
+    scores: { ...zeroScores(), ...stored.scores },
+  }));
 
-  // Load the saved profile once, when the app starts.
-  useEffect(() => {
-    AsyncStorage.getItem(STORAGE_KEY)
-      .then((raw) => {
-        if (raw) {
-          const stored = JSON.parse(raw) as Partial<TasteState>;
-          setState({ ...empty(), ...stored, scores: { ...zeroScores(), ...stored.scores } });
-        }
-      })
-      .catch(() => {}) // corrupt or missing data: start fresh
-      .finally(() => setLoaded(true));
-  }, []);
-
-  // Save after every change (but not before loading, or we'd overwrite it).
-  useEffect(() => {
-    if (loaded) AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(state)).catch(() => {});
-  }, [state, loaded]);
-
-  // useCallback with no dependencies keeps these functions stable, so the
+  // useCallback keeps these functions stable (setState never changes), so the
   // feed's scroll handlers can hold on to them safely.
   const bump = useCallback((genre: Genre, delta: number, why: string) => {
     setState((s) => ({
@@ -72,18 +55,18 @@ export function TasteProvider({ children }: { children: ReactNode }) {
       scores: { ...s.scores, [genre]: Math.round((s.scores[genre] + delta) * 10) / 10 },
       log: [`${why} · ${genre} ${delta > 0 ? '+' : ''}${delta}`, ...s.log].slice(0, 30),
     }));
-  }, []);
+  }, [setState]);
 
   // Add or remove a bookmark / heart. The taste signal (+2 / +2.5) is added
   // by the caller, and only when switching on, not off.
   const toggleSave = useCallback((passageId: string) => {
     setState((s) => ({ ...s, saved: toggle(s.saved, passageId) }));
-  }, []);
+  }, [setState]);
   const toggleHeart = useCallback((passageId: string) => {
     setState((s) => ({ ...s, hearted: toggle(s.hearted, passageId) }));
-  }, []);
+  }, [setState]);
 
-  const reset = useCallback(() => setState(empty()), []);
+  const reset = useCallback(() => setState(empty()), [setState]);
 
   return <TasteContext.Provider value={{ ...state, bump, toggleSave, toggleHeart, reset }}>{children}</TasteContext.Provider>;
 }

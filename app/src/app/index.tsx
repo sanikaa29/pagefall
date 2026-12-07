@@ -4,12 +4,13 @@
  *
  * It also measures "dwell time", how long each passage stays on screen, and
  * turns it into taste signals: over 4 s counts as reading (+1), under 1.5 s
- * as a quick skip (-0.5).
+ * as a quick skip (-0.5). A card on screen for 4 s also counts as a page
+ * toward the daily goal.
  */
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, Platform, StyleSheet, Text, useColorScheme, View, type ListViewToken } from 'react-native';
+import { FlatList, Platform, StyleSheet, Text, View, type ListViewToken } from 'react-native';
 import { EndCard } from '@/components/EndCard';
 import { Header, type Filter } from '@/components/Header';
 import { PassageCard } from '@/components/PassageCard';
@@ -18,6 +19,8 @@ import { ThemedBackground } from '@/components/ThemedBackground';
 import { feedPassages, getBook, type Passage } from '@/lib/data';
 import { useFeedLayout } from '@/lib/layout';
 import { forYouOrder, shuffle } from '@/lib/order';
+import { useGoalCelebration, useReading } from '@/lib/reading';
+import { useMode } from '@/lib/settings';
 import { sharePassage } from '@/lib/share';
 import { useTaste } from '@/lib/taste';
 import { FONTS, type Genre } from '@/lib/theme';
@@ -26,6 +29,9 @@ import { getTheme, isLight } from '@/lib/themes';
 /** A card counts as "on screen" once 60% of it is visible. */
 const VIEWABILITY = { itemVisiblePercentThreshold: 60 };
 
+/** Seconds on a card before it counts as read (a page toward the goal, and +1 taste). */
+const READ_MS = 4000;
+
 /** The passage currently on screen, and when it appeared. */
 type Viewing = { passage: Passage; index: number; since: number; skipped: boolean };
 
@@ -33,9 +39,10 @@ const genreOf = (p: Passage): Genre => getBook(p.book_id).genre;
 
 export default function FeedScreen() {
   const router = useRouter();
-  const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
+  const mode = useMode(); // light, dark or night
   const layout = useFeedLayout();
   const { scores, saved, hearted, bump, toggleSave, toggleHeart } = useTaste();
+  const { countPage, openBook, todayPages, goal, streak } = useReading();
 
   const [filter, setFilter] = useState<Filter>('All');
   const [order, setOrder] = useState(() => shuffle(feedPassages));
@@ -53,17 +60,18 @@ export default function FeedScreen() {
 
   // The background and header follow the genre of the card on screen.
   const [screenGenre, setScreenGenre] = useState<Genre>(() => (items[0] ? genreOf(items[0]) : 'Classic'));
-  const screenTheme = getTheme(screenGenre, scheme);
+  const screenTheme = getTheme(screenGenre, mode);
 
   // ---- Dwell tracking ---------------------------------------------------
   const viewing = useRef<Viewing | null>(null);
+  const pageTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   /** Score the passage we're leaving, based on how long it was on screen. */
   const settle = useCallback(() => {
     const v = viewing.current;
     if (!v || v.skipped) return; // the Skip button already counted it
     const ms = Date.now() - v.since;
-    if (ms > 4000) bump(genreOf(v.passage), 1, `Read ${Math.round(ms / 1000)} s`);
+    if (ms > READ_MS) bump(genreOf(v.passage), 1, `Read ${Math.round(ms / 1000)} s`);
     else if (ms < 1500) bump(genreOf(v.passage), -0.5, 'Quick skip');
   }, [bump]);
 
@@ -77,9 +85,14 @@ export default function FeedScreen() {
       settle();
       viewing.current = { passage, index: top.index ?? 0, since: Date.now(), skipped: false };
       setScreenGenre(genreOf(passage));
+      // Count a page once this card has been on screen for 4 s. A timer (not
+      // waiting for the swipe away) lets the goal ring fill while you read.
+      clearTimeout(pageTimer.current);
+      pageTimer.current = setTimeout(() => countPage(passage.id), READ_MS);
     },
-    [settle],
+    [settle, countPage],
   );
+  useEffect(() => () => clearTimeout(pageTimer.current), []);
 
   // ---- Actions ------------------------------------------------------------
   const goTo = (index: number) => {
@@ -135,8 +148,17 @@ export default function FeedScreen() {
 
   const onContinue = (p: Passage) => {
     bump(genreOf(p), 3, 'Continued');
+    openBook(p.book_id); // the Bookshelf shows progress for books you've opened
     router.push({ pathname: '/reader/[id]', params: { id: p.id } });
   };
+
+  // A gentle message when today's goal is reached (the streak badge also sparkles).
+  const celebrate = useGoalCelebration();
+  const [celebrated, setCelebrated] = useState(celebrate);
+  if (celebrated !== celebrate) {
+    setCelebrated(celebrate);
+    setToast(`Daily goal reached · ${streak}-day streak`);
+  }
 
   // Hide the "swipe up" hint after 5 s (or on the first scroll, below).
   useEffect(() => {
@@ -147,7 +169,7 @@ export default function FeedScreen() {
   // Hide the toast after a moment.
   useEffect(() => {
     if (!toast) return;
-    const t = setTimeout(() => setToast(null), 1800);
+    const t = setTimeout(() => setToast(null), 2600);
     return () => clearTimeout(t);
   }, [toast]);
 
@@ -187,6 +209,11 @@ export default function FeedScreen() {
           active={filter}
           onSelect={selectFilter}
           onOpenTaste={() => setTasteOpen(true)}
+          onOpenShelf={() => router.push('/shelf')}
+          onOpenSettings={() => router.push('/settings')}
+          onStreak={() =>
+            setToast(`${Math.min(todayPages, goal)} of ${goal} pages today · ${streak}-day streak`)
+          }
           theme={screenTheme}
           compact={layout.compact}
           gutter={layout.gutter}
@@ -203,7 +230,7 @@ export default function FeedScreen() {
               renderItem={({ item, index }) => (
                 <PassageCard
                   passage={item}
-                  theme={getTheme(genreOf(item), scheme)}
+                  theme={getTheme(genreOf(item), mode)}
                   layout={layout}
                   height={listHeight}
                   saved={saved.includes(item.id)}
@@ -216,7 +243,7 @@ export default function FeedScreen() {
                   onContinue={() => onContinue(item)}
                 />
               )}
-              extraData={[saved, hearted, layout, scheme]}
+              extraData={[saved, hearted, layout, mode]}
               pagingEnabled // snap to one card per screen
               decelerationRate="fast"
               showsVerticalScrollIndicator={false}

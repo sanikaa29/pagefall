@@ -48,6 +48,7 @@ npm run check:contrast   # WCAG AA check for every genre theme
 1. HTML prototype ✅
 2. Data pipeline (Gutendex → passages) ✅
 3. Expo app ✅ (+ genre themes, Heart, adaptive layout)
+3.5 Reader features ✅ (settings, night mode, bookshelf, streaks, cliffhanger cards)
 4. Supabase (users, reading events, taste profiles)
 5. AI layer (local embeddings, hook scores, recommender)
 6. Extras (summaries, vibe search, quote cards, audio)

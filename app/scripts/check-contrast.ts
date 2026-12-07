@@ -4,7 +4,7 @@
  * Run from app/:   node scripts/check-contrast.ts
  * (Node 22.18+ runs TypeScript directly by stripping the types.)
  *
- * For each light/dark theme, text colours are tested against both ends of
+ * For each light/dark/night theme, text colours are tested against both ends of
  * their background gradient. Area patterns (vignette, fog, glow) are also
  * blended in at full strength, as the worst case. Dot and line patterns
  * (stars, grid) are too thin to sit behind whole letters, so they're skipped.
@@ -54,7 +54,7 @@ const check = (label: string, fg: string, bgs: RGB[], min: number) => {
 };
 
 for (const [genre, variants] of Object.entries(THEMES)) {
-  for (const scheme of ['light', 'dark'] as const) {
+  for (const scheme of ['light', 'dark', 'night'] as const) {
     const t = variants[scheme];
     const name = `${genre} ${scheme}`;
     const card = backgrounds(t.card, t.cardPattern);

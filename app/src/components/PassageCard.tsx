@@ -14,18 +14,20 @@
  *
  * Double-tapping anywhere on the text hearts the passage with a pop animation.
  *
- * A ~250-word passage is usually taller than the screen. A scrollable text box
- * inside a vertically swiping feed fights with the swipe gesture, so we measure
- * the space and show as many lines as fit, ending in "…".
+ * A scrollable text box inside a vertically swiping feed would fight the
+ * swipe, so the card shows `card_text` (a 100-160 word "cliffhanger" window
+ * picked by the pipeline), and FittedProse trims whole sentences if even that
+ * doesn't fit. The reader shows the full passage.
  */
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRef, useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { getBook, readingTime, type Passage } from '@/lib/data';
 import type { FeedLayout } from '@/lib/layout';
 import { FONTS } from '@/lib/theme';
 import type { GenreTheme } from '@/lib/themes';
 import { Atmosphere } from './Atmosphere';
+import { FittedProse } from './FittedProse';
 import { HeartPop } from './HeartPop';
 import { RailButton, TOUCH } from './RailButton';
 
@@ -49,11 +51,6 @@ type Props = {
 export function PassageCard(props: Props) {
   const { passage, theme: t, layout: l, height, saved, hearted } = props;
   const book = getBook(passage.book_id);
-
-  // How many lines of prose fit in the space left for them.
-  const [lines, setLines] = useState<number | undefined>(undefined);
-  const onProseLayout = (e: LayoutChangeEvent) =>
-    setLines(Math.max(2, Math.floor(e.nativeEvent.layout.height / l.proseLine)));
 
   // Double-tap: two taps on the text within 300 ms.
   const lastTap = useRef(0);
@@ -85,20 +82,18 @@ export function PassageCard(props: Props) {
               <Text style={{ color: t.tag, fontFamily: FONTS.uiMedium }}>{book.genre}</Text> · {readingTime(passage.word_count)}
             </Text>
             {passage.chapter_hint && !l.compact ? (
-              <Text style={[styles.setup, { color: t.mute }]} numberOfLines={1}>
+              <Text style={[styles.setup, { color: t.mute, fontFamily: l.prose.font.italic }]} numberOfLines={1}>
                 {passage.chapter_hint}
               </Text>
             ) : null}
 
-            <View style={[styles.proseBox, { marginTop: l.compact ? 6 : 12 }]} onLayout={onProseLayout}>
-              {/* Paragraph breaks become line breaks so one <Text> can be clamped to `lines`. */}
-              <Text
-                style={[styles.prose, { color: t.ink, fontSize: l.proseSize, lineHeight: l.proseLine }]}
-                numberOfLines={lines}
-              >
-                {passage.text.replace(/\n\n/g, '\n')}
-              </Text>
-            </View>
+            <FittedProse
+              text={passage.card_text ?? passage.text}
+              keepStart={passage.position === 0}
+              prose={l.prose}
+              color={t.ink}
+              marginTop={l.compact ? 6 : 12}
+            />
 
             <Text style={[styles.book, { color: t.mute, borderTopColor: t.line }]} numberOfLines={1}>
               <Text style={{ color: t.ink, fontFamily: FONTS.uiMedium }}>{book.title}</Text> · {book.author}
@@ -174,9 +169,7 @@ const styles = StyleSheet.create({
   // userSelect: double-clicking on the web would otherwise select a word.
   textCol: { flex: 1, paddingRight: 4, ...(Platform.OS === 'web' ? { userSelect: 'none' as const } : null) },
   meta: { fontFamily: FONTS.ui, fontSize: 12 },
-  setup: { fontFamily: FONTS.proseItalic, fontSize: 14, marginTop: 6 },
-  proseBox: { flex: 1, overflow: 'hidden' },
-  prose: { fontFamily: FONTS.prose },
+  setup: { fontSize: 14, marginTop: 6 },
   book: { fontFamily: FONTS.ui, fontSize: 13, borderTopWidth: 1, marginTop: 8, paddingTop: 10 },
   rail: { alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 2 },
   actions: { flexDirection: 'row', gap: 10 },
