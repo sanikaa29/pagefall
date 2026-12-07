@@ -3,13 +3,16 @@
  * (e.g. swiping from a Horror card to a Romance card).
  *
  * It keeps two layers: the previous theme underneath and the new theme on
- * top, fading the top layer in from transparent over ~0.45 s.
+ * top, fading the top layer in from transparent over 0.7 s with an ease-in-out curve, so the
+ * colour change starts gently and settles gently.
  */
 import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useState } from 'react';
-import { Animated, Platform, StyleSheet, View } from 'react-native';
+import { Animated, Easing, Platform, StyleSheet, View } from 'react-native';
 import type { GenreTheme } from '@/lib/themes';
 import { Atmosphere } from './Atmosphere';
+
+const FADE_MS = 700;
 
 export function ThemedBackground({ theme }: { theme: GenreTheme }) {
   const [current, setCurrent] = useState(theme);
@@ -27,7 +30,12 @@ export function ThemedBackground({ theme }: { theme: GenreTheme }) {
   // Fade the new top layer in.
   useEffect(() => {
     fade.setValue(0);
-    Animated.timing(fade, { toValue: 1, duration: 450, useNativeDriver: Platform.OS !== 'web' }).start();
+    Animated.timing(fade, {
+      toValue: 1,
+      duration: FADE_MS,
+      easing: Easing.inOut(Easing.quad),
+      useNativeDriver: Platform.OS !== 'web',
+    }).start();
   }, [current.key, fade]);
 
   return (

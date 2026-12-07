@@ -83,7 +83,12 @@ export default function FeedScreen() {
 
   // ---- Actions ------------------------------------------------------------
   const goTo = (index: number) => {
-    if (index >= 0 && index < items.length) listRef.current?.scrollToIndex({ index, animated: true });
+    if (index < 0 || index >= items.length) return;
+    // Start the background fade now, so it runs alongside the scroll instead
+    // of waiting until the next card is mostly on screen.
+    const next = items[index];
+    if (next) setScreenGenre(genreOf(next));
+    listRef.current?.scrollToIndex({ index, animated: true });
   };
 
   const selectFilter = (f: Filter) => {
