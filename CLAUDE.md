@@ -1,0 +1,57 @@
+# Pagefall: Reels-style story reading app
+
+## What this is
+A mobile app where each vertical swipe shows a passage (~150–300 words) from a different book,
+like scrolling Instagram Reels. Users pick genres. If a passage hooks them, they tap
+"Continue reading" and the full book opens at that spot. A recommender learns each user's taste
+from reading signals (dwell time, quick skips, saves, continues).
+
+## Hard rules
+- **Everything must be free and publicly available.** No paid APIs, no paid hosting, no paid tiers.
+  If a step would need something paid, stop and propose a free alternative.
+- **Only public-domain or openly licensed text.** Source: Project Gutenberg via the Gutendex API
+  (https://gutendex.com). Never use copyrighted modern books.
+- The repo is public on GitHub. Never commit secrets: keep keys in `.env` and list it in `.gitignore`.
+- Build in small steps. After each step, run it, show me how to test it, and wait before moving on.
+
+## Free stack
+| Layer | Choice |
+|---|---|
+| Data pipeline | Python 3, `requests`, scripts in `pipeline/` |
+| Book source | Gutendex API (Project Gutenberg) |
+| Mobile app | Expo + React Native (TypeScript), tested in Expo Go, in `app/` |
+| Database + auth | Supabase free tier (Postgres + pgvector), added in Step 4 |
+| Embeddings | Open-source `sentence-transformers` run locally (e.g. `all-MiniLM-L6-v2` or `bge-small-en`) |
+| LLM (hook scoring, setup lines) | Ollama with a small local open model, or a free API tier; batch offline only |
+| Public demo | Expo web build on Vercel, Netlify or GitHub Pages (free) |
+
+## Roadmap
+1. ✅ HTML prototype of the swipe feed: `prototype/index.html` (genre chips, snap-scroll cards,
+   Save / Skip / Continue, toy taste profile from dwell time). Use it as the UI reference.
+2. ✅ **Data pipeline:** fetch ~50 English books across genres (Mystery, Horror, Romance, Adventure,
+   Sci-fi, Fantasy, Classic) from Gutendex; strip Gutenberg header and footer; split into ~250-word
+   passages on paragraph boundaries; output `data/passages.json`
+   (`id, book_id, title, author, genre, chapter_hint, position, word_count, text`).
+   - `pipeline/fetch_books.py` → `data/raw/*.txt` (gitignored) + `data/books.json` (committed).
+   - `pipeline/make_passages.py` → `data/passages.json` (~35 MB, gitignored; rebuild with the script).
+   - Gutendex topic search is often overloaded; the script falls back to a seed list of IDs whose
+     metadata comes from Gutenberg's own RDF records, via gutenberg.org or the official
+     gutenberg.pglaf.org mirror.
+   - Public-domain rule in code: Gutenberg says public domain in the USA **and** every author died
+     70+ years ago (so it's also free in UK/EU). This excluded Agatha Christie.
+3. **Expo app:** rebuild the prototype feed in React Native, reading from `passages.json`.
+4. **Supabase:** store passages, users, and reading events; save the taste profile per user.
+5. **AI layer:** local embeddings for every passage; LLM hook score + spoiler check + one-line setup
+   per passage (offline batch); taste-vector recommender with ~15% exploration.
+6. **Extras:** "Catch me up" summaries, vibe search, quote cards, audio mode.
+
+## Recommender (target design)
+- Score = cosine(user_vector, passage_vector) + hook_score weight + exploration bonus.
+- Signals: dwell > 4 s → positive; skip < 1.5 s → negative; save +2; continue +3.
+- Update the user vector toward engaged passages and away from skipped ones after each event.
+
+## Conventions
+- Python: small single-purpose scripts, type hints, a `requirements.txt`.
+- App: TypeScript, functional components, keep the prototype's look (paper cards, genre colour band,
+  Literata for prose, Inter for UI).
+- Update this file's roadmap checkboxes as steps are completed.

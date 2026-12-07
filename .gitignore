@@ -1,0 +1,32 @@
+# --- Secrets: never commit these (the repo is public) ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# --- Node / Expo ---
+node_modules/
+.expo/
+dist/
+web-build/
+npm-debug.log*
+yarn-error.log*
+
+# --- Data ---
+# Raw Gutenberg downloads are large and can be re-fetched with pipeline/fetch_books.py
+data/raw/
+# passages.json is ~35 MB; rebuild it with pipeline/make_passages.py
+data/passages.json
+
+# --- OS / editor ---
+.DS_Store
+.vscode/
+.idea/

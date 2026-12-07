@@ -1,0 +1,1325 @@
+[
+  {
+    "book_id": 84,
+    "title": "Frankenstein; or, The modern Prometheus",
+    "author": "Mary Wollstonecraft Shelley",
+    "author_death_year": 1851,
+    "genre": "Horror",
+    "source": "topic",
+    "word_count": 78106,
+    "text_url": "https://www.gutenberg.org/ebooks/84.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/84",
+    "subjects": [
+      "Frankenstein's monster (Fictitious character) -- Fiction",
+      "Frankenstein, Victor (Fictitious character) -- Fiction",
+      "Gothic fiction",
+      "Horror tales",
+      "Monsters -- Fiction",
+      "Science fiction",
+      "Scientists -- Fiction"
+    ],
+    "bookshelves": [
+      "Category: British Literature",
+      "Category: Classics of Literature",
+      "Category: Novels",
+      "Category: Science-Fiction & Fantasy",
+      "Gothic Fiction",
+      "Movie Books",
+      "Precursors of Science Fiction",
+      "Science Fiction by Women"
+    ]
+  },
+  {
+    "book_id": 345,
+    "title": "Dracula",
+    "author": "Bram Stoker",
+    "author_death_year": 1912,
+    "genre": "Horror",
+    "source": "topic",
+    "word_count": 164356,
+    "text_url": "https://www.gutenberg.org/ebooks/345.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/345",
+    "subjects": [
+      "Dracula, Count (Fictitious character) -- Fiction",
+      "Epistolary fiction",
+      "Gothic fiction",
+      "Horror tales",
+      "Transylvania (Romania) -- Fiction",
+      "Vampires -- Fiction",
+      "Whitby (England) -- Fiction"
+    ],
+    "bookshelves": [
+      "Category: British Literature",
+      "Category: Classics of Literature",
+      "Category: Crime, Thrillers and Mystery",
+      "Category: Novels",
+      "Category: Science-Fiction & Fantasy",
+      "Gothic Fiction",
+      "Horror",
+      "Movie Books",
+      "Mystery Fiction"
+    ]
+  },
+  {
+    "book_id": 43,
+    "title": "The strange case of Dr. Jekyll and Mr. Hyde",
+    "author": "Robert Louis Stevenson",
+    "author_death_year": 1894,
+    "genre": "Horror",
+    "source": "topic",
+    "word_count": 28693,
+    "text_url": "https://www.gutenberg.org/ebooks/43.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/43",
+    "subjects": [
+      "Horror tales",
+      "London (England) -- Fiction",
+      "Multiple personality -- Fiction",
+      "Physicians -- Fiction",
+      "Psychological fiction",
+      "Science fiction",
+      "Self-experimentation in medicine -- Fiction"
+    ],
+    "bookshelves": [
+      "Category: British Literature",
+      "Category: Classics of Literature",
+      "Category: Crime, Thrillers and Mystery",
+      "Category: Novels",
+      "Horror",
+      "Movie Books",
+      "Precursors of Science Fiction"
+    ]
+  },
+  {
+    "book_id": 59828,
+    "title": "The String of Pearls; Or, The Barber of Fleet Street. A Domestic Romance.",
+    "author": "Thomas Peckett Prest",
+    "author_death_year": 1859,
+    "genre": "Horror",
+    "source": "topic",
+    "word_count": 439783,
+    "text_url": "https://www.gutenberg.org/ebooks/59828.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/59828",
+    "subjects": [
+      "Bakers -- Fiction",
+      "Barbers -- Fiction",
+      "Cannibalism -- Fiction",
+      "Fleet Street (London, England) -- Fiction",
+      "Historical fiction",
+      "Horror tales",
+      "London (England) -- Social life and customs -- 18th century -- Fiction",
+      "Missing persons -- Fiction",
+      "Murder -- Fiction",
+      "Mystery fiction",
+      "Penny dreadfuls",
+      "Revenge -- Fiction",
+      "Suspense fiction",
+      "Todd, Sweeney (Legendary character) -- Fiction",
+      "Young women -- Fiction"
+    ],
+    "bookshelves": [
+      "Category: British Literature",
+      "Category: Crime, Thrillers and Mystery",
+      "Category: Novels",
+      "Category: Romance"
+    ]
+  },
+  {
+    "book_id": 8492,
+    "title": "The King in Yellow",
+    "author": "Robert W. (Robert William) Chambers",
+    "author_death_year": 1933,
+    "genre": "Horror",
+    "source": "topic",
+    "word_count": 74703,
+    "text_url": "https://www.gutenberg.org/ebooks/8492.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/8492",
+    "subjects": [
+      "Horror tales, American",
+      "Short stories, American",
+      "United States -- Social life and customs -- 19th century -- Fiction"
+    ],
+    "bookshelves": [
+      "Category: American Literature",
+      "Category: Crime, Thrillers and Mystery",
+      "Category: Science-Fiction & Fantasy",
+      "Category: Short Stories",
+      "Horror"
+    ]
+  },
+  {
+    "book_id": 2148,
+    "title": "The Works of Edgar Allan Poe — Volume 2",
+    "author": "Edgar Allan Poe",
+    "author_death_year": 1849,
+    "genre": "Horror",
+    "source": "topic",
+    "word_count": 98105,
+    "text_url": "https://www.gutenberg.org/ebooks/2148.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/2148",
+    "subjects": [
+      "American fiction -- 19th century",
+      "Fantasy fiction",
+      "Horror tales, American",
+      "Short stories"
+    ],
+    "bookshelves": [
+      "Category: American Literature",
+      "Category: Crime, Thrillers and Mystery",
+      "Category: Short Stories",
+      "Detective Fiction",
+      "Gothic Fiction",
+      "Horror",
+      "Mystery Fiction"
+    ]
+  },
+  {
+    "book_id": 209,
+    "title": "The Turn of the Screw",
+    "author": "Henry James",
+    "author_death_year": 1916,
+    "genre": "Horror",
+    "source": "topic",
+    "word_count": 45322,
+    "text_url": "https://www.gutenberg.org/ebooks/209.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/209",
+    "subjects": [
+      "Children -- Fiction",
+      "England -- Fiction",
+      "Ghost stories",
+      "Governesses -- Fiction",
+      "Psychological fiction"
+    ],
+    "bookshelves": [
+      "Best Books Ever Listings",
+      "Category: British Literature",
+      "Category: Crime, Thrillers and Mystery",
+      "Category: Novels",
+      "Gothic Fiction",
+      "Horror",
+      "Opera"
+    ]
+  },
+  {
+    "book_id": 35,
+    "title": "The Time Machine",
+    "author": "H. G. (Herbert George) Wells",
+    "author_death_year": 1946,
+    "genre": "Sci-fi",
+    "source": "topic",
+    "word_count": 35489,
+    "text_url": "https://www.gutenberg.org/ebooks/35.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/35",
+    "subjects": [
+      "Dystopias -- Fiction",
+      "Science fiction",
+      "Time travel -- Fiction"
+    ],
+    "bookshelves": [
+      "Category: British Literature",
+      "Category: Novels",
+      "Category: Science-Fiction & Fantasy",
+      "Movie Books",
+      "Science Fiction"
+    ]
+  },
+  {
+    "book_id": 36,
+    "title": "The war of the worlds",
+    "author": "H. G. (Herbert George) Wells",
+    "author_death_year": 1946,
+    "genre": "Sci-fi",
+    "source": "topic",
+    "word_count": 63118,
+    "text_url": "https://www.gutenberg.org/ebooks/36.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/36",
+    "subjects": [
+      "Imaginary wars and battles -- Fiction",
+      "Life on other planets -- Fiction",
+      "Mars (Planet) -- Fiction",
+      "Martians -- Fiction",
+      "Science fiction",
+      "Space warfare -- Fiction",
+      "War stories"
+    ],
+    "bookshelves": [
+      "Category: British Literature",
+      "Category: Classics of Literature",
+      "Category: Novels",
+      "Category: Science-Fiction & Fantasy",
+      "Movie Books",
+      "Science Fiction"
+    ]
+  },
+  {
+    "book_id": 72,
+    "title": "Thuvia, maid of Mars",
+    "author": "Edgar Rice Burroughs",
+    "author_death_year": 1950,
+    "genre": "Sci-fi",
+    "source": "topic",
+    "word_count": 50188,
+    "text_url": "https://www.gutenberg.org/ebooks/72.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/72",
+    "subjects": [
+      "Mars (Planet) -- Fiction",
+      "Martians -- Fiction",
+      "Science fiction"
+    ],
+    "bookshelves": [
+      "Category: Adventure",
+      "Category: American Literature",
+      "Category: Romance",
+      "Category: Science-Fiction & Fantasy",
+      "Science Fiction"
+    ]
+  },
+  {
+    "book_id": 164,
+    "title": "Twenty Thousand Leagues under the Sea",
+    "author": "Jules Verne",
+    "author_death_year": 1905,
+    "genre": "Sci-fi",
+    "source": "topic",
+    "word_count": 107726,
+    "text_url": "https://www.gutenberg.org/ebooks/164.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/164",
+    "subjects": [
+      "Adventure stories",
+      "Science fiction",
+      "Sea stories",
+      "Submarines (Ships) -- Fiction",
+      "Underwater exploration -- Fiction"
+    ],
+    "bookshelves": [
+      "Category: Adventure",
+      "Category: Classics of Literature",
+      "Category: French Literature",
+      "Category: Science-Fiction & Fantasy",
+      "Science Fiction"
+    ]
+  },
+  {
+    "book_id": 86,
+    "title": "A Connecticut Yankee in King Arthur's Court",
+    "author": "Mark Twain",
+    "author_death_year": 1910,
+    "genre": "Sci-fi",
+    "source": "topic",
+    "word_count": 120863,
+    "text_url": "https://www.gutenberg.org/ebooks/86.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/86",
+    "subjects": [
+      "Americans -- Great Britain -- Fiction",
+      "Arthurian romances -- Adaptations",
+      "Britons -- Fiction",
+      "Fantasy fiction",
+      "Kings and rulers -- Fiction",
+      "Knights and knighthood -- Fiction",
+      "Satire",
+      "Time travel -- Fiction"
+    ],
+    "bookshelves": [
+      "Arthurian Legends",
+      "Category: American Literature",
+      "Category: Classics of Literature",
+      "Category: Humour",
+      "Category: Novels",
+      "Category: Science-Fiction & Fantasy",
+      "Precursors of Science Fiction"
+    ]
+  },
+  {
+    "book_id": 62,
+    "title": "A princess of Mars",
+    "author": "Edgar Rice Burroughs",
+    "author_death_year": 1950,
+    "genre": "Sci-fi",
+    "source": "topic",
+    "word_count": 70475,
+    "text_url": "https://www.gutenberg.org/ebooks/62.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/62",
+    "subjects": [
+      "Carter, John (Fictitious character) -- Fiction",
+      "Dejah Thoris (Fictitious character) -- Fiction",
+      "Mars (Planet) -- Fiction",
+      "Princesses -- Fiction",
+      "Science fiction"
+    ],
+    "bookshelves": [
+      "Best Books Ever Listings",
+      "Category: Adventure",
+      "Category: Science-Fiction & Fantasy",
+      "Science Fiction"
+    ]
+  },
+  {
+    "book_id": 5230,
+    "title": "The Invisible Man: A Grotesque Romance",
+    "author": "H. G. (Herbert George) Wells",
+    "author_death_year": 1946,
+    "genre": "Sci-fi",
+    "source": "topic",
+    "word_count": 51550,
+    "text_url": "https://www.gutenberg.org/ebooks/5230.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/5230",
+    "subjects": [
+      "Mentally ill -- Fiction",
+      "Psychological fiction",
+      "Science fiction",
+      "Scientists -- Fiction"
+    ],
+    "bookshelves": [
+      "Category: British Literature",
+      "Category: Novels",
+      "Category: Science-Fiction & Fantasy",
+      "Movie Books"
+    ]
+  },
+  {
+    "book_id": 11,
+    "title": "Alice's Adventures in Wonderland",
+    "author": "Lewis Carroll",
+    "author_death_year": 1898,
+    "genre": "Fantasy",
+    "source": "seed",
+    "word_count": 29569,
+    "text_url": "https://www.gutenberg.org/ebooks/11.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/11",
+    "subjects": [
+      "Fantasy fiction",
+      "Children's stories",
+      "Imaginary places -- Juvenile fiction",
+      "Alice (Fictitious character from Carroll) -- Juvenile fiction"
+    ],
+    "bookshelves": [
+      "Children's Literature",
+      "Category: Children & Young Adult Reading",
+      "Category: Novels",
+      "Category: Classics of Literature",
+      "Category: British Literature"
+    ]
+  },
+  {
+    "book_id": 55,
+    "title": "The Wonderful Wizard of Oz",
+    "author": "L. Frank (Lyman Frank) Baum",
+    "author_death_year": 1919,
+    "genre": "Fantasy",
+    "source": "seed",
+    "word_count": 42692,
+    "text_url": "https://www.gutenberg.org/ebooks/55.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/55",
+    "subjects": [
+      "Oz (Imaginary place) -- Juvenile fiction",
+      "Fantasy literature",
+      "Courage -- Juvenile fiction",
+      "Home -- Juvenile fiction",
+      "Good and evil -- Juvenile fiction",
+      "Dreams -- Juvenile fiction",
+      "Gale, Dorothy (Fictitious character) -- Juvenile fiction",
+      "Cowardly Lion (Fictitious character) -- Juvenile fiction",
+      "Cyclones -- Juvenile fiction",
+      "Scarecrow (Fictitious character from Baum) -- Juvenile fiction",
+      "Toto (Fictitious character) -- Juvenile fiction",
+      "Witches -- Juvenile fiction",
+      "Wizard of Oz (Fictitious character) -- Juvenile fiction",
+      "Tin Woodman (Fictitious character) -- Juvenile fiction"
+    ],
+    "bookshelves": [
+      "Children's Literature",
+      "Fantasy",
+      "Category: Children & Young Adult Reading",
+      "Category: Science-Fiction & Fantasy",
+      "Category: Adventure",
+      "Category: American Literature"
+    ]
+  },
+  {
+    "book_id": 16,
+    "title": "Peter Pan : $b [Peter and Wendy]",
+    "author": "J. M. (James Matthew) Barrie",
+    "author_death_year": 1937,
+    "genre": "Fantasy",
+    "source": "seed",
+    "word_count": 50305,
+    "text_url": "https://www.gutenberg.org/ebooks/16.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/16",
+    "subjects": [
+      "Fantasy literature",
+      "Peter Pan (Fictitious character) -- Fiction",
+      "Never-Never Land (Imaginary place) -- Fiction",
+      "Pirates -- Fiction",
+      "Fairies -- Fiction"
+    ],
+    "bookshelves": [
+      "Children's Literature",
+      "Movie Books",
+      "Category: Children & Young Adult Reading",
+      "Category: Adventure",
+      "Category: Novels",
+      "Category: Classics of Literature",
+      "Category: British Literature"
+    ]
+  },
+  {
+    "book_id": 12,
+    "title": "Through the Looking-Glass",
+    "author": "Lewis Carroll",
+    "author_death_year": 1898,
+    "genre": "Fantasy",
+    "source": "seed",
+    "word_count": 32789,
+    "text_url": "https://www.gutenberg.org/files/12/12-0.txt",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/12",
+    "subjects": [
+      "Fantasy fiction",
+      "Children's stories",
+      "Imaginary places -- Juvenile fiction",
+      "Alice (Fictitious character from Carroll) -- Juvenile fiction"
+    ],
+    "bookshelves": [
+      "Children's Literature",
+      "Best Books Ever Listings",
+      "Category: Children & Young Adult Reading",
+      "Category: Novels",
+      "Category: British Literature"
+    ]
+  },
+  {
+    "book_id": 289,
+    "title": "The Wind in the Willows",
+    "author": "Kenneth Grahame",
+    "author_death_year": 1932,
+    "genre": "Fantasy",
+    "source": "seed",
+    "word_count": 61474,
+    "text_url": "https://www.gutenberg.org/ebooks/289.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/289",
+    "subjects": [
+      "Fantasy fiction",
+      "Animals -- Fiction",
+      "Humorous stories",
+      "England -- Fiction",
+      "Friendship -- Fiction",
+      "Pastoral fiction",
+      "Country life -- Fiction",
+      "River life -- Fiction"
+    ],
+    "bookshelves": [
+      "Children's Literature",
+      "Best Books Ever Listings",
+      "Category: Children & Young Adult Reading",
+      "Category: Novels",
+      "Category: British Literature"
+    ]
+  },
+  {
+    "book_id": 236,
+    "title": "The Jungle Book",
+    "author": "Rudyard Kipling",
+    "author_death_year": 1936,
+    "genre": "Fantasy",
+    "source": "seed",
+    "word_count": 53873,
+    "text_url": "https://www.gutenberg.org/ebooks/236.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/236",
+    "subjects": [
+      "Short stories",
+      "Animals -- Fiction",
+      "Jungles -- Fiction",
+      "India -- Fiction",
+      "Jungle animals -- Fiction",
+      "Mowgli (Fictitious character) -- Fiction",
+      "Adventure stories, English",
+      "Feral children -- Fiction",
+      "India -- History -- 19th century -- Fiction"
+    ],
+    "bookshelves": [
+      "Scouts",
+      "Children's Literature",
+      "Movie Books",
+      "Contemporary Reviews",
+      "Category: Short Stories",
+      "Category: Children & Young Adult Reading",
+      "Category: Adventure",
+      "Category: British Literature",
+      "Nobel Prizes in Literature"
+    ]
+  },
+  {
+    "book_id": 54,
+    "title": "The Marvelous Land of Oz",
+    "author": "L. Frank (Lyman Frank) Baum",
+    "author_death_year": 1919,
+    "genre": "Fantasy",
+    "source": "seed",
+    "word_count": 44925,
+    "text_url": "https://www.gutenberg.org/ebooks/54.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/54",
+    "subjects": [
+      "Oz (Imaginary place) -- Juvenile fiction",
+      "Fantasy literature",
+      "Conduct of life -- Juvenile fiction",
+      "Friendship -- Juvenile fiction",
+      "Voyages and travels -- Juvenile fiction",
+      "Magic -- Juvenile fiction",
+      "Practical jokes -- Juvenile fiction",
+      "Youth -- Conduct of life -- Juvenile fiction",
+      "Queens -- Juvenile fiction",
+      "Kings and rulers -- Juvenile fiction",
+      "Witches -- Juvenile fiction",
+      "Women soldiers -- Juvenile fiction"
+    ],
+    "bookshelves": [
+      "Children's Literature",
+      "Fantasy",
+      "Category: Children & Young Adult Reading",
+      "Category: Science-Fiction & Fantasy",
+      "Category: Novels",
+      "Category: American Literature"
+    ]
+  },
+  {
+    "book_id": 1661,
+    "title": "The Adventures of Sherlock Holmes",
+    "author": "Arthur Conan Doyle",
+    "author_death_year": 1930,
+    "genre": "Mystery",
+    "source": "topic",
+    "word_count": 107558,
+    "text_url": "https://www.gutenberg.org/ebooks/1661.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/1661",
+    "subjects": [
+      "Detective and mystery stories, English",
+      "Holmes, Sherlock (Fictitious character) -- Fiction",
+      "Private investigators -- England -- Fiction"
+    ],
+    "bookshelves": [
+      "Banned Books from Anne Haight's list",
+      "Category: British Literature",
+      "Category: Crime, Thrillers and Mystery",
+      "Category: Short Stories",
+      "Contemporary Reviews",
+      "Detective Fiction"
+    ]
+  },
+  {
+    "book_id": 2554,
+    "title": "Crime and Punishment",
+    "author": "Fyodor Dostoyevsky",
+    "author_death_year": 1881,
+    "genre": "Mystery",
+    "source": "topic",
+    "word_count": 206656,
+    "text_url": "https://www.gutenberg.org/ebooks/2554.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/2554",
+    "subjects": [
+      "Crime -- Psychological aspects -- Fiction",
+      "Detective and mystery stories",
+      "Murder -- Fiction",
+      "Psychological fiction",
+      "Saint Petersburg (Russia) -- Fiction"
+    ],
+    "bookshelves": [
+      "Best Books Ever Listings",
+      "Category: Classics of Literature",
+      "Category: Crime, Thrillers and Mystery",
+      "Category: Novels",
+      "Category: Russian Literature",
+      "Crime Fiction",
+      "Harvard Classics"
+    ]
+  },
+  {
+    "book_id": 244,
+    "title": "A Study in Scarlet",
+    "author": "Arthur Conan Doyle",
+    "author_death_year": 1930,
+    "genre": "Mystery",
+    "source": "topic",
+    "word_count": 46472,
+    "text_url": "https://www.gutenberg.org/ebooks/244.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/244",
+    "subjects": [
+      "Detective and mystery stories",
+      "England -- Fiction",
+      "Holmes, Sherlock (Fictitious character) -- Fiction",
+      "Private investigators -- England -- Fiction"
+    ],
+    "bookshelves": [
+      "Category: British Literature",
+      "Category: Crime, Thrillers and Mystery",
+      "Category: Novels",
+      "Detective Fiction"
+    ]
+  },
+  {
+    "book_id": 57669,
+    "title": "The problem of Cell 13",
+    "author": "Jacques Futrelle",
+    "author_death_year": 1912,
+    "genre": "Mystery",
+    "source": "topic",
+    "word_count": 80880,
+    "text_url": "https://www.gutenberg.org/ebooks/57669.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/57669",
+    "subjects": [
+      "Boston (Mass.) -- Fiction",
+      "College teachers -- Fiction",
+      "Detective and mystery stories",
+      "Van Dusen, Augustus S. F. X. (Fictitious character) -- Fiction"
+    ],
+    "bookshelves": [
+      "Category: Crime, Thrillers and Mystery",
+      "Category: Novels"
+    ]
+  },
+  {
+    "book_id": 1695,
+    "title": "The Man Who Was Thursday: A Nightmare",
+    "author": "G. K. (Gilbert Keith) Chesterton",
+    "author_death_year": 1936,
+    "genre": "Mystery",
+    "source": "topic",
+    "word_count": 61243,
+    "text_url": "https://www.gutenberg.org/ebooks/1695.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/1695",
+    "subjects": [
+      "Allegories",
+      "Anarchists -- Fiction",
+      "Detective and mystery stories",
+      "Fantasy fiction",
+      "London (England) -- Fiction",
+      "Police -- Fiction"
+    ],
+    "bookshelves": [
+      "Best Books Ever Listings",
+      "Category: Adventure",
+      "Category: British Literature",
+      "Category: Crime, Thrillers and Mystery",
+      "Category: Novels",
+      "Category: Philosophy & Ethics"
+    ]
+  },
+  {
+    "book_id": 2852,
+    "title": "The Hound of the Baskervilles",
+    "author": "Arthur Conan Doyle",
+    "author_death_year": 1930,
+    "genre": "Mystery",
+    "source": "topic",
+    "word_count": 62309,
+    "text_url": "https://www.gutenberg.org/ebooks/2852.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/2852",
+    "subjects": [
+      "Blessing and cursing -- Fiction",
+      "Dartmoor (England) -- Fiction",
+      "Detective and mystery stories",
+      "Dogs -- Fiction",
+      "Holmes, Sherlock (Fictitious character) -- Fiction",
+      "Private investigators -- England -- Fiction"
+    ],
+    "bookshelves": [
+      "Bestsellers, American, 1895-1923",
+      "Category: British Literature",
+      "Category: Classics of Literature",
+      "Category: Crime, Thrillers and Mystery",
+      "Category: Novels",
+      "Detective Fiction"
+    ]
+  },
+  {
+    "book_id": 204,
+    "title": "The innocence of Father Brown",
+    "author": "G. K. (Gilbert Keith) Chesterton",
+    "author_death_year": 1936,
+    "genre": "Mystery",
+    "source": "topic",
+    "word_count": 81966,
+    "text_url": "https://www.gutenberg.org/ebooks/204.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/204",
+    "subjects": [
+      "Brown, Father (Fictitious character) -- Fiction",
+      "Catholics -- Fiction",
+      "Clergy -- Fiction",
+      "Detective and mystery stories, English",
+      "England -- Fiction"
+    ],
+    "bookshelves": [
+      "Category: British Literature",
+      "Category: Crime, Thrillers and Mystery",
+      "Category: Short Stories",
+      "Detective Fiction"
+    ]
+  },
+  {
+    "book_id": 1342,
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "author_death_year": 1817,
+    "genre": "Romance",
+    "source": "topic",
+    "word_count": 130416,
+    "text_url": "https://www.gutenberg.org/ebooks/1342.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/1342",
+    "subjects": [
+      "Courtship -- Fiction",
+      "Domestic fiction",
+      "England -- Fiction",
+      "Love stories",
+      "Sisters -- Fiction",
+      "Social classes -- Fiction",
+      "Young women -- Fiction"
+    ],
+    "bookshelves": [
+      "Best Books Ever Listings",
+      "Category: British Literature",
+      "Category: Classics of Literature",
+      "Category: Novels",
+      "Category: Romance",
+      "Harvard Classics"
+    ]
+  },
+  {
+    "book_id": 145,
+    "title": "Middlemarch",
+    "author": "George Eliot",
+    "author_death_year": 1880,
+    "genre": "Romance",
+    "source": "topic",
+    "word_count": 319407,
+    "text_url": "https://www.gutenberg.org/ebooks/145.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/145",
+    "subjects": [
+      "Bildungsromans",
+      "City and town life -- Fiction",
+      "Didactic fiction",
+      "Domestic fiction",
+      "England -- Fiction",
+      "Love stories",
+      "Married people -- Fiction",
+      "Young women -- Fiction"
+    ],
+    "bookshelves": [
+      "Best Books Ever Listings",
+      "Category: British Literature",
+      "Category: Classics of Literature",
+      "Category: Novels",
+      "Historical Fiction"
+    ]
+  },
+  {
+    "book_id": 1260,
+    "title": "Jane Eyre: An Autobiography",
+    "author": "Charlotte Brontë",
+    "author_death_year": 1855,
+    "genre": "Romance",
+    "source": "topic",
+    "word_count": 188435,
+    "text_url": "https://www.gutenberg.org/ebooks/1260.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/1260",
+    "subjects": [
+      "Bildungsromans",
+      "Charity-schools -- Fiction",
+      "Country homes -- Fiction",
+      "England -- Fiction",
+      "Fathers and daughters -- Fiction",
+      "Governesses -- Fiction",
+      "Love stories",
+      "Married people -- Fiction",
+      "Mentally ill women -- Fiction",
+      "Orphans -- Fiction",
+      "Young women -- Fiction"
+    ],
+    "bookshelves": [
+      "Category: British Literature",
+      "Category: Classics of Literature",
+      "Category: Novels",
+      "Category: Romance"
+    ]
+  },
+  {
+    "book_id": 16389,
+    "title": "The Enchanted April",
+    "author": "Elizabeth Von Arnim",
+    "author_death_year": 1941,
+    "genre": "Romance",
+    "source": "topic",
+    "word_count": 81296,
+    "text_url": "https://www.gutenberg.org/ebooks/16389.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/16389",
+    "subjects": [
+      "British -- Italy -- Fiction",
+      "Domestic fiction",
+      "Female friendship -- Fiction",
+      "Italy -- Fiction",
+      "Love stories"
+    ],
+    "bookshelves": [
+      "Bestsellers, American, 1895-1923",
+      "Category: British Literature",
+      "Category: Novels"
+    ]
+  },
+  {
+    "book_id": 161,
+    "title": "Sense and Sensibility",
+    "author": "Jane Austen",
+    "author_death_year": 1817,
+    "genre": "Romance",
+    "source": "topic",
+    "word_count": 121894,
+    "text_url": "https://www.gutenberg.org/ebooks/161.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/161",
+    "subjects": [
+      "Domestic fiction",
+      "England -- Fiction",
+      "England -- Social life and customs -- 19th century -- Fiction",
+      "Gentry -- England -- Fiction",
+      "Inheritance and succession -- Fiction",
+      "Love stories",
+      "Mate selection -- Fiction",
+      "Regency fiction",
+      "Sisters -- Fiction",
+      "Social classes -- Fiction",
+      "Young women -- Fiction"
+    ],
+    "bookshelves": [
+      "Category: British Literature",
+      "Category: Classics of Literature",
+      "Category: Novels",
+      "Category: Romance"
+    ]
+  },
+  {
+    "book_id": 768,
+    "title": "Wuthering Heights",
+    "author": "Emily Brontë",
+    "author_death_year": 1848,
+    "genre": "Romance",
+    "source": "topic",
+    "word_count": 118978,
+    "text_url": "https://www.gutenberg.org/ebooks/768.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/768",
+    "subjects": [
+      "Domestic fiction",
+      "Foundlings -- Fiction",
+      "Heathcliff (Fictitious character : Brontë) -- Fiction",
+      "Love stories",
+      "Psychological fiction",
+      "Rejection (Psychology) -- Fiction",
+      "Revenge -- Fiction",
+      "Rural families -- Fiction",
+      "Triangles (Interpersonal relations) -- Fiction",
+      "Yorkshire (England) -- Fiction"
+    ],
+    "bookshelves": [
+      "Best Books Ever Listings",
+      "Category: British Literature",
+      "Category: Classics of Literature",
+      "Category: Novels",
+      "Gothic Fiction",
+      "Movie Books"
+    ]
+  },
+  {
+    "book_id": 158,
+    "title": "Emma",
+    "author": "Jane Austen",
+    "author_death_year": 1817,
+    "genre": "Romance",
+    "source": "topic",
+    "word_count": 160591,
+    "text_url": "https://www.gutenberg.org/ebooks/158.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/158",
+    "subjects": [
+      "Bildungsromans",
+      "England -- Fiction",
+      "Fathers and daughters -- Fiction",
+      "Female friendship -- Fiction",
+      "Humorous stories",
+      "Love stories",
+      "Mate selection -- Fiction",
+      "Young women -- Fiction"
+    ],
+    "bookshelves": [
+      "Category: British Literature",
+      "Category: Novels"
+    ]
+  },
+  {
+    "book_id": 2701,
+    "title": "Moby Dick; Or, The Whale",
+    "author": "Herman Melville",
+    "author_death_year": 1891,
+    "genre": "Adventure",
+    "source": "topic",
+    "word_count": 215845,
+    "text_url": "https://www.gutenberg.org/ebooks/2701.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/2701",
+    "subjects": [
+      "Adventure stories",
+      "Ahab, Captain (Fictitious character) -- Fiction",
+      "Mentally ill -- Fiction",
+      "Psychological fiction",
+      "Sea stories",
+      "Ship captains -- Fiction",
+      "Whales -- Fiction",
+      "Whaling -- Fiction",
+      "Whaling ships -- Fiction"
+    ],
+    "bookshelves": [
+      "Best Books Ever Listings",
+      "Category: Adventure",
+      "Category: American Literature",
+      "Category: Classics of Literature",
+      "Category: Novels"
+    ]
+  },
+  {
+    "book_id": 1184,
+    "title": "The Count of Monte Cristo",
+    "author": "Alexandre Dumas",
+    "author_death_year": 1870,
+    "genre": "Adventure",
+    "source": "topic",
+    "word_count": 464019,
+    "text_url": "https://www.gutenberg.org/ebooks/1184.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/1184",
+    "subjects": [
+      "Adventure stories",
+      "Dantès, Edmond (Fictitious character) -- Fiction",
+      "France -- History -- 19th century -- Fiction",
+      "Historical fiction",
+      "Pirates -- Fiction",
+      "Prisoners -- Fiction",
+      "Revenge -- Fiction"
+    ],
+    "bookshelves": [
+      "Adventure",
+      "Category: Adventure",
+      "Category: Classics of Literature",
+      "Category: French Literature",
+      "Category: Novels",
+      "Movie Books"
+    ]
+  },
+  {
+    "book_id": 1259,
+    "title": "Twenty years after",
+    "author": "Alexandre Dumas",
+    "author_death_year": 1870,
+    "genre": "Adventure",
+    "source": "topic",
+    "word_count": 245100,
+    "text_url": "https://www.gutenberg.org/ebooks/1259.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/1259",
+    "subjects": [
+      "France -- History -- Louis XIV, 1643-1715 -- Fiction"
+    ],
+    "bookshelves": [
+      "Adventure",
+      "Category: Adventure",
+      "Category: French Literature",
+      "Category: Historical Novels",
+      "Category: Novels",
+      "Historical Fiction",
+      "Movie Books"
+    ]
+  },
+  {
+    "book_id": 74,
+    "title": "The Adventures of Tom Sawyer, Complete",
+    "author": "Mark Twain",
+    "author_death_year": 1910,
+    "genre": "Adventure",
+    "source": "topic",
+    "word_count": 73849,
+    "text_url": "https://www.gutenberg.org/ebooks/74.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/74",
+    "subjects": [
+      "Adventure stories",
+      "Bildungsromans",
+      "Boys -- Fiction",
+      "Child witnesses -- Fiction",
+      "Humorous stories",
+      "Male friendship -- Fiction",
+      "Mississippi River Valley -- Fiction",
+      "Missouri -- Fiction",
+      "Runaway children -- Fiction",
+      "Sawyer, Tom (Fictitious character) -- Fiction"
+    ],
+    "bookshelves": [
+      "Banned Books List from the American Library Association",
+      "Banned Books from Anne Haight's list",
+      "Category: Adventure",
+      "Category: American Literature",
+      "Category: Classics of Literature",
+      "Category: Novels"
+    ]
+  },
+  {
+    "book_id": 6761,
+    "title": "The Adventures of Ferdinand Count Fathom — Complete",
+    "author": "T. (Tobias) Smollett",
+    "author_death_year": 1771,
+    "genre": "Adventure",
+    "source": "topic",
+    "word_count": 164715,
+    "text_url": "https://www.gutenberg.org/ebooks/6761.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/6761",
+    "subjects": [
+      "Adventure stories",
+      "Gothic fiction"
+    ],
+    "bookshelves": [
+      "Best Books Ever Listings",
+      "Category: British Literature",
+      "Category: Novels"
+    ]
+  },
+  {
+    "book_id": 76,
+    "title": "Adventures of Huckleberry Finn",
+    "author": "Mark Twain",
+    "author_death_year": 1910,
+    "genre": "Adventure",
+    "source": "topic",
+    "word_count": 114130,
+    "text_url": "https://www.gutenberg.org/ebooks/76.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/76",
+    "subjects": [
+      "Adventure stories",
+      "Bildungsromans",
+      "Boys -- Fiction",
+      "Finn, Huckleberry (Fictitious character) -- Fiction",
+      "Fugitive slaves -- Fiction",
+      "Humorous stories",
+      "Male friendship -- Fiction",
+      "Mississippi River -- Fiction",
+      "Missouri -- Fiction",
+      "Race relations -- Fiction",
+      "Runaway children -- Fiction"
+    ],
+    "bookshelves": [
+      "Banned Books List from the American Library Association",
+      "Banned Books from Anne Haight's list",
+      "Best Books Ever Listings",
+      "Category: Adventure",
+      "Category: American Literature",
+      "Category: Classics of Literature",
+      "Category: Novels"
+    ]
+  },
+  {
+    "book_id": 120,
+    "title": "Treasure Island",
+    "author": "Robert Louis Stevenson",
+    "author_death_year": 1894,
+    "genre": "Adventure",
+    "source": "topic",
+    "word_count": 71671,
+    "text_url": "https://www.gutenberg.org/ebooks/120.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/120",
+    "subjects": [
+      "Pirates -- Fiction",
+      "Sea stories",
+      "Treasure Island (Imaginary place) -- Fiction",
+      "Treasure troves -- Fiction"
+    ],
+    "bookshelves": [
+      "Best Books Ever Listings",
+      "Category: Adventure",
+      "Category: British Literature",
+      "Category: Classics of Literature",
+      "Category: Novels",
+      "Children's Literature",
+      "Historical Fiction",
+      "Pirates, Buccaneers, Corsairs, etc."
+    ]
+  },
+  {
+    "book_id": 98,
+    "title": "A Tale of Two Cities",
+    "author": "Charles Dickens",
+    "author_death_year": 1870,
+    "genre": "Classic",
+    "source": "seed",
+    "word_count": 138934,
+    "text_url": "https://www.gutenberg.org/files/98/98-0.txt",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/98",
+    "subjects": [
+      "Historical fiction",
+      "France -- History -- Revolution, 1789-1799 -- Fiction",
+      "London (England) -- History -- 18th century -- Fiction",
+      "War stories",
+      "Executions and executioners -- Fiction",
+      "French -- England -- London -- Fiction",
+      "Lookalikes -- Fiction",
+      "British -- France -- Paris -- Fiction",
+      "Paris (France) -- History -- 1789-1799 -- Fiction"
+    ],
+    "bookshelves": [
+      "Historical Fiction",
+      "Category: Historical Novels",
+      "Category: Classics of Literature",
+      "Category: British Literature"
+    ]
+  },
+  {
+    "book_id": 1400,
+    "title": "Great Expectations",
+    "author": "Charles Dickens",
+    "author_death_year": 1870,
+    "genre": "Classic",
+    "source": "seed",
+    "word_count": 187515,
+    "text_url": "https://www.gutenberg.org/ebooks/1400.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/1400",
+    "subjects": [
+      "Orphans -- Fiction",
+      "England -- Fiction",
+      "Revenge -- Fiction",
+      "Bildungsromans",
+      "Young men -- Fiction",
+      "Man-woman relationships -- Fiction",
+      "Ex-convicts -- Fiction",
+      "Benefactors -- Fiction"
+    ],
+    "bookshelves": [
+      "Best Books Ever Listings",
+      "Category: Novels",
+      "Category: Classics of Literature",
+      "Category: British Literature"
+    ]
+  },
+  {
+    "book_id": 1399,
+    "title": "Anna Karenina",
+    "author": "Leo, graf Tolstoy",
+    "author_death_year": 1910,
+    "genre": "Classic",
+    "source": "seed",
+    "word_count": 352805,
+    "text_url": "https://www.gutenberg.org/ebooks/1399.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/1399",
+    "subjects": [
+      "Adultery -- Fiction",
+      "Didactic fiction",
+      "Love stories",
+      "Married women -- Fiction",
+      "Russia -- Fiction"
+    ],
+    "bookshelves": [
+      "Best Books Ever Listings",
+      "Harvard Classics",
+      "Movie Books",
+      "Category: Novels",
+      "Category: Classics of Literature",
+      "Category: Russian Literature"
+    ]
+  },
+  {
+    "book_id": 135,
+    "title": "Les Misérables",
+    "author": "Victor Hugo",
+    "author_death_year": 1885,
+    "genre": "Classic",
+    "source": "seed",
+    "word_count": 568652,
+    "text_url": "https://www.gutenberg.org/files/135/135-0.txt",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/135",
+    "subjects": [
+      "Historical fiction",
+      "Orphans -- Fiction",
+      "Paris (France) -- Fiction",
+      "Epic literature",
+      "Ex-convicts -- Fiction"
+    ],
+    "bookshelves": [
+      "Historical Fiction",
+      "Banned Books from Anne Haight's list",
+      "Category: Historical Novels",
+      "Category: Novels",
+      "Category: Classics of Literature",
+      "Category: French Literature"
+    ]
+  },
+  {
+    "book_id": 174,
+    "title": "The Picture of Dorian Gray",
+    "author": "Oscar Wilde",
+    "author_death_year": 1900,
+    "genre": "Classic",
+    "source": "seed",
+    "word_count": 82029,
+    "text_url": "https://www.gutenberg.org/ebooks/174.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/174",
+    "subjects": [
+      "Didactic fiction",
+      "Supernatural -- Fiction",
+      "Conduct of life -- Fiction",
+      "Portraits -- Fiction",
+      "Great Britain -- History -- Victoria, 1837-1901 -- Fiction",
+      "London (England) -- History -- 1800-1950 -- Fiction",
+      "Appearance (Philosophy) -- Fiction",
+      "Paranormal fiction"
+    ],
+    "bookshelves": [
+      "Gothic Fiction",
+      "Movie Books",
+      "Category: Novels",
+      "Category: Classics of Literature",
+      "Category: British Literature"
+    ]
+  },
+  {
+    "book_id": 64317,
+    "title": "The Great Gatsby",
+    "author": "F. Scott (Francis Scott) Fitzgerald",
+    "author_death_year": 1940,
+    "genre": "Classic",
+    "source": "seed",
+    "word_count": 51262,
+    "text_url": "https://www.gutenberg.org/ebooks/64317.txt.utf-8",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/64317",
+    "subjects": [
+      "Psychological fiction",
+      "First loves -- Fiction",
+      "Married women -- Fiction",
+      "Rich people -- Fiction",
+      "Long Island (N.Y.) -- Fiction"
+    ],
+    "bookshelves": [
+      "Category: Novels",
+      "Category: Classics of Literature",
+      "Category: American Literature"
+    ]
+  },
+  {
+    "book_id": 219,
+    "title": "Heart of Darkness",
+    "author": "Joseph Conrad",
+    "author_death_year": 1924,
+    "genre": "Classic",
+    "source": "seed",
+    "word_count": 40957,
+    "text_url": "https://www.gutenberg.org/files/219/219-0.txt",
+    "gutenberg_url": "https://www.gutenberg.org/ebooks/219",
+    "subjects": [
+      "Africa -- Fiction",
+      "Europeans -- Africa -- Fiction",
+      "Trading posts -- Fiction",
+      "Degeneration -- Fiction",
+      "Imperialism -- Fiction",
+      "Psychological fiction"
+    ],
+    "bookshelves": [
+      "Best Books Ever Listings",
+      "Movie Books",
+      "Category: Novels",
+      "Category: Classics of Literature",
+      "Category: British Literature"
+    ]
+  }
+]

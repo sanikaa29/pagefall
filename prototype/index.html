@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagefall prototype</title>
+<meta name="claude:search" content="A clickable prototype of a vertical, Reels-style reading feed where every swipe shows a passage from a different classic book. Readers filter by genre, save or skip passages, open a reader to continue, and watch a simple taste profile learn from how long they linger. Looks like a phone app with full-screen paper cards. Also called a book reels or TikTok-for-books prototype.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, bookish, a quiet room with one lamp on.
+   IDEA: a stack of loose book pages you flick through like Reels.
+   PICTURE: the full-screen page itself; each genre gets its own ink colour.
+   COLOUR and TYPE: paper white on near-black, Literata for prose, Inter for the controls.
+   LAYOUT: phone column, sticky genre chips on top, one page per screen, actions at the bottom. */
+:root{color-scheme:light dark;--bg:light-dark(#e9e7e2,#0d0d0f);--paper:light-dark(#ffffff,#1a1a1d);--ink:light-dark(#18181b,#ecebe8);--mute:light-dark(#62626a,#a3a2a8);--line:light-dark(#dcdad4,#2c2c31);--chip:light-dark(#ffffffcc,#1a1a1dcc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{position:relative;max-width:480px;height:100dvh;margin:0 auto;background:var(--bg)}
+.top{position:absolute;inset:0 0 auto;z-index:5;padding:12px 14px 10px;background:linear-gradient(var(--bg) 70%,transparent)}
+.brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.brand b{font:500 20px/1 Literata,serif;letter-spacing:-.01em}
+.brand small{color:var(--mute);font-size:12px}
+.tbtn{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:7px 12px;font-size:13px;min-height:36px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:8px 14px;font-size:13px;min-height:38px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+</style>
+<div class="app">
+  <header class="top">
+    <div class="brand"><b>Pagefall</b><small>prototype · sample passages</small><button class="tbtn" id="tasteBtn">Your taste</button></div>
+    <nav class="chips" id="chips" aria-label="Genres"></nav>
+  </header>
+
+<style>
+.feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.feed::-webkit-scrollbar{display:none}
+.slot{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;padding:118px 14px 18px;display:flex}
+.page{flex:1;display:flex;flex-direction:column;background:var(--paper);border-radius:18px;border:1px solid var(--line);overflow:hidden}
+.band-top{height:8px;background:var(--g)}
+.meta{display:flex;align-items:center;gap:8px;padding:16px 20px 0;font-size:12px;color:var(--mute)}
+.tag{color:var(--g);font-weight:500}
+.setup{margin:10px 20px 0;font:italic 400 14px/1.45 Literata,serif;color:var(--mute)}
+.prose{flex:1;overflow-y:auto;margin:14px 20px 0;font:400 clamp(17px,4.6vw,19px)/1.65 Literata,serif;text-wrap:pretty}
+.book{padding:12px 20px 0;font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:12px}
+.book strong{color:var(--ink);font-weight:500}
+.acts{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px;padding:12px 14px 14px}
+.act{border:1px solid var(--line);background:transparent;border-radius:12px;min-height:46px;font-size:14px}
+.act.go{background:var(--g);border-color:var(--g);color:#fff;font-weight:500}
+.act[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.end{height:100dvh;scroll-snap-align:start;display:grid;place-items:center;text-align:center;padding:120px 30px 30px;color:var(--mute)}
+.end b{display:block;font:500 22px/1.2 Literata,serif;color:var(--ink);margin-bottom:8px}
+.end button{margin-top:14px}
+.hint{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);z-index:4;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:999px;font-size:13px;pointer-events:none;transition:opacity .4s}
+</style>
+  <main class="feed" id="feed" aria-label="Story feed"></main>
+  <div class="hint" id="hint">Swipe up for the next page</div>
+
+<style>
+.sheet{position:absolute;inset:auto 0 0;z-index:10;max-height:88%;background:var(--paper);border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:18px 20px 22px;overflow-y:auto;transform:translateY(105%);transition:transform .3s ease}
+.sheet.open{transform:none}
+.scrim{position:absolute;inset:0;z-index:9;background:#0008;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.sh h2{margin:0;font:500 20px/1.2 Literata,serif}
+.row{display:grid;grid-template-columns:84px 1fr 34px;align-items:center;gap:10px;margin:9px 0;font-size:13px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);transition:width .3s}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.log{margin:10px 0 0;padding:0;list-style:none;font-size:12px;color:var(--mute);max-height:120px;overflow-y:auto}
+.reader p{font:400 18px/1.7 Literata,serif;margin:0 0 14px}
+.reader a{color:var(--ink)}
+.prim{border:0;background:var(--ink);color:var(--paper);border-radius:12px;min-height:44px;padding:0 16px;font-weight:500}
+</style>
+  <div class="scrim" id="scrim"></div>
+  <section class="sheet" id="taste" aria-label="Your taste profile">
+    <div class="sh"><h2>Your taste, live</h2><button class="tbtn" data-close>Close</button></div>
+    <div id="bars"></div>
+    <p class="note">Lingering over 4 s adds +1, a skip under 1.5 s subtracts 0.5, Save adds 2, Continue adds 3. This is the toy version of the taste vector you'll build later with embeddings.</p>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="prim" id="forYou">Rebuild feed for me</button><button class="tbtn" id="reset">Reset</button></div>
+    <ul class="log" id="log"></ul>
+  </section>
+  <section class="sheet reader" id="reader" aria-label="Reader">
+    <div class="sh"><h2 id="rTitle"></h2><button class="tbtn" data-close>Close</button></div>
+    <p id="rText"></p>
+    <p class="note">In Step 2 this opens the full book from Project Gutenberg at this exact spot. For now: <a id="rLink" href="#" target="_blank" rel="noopener">read it on Gutenberg</a>.</p>
+  </section>
+</div>
+
+<script>
+{
+const G={Mystery:'#2f5bd3',Horror:'#b3261e',Romance:'#c2417a',Adventure:'#0f7c86',"Sci-fi":'#6a3df0',Fantasy:'#b8750c',Classic:'#3d3d45'};
+const P=[
+{g:'Mystery',t:'A Scandal in Bohemia',a:'Arthur Conan Doyle',y:1891,u:'https://www.gutenberg.org/ebooks/1661',s:'The coldest mind in London meets the one person who outwits him.',x:'To Sherlock Holmes she is always the woman. I have seldom heard him mention her under any other name. In his eyes she eclipses and predominates the whole of her sex. It was not that he felt any emotion akin to love for Irene Adler. All emotions, and that one particularly, were abhorrent to his cold, precise but admirably balanced mind.'},
+{g:'Horror',t:'The Tell-Tale Heart',a:'Edgar Allan Poe',y:1843,u:'https://www.gutenberg.org/ebooks/search/?query=tell-tale+heart',s:'A narrator insists he is perfectly sane. He is about to prove otherwise.',x:'True!—nervous—very, very dreadfully nervous I had been and am; but why will you say that I am mad? The disease had sharpened my senses—not destroyed—not dulled them. Above all was the sense of hearing acute. I heard all things in the heaven and in the earth. I heard many things in hell. How, then, am I mad? Hearken! and observe how healthily—how calmly I can tell you the whole story.'},
+{g:'Romance',t:'Pride and Prejudice',a:'Jane Austen',y:1813,u:'https://www.gutenberg.org/ebooks/1342',s:'A wealthy stranger moves into the neighbourhood, and every family takes notice.',x:'It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife. However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families, that he is considered the rightful property of some one or other of their daughters.'},
+{g:'Sci-fi',t:'The War of the Worlds',a:'H. G. Wells',y:1898,u:'https://www.gutenberg.org/ebooks/36',s:'Humanity goes about its day, unaware it is being studied from above.',x:'No one would have believed in the last years of the nineteenth century that this world was being watched keenly and closely by intelligences greater than man’s and yet as mortal as his own; that as men busied themselves about their various concerns they were scrutinised and studied, perhaps almost as narrowly as a man with a microscope might scrutinise the transient creatures that swarm and multiply in a drop of water.'},
+{g:'Adventure',t:'Moby-Dick',a:'Herman Melville',y:1851,u:'https://www.gutenberg.org/ebooks/2701',s:'A restless young man signs onto a whaling ship. He has no idea what is coming.',x:'Call me Ishmael. Some years ago—never mind how long precisely—having little or no money in my purse, and nothing particular to interest me on shore, I thought I would sail about a little and see the watery part of the world. It is a way I have of driving off the spleen and regulating the circulation.'},
+{g:'Horror',t:'Frankenstein',a:'Mary Shelley',y:1818,u:'https://www.gutenberg.org/ebooks/84',s:'After two years of obsessive work, a young scientist finally succeeds.',x:'It was on a dreary night of November that I beheld the accomplishment of my toils. With an anxiety that almost amounted to agony, I collected the instruments of life around me, that I might infuse a spark of being into the lifeless thing that lay at my feet. It was already one in the morning; the rain pattered dismally against the panes, and my candle was nearly burnt out.'},
+{g:'Fantasy',t:'Alice’s Adventures in Wonderland',a:'Lewis Carroll',y:1865,u:'https://www.gutenberg.org/ebooks/11',s:'A bored afternoon on a riverbank is about to become very strange.',x:'Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use of a book,” thought Alice “without pictures or conversations?”'},
+{g:'Adventure',t:'Treasure Island',a:'Robert Louis Stevenson',y:1883,u:'https://www.gutenberg.org/ebooks/120',s:'The treasure is still buried, and he won’t say exactly where.',x:'Squire Trelawney, Dr. Livesey, and the rest of these gentlemen having asked me to write down the whole particulars about Treasure Island, from the beginning to the end, keeping nothing back but the bearings of the island, and that only because there is still treasure not yet lifted, I take up my pen in the year of grace 17—.'},
+{g:'Classic',t:'A Tale of Two Cities',a:'Charles Dickens',y:1859,u:'https://www.gutenberg.org/ebooks/98',s:'Two cities on the edge of revolution, and an age of extremes.',x:'It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness, it was the epoch of belief, it was the epoch of incredulity, it was the season of Light, it was the season of Darkness, it was the spring of hope, it was the winter of despair.'}
+].map((p,i)=>({...p,id:i}));
+
+const $=id=>document.getElementById(id);
+const feed=$('feed'),chips=$('chips');
+const genres=Object.keys(G);
+let active='All',order=P.slice(),saved=new Set();
+let score=Object.fromEntries(genres.map(g=>[g,0]));
+try{const s=JSON.parse(localStorage.getItem('pf-taste')||'null');if(s){score={...score,...s.score};saved=new Set(s.saved)}}catch(e){}
+const persist=()=>{try{localStorage.setItem('pf-taste',JSON.stringify({score,saved:[...saved]}))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function renderChips(){
+  chips.innerHTML=['All',...genres].map(g=>`<button class="chip" aria-pressed="${g===active}" data-g="${esc(g)}">${esc(g)}</button>`).join('');
+}
+function card(p){
+  return `<section class="slot" data-id="${p.id}"><article class="page" style="--g:${G[p.g]}">
+  <div class="band-top"></div>
+  <div class="meta"><span class="tag">${esc(p.g)}</span><span>· about ${Math.max(1,Math.round(p.x.split(' ').length/200*60))} s read</span></div>
+  <p class="setup">${esc(p.s)}</p>
+  <div class="prose">${esc(p.x)}</div>
+  <div class="book"><strong>${esc(p.t)}</strong> · ${esc(p.a)}, ${p.y}</div>
+  <div class="acts">
+    <button class="act" data-a="skip">Skip</button>
+    <button class="act" data-a="save" aria-pressed="${saved.has(p.id)}">${saved.has(p.id)?'Saved':'Save'}</button>
+    <button class="act go" data-a="go">Continue reading</button>
+  </div></article></section>`;
+}
+function renderFeed(){
+  const list=order.filter(p=>active==='All'||p.g===active);
+  feed.innerHTML=list.map(card).join('')+`<div class="end"><div><b>You’ve reached the end of the sample shelf</b>Step 2 swaps these for thousands of real passages.<br><button class="prim" id="again">Start over</button></div></div>`;
+  feed.scrollTop=0;observe();
+}
+
+const log=[];
+function bump(g,v,why){
+  score[g]=Math.round((score[g]+v)*10)/10;persist();
+  log.unshift(`${why} · ${g} ${v>0?'+':''}${v}`);if(log.length>30)log.pop();
+  renderBars();
+}
+function renderBars(){
+  const max=Math.max(3,...genres.map(g=>Math.abs(score[g])));
+  $('bars').innerHTML=genres.map(g=>`<div class="row" style="--g:${G[g]}"><span>${esc(g)}</span><div class="bar"><i style="width:${Math.max(0,score[g])/max*100}%"></i></div><span>${score[g]}</span></div>`).join('');
+  $('log').innerHTML=log.map(l=>`<li>${esc(l)}</li>`).join('');
+}
+
+let io,cur=null,since=0;
+function settle(){
+  if(cur==null)return;
+  const p=P[cur],ms=Date.now()-since;
+  if(ms>4000)bump(p.g,1,`Read ${Math.round(ms/1000)} s`);
+  else if(ms<1500)bump(p.g,-0.5,'Quick skip');
+}
+function observe(){
+  if(io)io.disconnect();cur=null;
+  io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&e.intersectionRatio>.6){const id=+e.target.dataset.id;if(id!==cur){settle();cur=id;since=Date.now()}}}},{root:feed,threshold:[.6]});
+  feed.querySelectorAll('.slot').forEach(s=>io.observe(s));
+}
+
+const open=id=>{$('scrim').classList.add('open');$(id).classList.add('open')};
+const close=()=>{$('scrim').classList.remove('open');document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('open'))};
+
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;settle();active=b.dataset.g;renderChips();renderFeed()});
+feed.addEventListener('click',e=>{
+  if(e.target.id==='again'){feed.scrollTo({top:0,behavior:'smooth'});return}
+  const b=e.target.closest('.act');if(!b)return;
+  const slot=b.closest('.slot'),p=P[+slot.dataset.id];
+  if(b.dataset.a==='skip'){bump(p.g,-0.5,'Skipped');since=Date.now()+1e9;const n=slot.nextElementSibling;if(n)n.scrollIntoView({behavior:'smooth'})}
+  if(b.dataset.a==='save'){const on=!saved.has(p.id);on?saved.add(p.id):saved.delete(p.id);b.setAttribute('aria-pressed',on);b.textContent=on?'Saved':'Save';if(on)bump(p.g,2,'Saved');else persist()}
+  if(b.dataset.a==='go'){bump(p.g,3,'Continued');$('rTitle').textContent=p.t;$('rText').textContent=p.x;$('rLink').href=p.u;open('reader')}
+});
+$('tasteBtn').addEventListener('click',()=>{renderBars();open('taste')});
+$('scrim').addEventListener('click',close);
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',close));
+$('forYou').addEventListener('click',()=>{
+  order=P.slice().sort((a,b)=>(score[b.g]-score[a.g])||(Math.random()-.5));
+  active='All';renderChips();renderFeed();close();
+});
+$('reset').addEventListener('click',()=>{genres.forEach(g=>score[g]=0);saved.clear();log.length=0;order=P.slice();persist();renderBars();renderChips();renderFeed()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')close();
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();feed.scrollBy({top:(e.key==='ArrowDown'?1:-1)*feed.clientHeight,behavior:'smooth'})}
+});
+feed.addEventListener('scroll',()=>{$('hint').style.opacity=0},{once:true});
+setTimeout(()=>{$('hint').style.opacity=0},5000);
+
+renderChips();renderFeed();renderBars();
+}
+</script>
+</body>
+</html>
