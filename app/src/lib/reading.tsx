@@ -6,6 +6,8 @@
  *    or when you read it in the reader. Each passage counts once per day.
  *  - Progress per book, for books opened with "Continue reading": which of
  *    the book's passages in our sample you've read.
+ *  - Completed readings: passages you opened in the reader and read to the
+ *    end (through every continuation page). The Bookshelf lists these.
  *
  * The streak is the number of days in a row you hit your daily goal, ending
  * today (or yesterday, if today's goal isn't reached yet).
@@ -18,6 +20,7 @@ import { KEYS, usePersistedState } from './storage';
 type ReadingState = {
   days: Record<string, string[]>; // "2026-12-07" -> passage ids counted that day
   books: Record<string, string[]>; // book id -> passage ids read in the reader
+  finished: string[]; // passages read to the end in the reader, oldest first
 };
 
 type ReadingApi = {
@@ -29,12 +32,14 @@ type ReadingApi = {
   countPage: (passageId: string) => void;
   openBook: (bookId: number) => void;
   markRead: (bookId: number, passageId: string) => void;
+  finished: string[];
+  markFinished: (passageId: string) => void;
   progressOf: (bookId: number) => { read: number; total: number } | null; // null = never opened
 };
 
 const KEEP_DAYS = 90; // older days are dropped to keep storage small
 
-const empty = (): ReadingState => ({ days: {}, books: {} });
+const empty = (): ReadingState => ({ days: {}, books: {}, finished: [] });
 
 /** Local date as "YYYY-MM-DD", `daysAgo` days before today. */
 export function dayKey(daysAgo = 0): string {
@@ -85,6 +90,11 @@ export function ReadingProvider({ children }: { children: ReactNode }) {
     [setState, countPage],
   );
 
+  const markFinished = useCallback(
+    (passageId: string) => setState((s) => (s.finished.includes(passageId) ? s : { ...s, finished: [...s.finished, passageId] })),
+    [setState],
+  );
+
   const progressOf = (bookId: number) => {
     const read = state.books[bookId];
     return read ? { read: read.length, total: passagesPerBook.get(bookId) ?? read.length } : null;
@@ -101,7 +111,19 @@ export function ReadingProvider({ children }: { children: ReactNode }) {
 
   return (
     <ReadingContext.Provider
-      value={{ loaded, todayPages, goal: dailyGoal, goalMet, streak, countPage, openBook, markRead, progressOf }}
+      value={{
+        loaded,
+        todayPages,
+        goal: dailyGoal,
+        goalMet,
+        streak,
+        countPage,
+        openBook,
+        markRead,
+        finished: state.finished,
+        markFinished,
+        progressOf,
+      }}
     >
       {children}
     </ReadingContext.Provider>

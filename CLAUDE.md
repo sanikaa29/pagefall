@@ -59,9 +59,12 @@ from reading signals (dwell time, quick skips, saves, continues).
      Atkinson Hyperlegible for dyslexia, plain sans Inter), night reading (off / on / after 9 pm until
      6 am), daily goal. Night mode = a warm low-blue `night` variant of every genre theme in
      `lib/themes.ts` (contrast-checked like the others); `useMode()` gives light / dark / night.
-   - Bookshelf (`app/shelf.tsx`): Hearted and Saved grouped by book with the genre colour, a progress
-     bar for books opened with Continue reading (passages read / passages in the sample), tap to
-     open, long-press to remove with Undo, friendly empty state.
+   - Bookshelf (`app/shelf/index.tsx`): three sections in order Completed reading (passages read to
+     the end in the reader), Saved, Liked; each shows its 4 newest books as rows, with a progress bar
+     for books opened with Continue reading. "Open shelf" (or a row) opens `app/shelf/[kind].tsx`, a
+     bookcase of genre-coloured spines in library order (genre, then title). Hover (web) or tap
+     slides a book out and a bottom panel shows title + the hook, Read, and Remove (with Undo; not on
+     Completed). Shelf logic in `lib/shelf.ts`, components in `components/library/`.
    - Streaks and goals (`lib/reading.tsx`): a page = a card on screen > 4 s or a passage read in the
      reader (scrolled 70% through); each passage counts once a day. Header badge = ring toward
      today's goal + flame + streak days (days in a row the goal was met); a pulse, sparks and a short
