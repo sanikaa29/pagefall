@@ -6,7 +6,8 @@
  * It uses the book's genre theme (card colours), sizes the text to the screen
  * and the reader's Text size / Font settings, and records reading: a passage
  * counts as read (a page toward the daily goal, and Bookshelf progress) once
- * you've scrolled 70% of the way through it.
+ * you've scrolled 70% of the way through it. Reading every page to the end
+ * puts it on the "Completed reading" shelf.
  */
 import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -33,7 +34,7 @@ export default function ReaderScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const passage = getPassage(id);
   const t = getTheme(passage ? getBook(passage.book_id).genre : 'Classic', mode);
-  const { markRead } = useReading();
+  const { markRead, markFinished } = useReading();
 
   // 17 px on small phones up to 20 px on tablets and desktops (before the
   // Text size setting), with roomier lines than the cards.
@@ -55,6 +56,9 @@ export default function ReaderScreen() {
         markRead(passage.book_id, partId);
       }
     }
+    // Every page of this reading done: it goes on the "Completed reading" shelf.
+    const parts = passageWithContinuation(passage);
+    if (parts.every((part) => marked.current.has(part.id))) markFinished(passage.id);
   };
   const onScroll = ({ nativeEvent: e }: { nativeEvent: NativeScrollEvent }) => {
     viewport.current = { y: e.contentOffset.y, height: e.layoutMeasurement.height };
