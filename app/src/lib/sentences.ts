@@ -37,3 +37,13 @@ export function splitSentences(text: string): Sentence[] {
 export function joinSentences(sentences: Sentence[]): string {
   return sentences.map((s, i) => (i === 0 ? '' : s.para === sentences[i - 1].para ? ' ' : '\n') + s.text).join('');
 }
+
+/**
+ * Ends like a finished sentence: . ! ? (plus closing quotes), or a broken-off
+ * line of dialogue ("I thought you—”). Not "he said:", "Dear Sir," or
+ * "he cried out--" (a dash outside quotes introduces speech).
+ * Same rule as is_complete() in pipeline/make_feed_sample.py.
+ */
+export function isComplete(sentence: string): boolean {
+  return /([.!?]["”’')\]]*|(—|--)["”’]+)$/.test(sentence.trim());
+}

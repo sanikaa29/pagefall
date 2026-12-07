@@ -51,6 +51,7 @@ type Props = {
 export function PassageCard(props: Props) {
   const { passage, theme: t, layout: l, height, saved, hearted } = props;
   const book = getBook(passage.book_id);
+  const cardText = passage.card_text ?? passage.text;
 
   // Double-tap: two taps on the text within 300 ms.
   const lastTap = useRef(0);
@@ -78,21 +79,26 @@ export function PassageCard(props: Props) {
         <View style={styles.body}>
           {/* Text column: tap twice to heart. */}
           <Pressable onPress={onTextPress} style={[styles.textCol, { paddingLeft: l.pad }]} accessible={false}>
-            <Text style={[styles.meta, { color: t.mute, marginTop: l.compact ? 10 : 16 }]}>
+            <Text style={[styles.meta, { color: t.mute, marginTop: l.compact ? 10 : l.tight ? 12 : 16 }]}>
               <Text style={{ color: t.tag, fontFamily: FONTS.uiMedium }}>{book.genre}</Text> · {readingTime(passage.word_count)}
             </Text>
-            {passage.chapter_hint && !l.compact ? (
+            {/* The chapter line is hidden on short or narrow screens, to leave room for
+                the passage (the reader still shows it). */}
+            {passage.chapter_hint && !l.tight ? (
               <Text style={[styles.setup, { color: t.mute, fontFamily: l.prose.font.italic }]} numberOfLines={1}>
                 {passage.chapter_hint}
               </Text>
             ) : null}
 
             <FittedProse
-              text={passage.card_text ?? passage.text}
-              keepStart={passage.position === 0}
+              text={cardText}
+              // A book's opening card keeps its first line (trims from the end), but
+              // only if the card text really starts there (very long first lines
+              // make the pipeline pick a window further in).
+              keepStart={passage.position === 0 && passage.text.startsWith(cardText.slice(0, 40))}
               prose={l.prose}
               color={t.ink}
-              marginTop={l.compact ? 6 : 12}
+              marginTop={l.tight ? 8 : 12}
             />
 
             <Text style={[styles.book, { color: t.mute, borderTopColor: t.line }]} numberOfLines={1}>
@@ -131,7 +137,7 @@ export function PassageCard(props: Props) {
           </View>
         </View>
 
-        <View style={[styles.actions, { padding: l.compact ? 8 : 12, paddingHorizontal: l.pad - 4 }]}>
+        <View style={[styles.actions, { padding: l.tight ? 8 : 12, paddingHorizontal: l.pad - 4 }]}>
           <Pressable
             onPress={props.onSkip}
             accessibilityRole="button"

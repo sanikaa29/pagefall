@@ -14,7 +14,7 @@
  */
 import { useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { TEXT_SIZES, useSettings } from './settings';
+import { MIN_CARD_SIZE, TEXT_SIZES, useSettings } from './settings';
 import { PROSE_FONTS } from './theme';
 
 const MIN_COLUMN = 320;
@@ -25,6 +25,7 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 export type Prose = {
   size: number;
   line: number; // line height
+  min: number; // smallest size a card may shrink to (see MIN_CARD_SIZE)
   font: { regular: string; italic: string; medium: string }; // font family names
 };
 
@@ -33,12 +34,13 @@ export function useProse(baseSize: number, lineFactor = 1): Prose {
   const { textSize, font } = useSettings();
   const face = PROSE_FONTS[font];
   const size = Math.round(baseSize * TEXT_SIZES[textSize] * 2) / 2;
-  return { size, line: Math.round(size * face.line * lineFactor), font: face };
+  return { size, line: Math.round(size * face.line * lineFactor), min: Math.min(size, MIN_CARD_SIZE[textSize]), font: face };
 }
 
 export type FeedLayout = {
   columnWidth: number;
   compact: boolean;
+  tight: boolean; // short or narrow screen: trim the spacing around the text
   prose: Prose;
   pad: number; // inner card padding
   gutter: number; // space around the card
@@ -54,6 +56,7 @@ export function useFeedLayout(): FeedLayout {
   const usableHeight = height - insets.top - insets.bottom;
   const columnWidth = Math.min(usableWidth, MAX_COLUMN);
   const compact = usableHeight < 560;
+  const smallPhone = columnWidth < 400; // iPhone SE / mini and small Androids
 
   // 0 on the narrowest phones, 1 at the full column width.
   const t = clamp((columnWidth - MIN_COLUMN) / (MAX_COLUMN - MIN_COLUMN), 0, 1);
@@ -62,9 +65,11 @@ export function useFeedLayout(): FeedLayout {
   return {
     columnWidth,
     compact,
+    tight: compact || smallPhone,
     prose,
-    pad: Math.round(compact ? 12 : 14 + t * 8),
-    gutter: Math.round(compact ? 8 : 10 + t * 6),
+    // Small phones get tighter padding, so more of the passage fits on a card.
+    pad: Math.round(compact || smallPhone ? 12 : 14 + t * 8),
+    gutter: Math.round(compact || smallPhone ? 8 : 10 + t * 6),
     railWidth: columnWidth < 360 ? 50 : 58,
     insets,
   };
