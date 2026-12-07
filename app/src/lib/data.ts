@@ -23,6 +23,7 @@ export type Passage = {
   hook: boolean; // true = show as a feed card
   hook_score: number;
   text: string; // paragraphs separated by blank lines
+  card_text?: string; // feed cards only: the best 100-160 word window, ending on a cliffhanger
 };
 
 type FeedSample = { books: Record<string, Book>; passages: Passage[] };

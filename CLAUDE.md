@@ -52,9 +52,30 @@ from reading signals (dwell time, quick skips, saves, continues).
      cross-fades between genres. `npm run check:contrast` checks WCAG AA for every theme in light and
      dark mode. `lib/layout.ts` scales type and padding, centres a ≤520 px column on wide screens and
      has a compact mode for landscape. Every button is ≥44 px. Screenshots are in `docs/screenshots/`.
-4. **Supabase:** store passages, users, and reading events; save the taste profile per user.
+3.5 ✅ **Reader features** (all stored on the phone for now):
+   - `app/src/lib/storage.ts` is the only module that touches storage (`load` / `save` +
+     `usePersistedState`); keys `pf-taste`, `pf-settings`, `pf-reading`. Step 4 points it at Supabase.
+   - Settings screen (`app/settings.tsx`, gear icon): text size S/M/L/XL, prose font (Literata,
+     Atkinson Hyperlegible for dyslexia, plain sans Inter), night reading (off / on / after 9 pm until
+     6 am), daily goal. Night mode = a warm low-blue `night` variant of every genre theme in
+     `lib/themes.ts` (contrast-checked like the others); `useMode()` gives light / dark / night.
+   - Bookshelf (`app/shelf.tsx`): Hearted and Saved grouped by book with the genre colour, a progress
+     bar for books opened with Continue reading (passages read / passages in the sample), tap to
+     open, long-press to remove with Undo, friendly empty state.
+   - Streaks and goals (`lib/reading.tsx`): a page = a card on screen > 4 s or a passage read in the
+     reader (scrolled 70% through); each passage counts once a day. Header badge = ring toward
+     today's goal + flame + streak days (days in a row the goal was met); a pulse, sparks and a short
+     toast when the goal is hit.
+   - Cliffhanger cards: `make_feed_sample.py` adds `card_text` to each hook, the best 100-160 word
+     window of full sentences, preferring a suspenseful last sentence (rule-based for now). The card's
+     `FittedProse` drops whole sentences if it still doesn't fit (from the start, or from the end
+     for a book's opening passage), so cards never show "…". The reader shows the full passage.
+4. **Supabase:** store passages, users, and reading events; save the taste profile, settings,
+   Bookshelf and reading progress per user (swap the body of `lib/storage.ts`).
 5. **AI layer:** local embeddings for every passage; LLM hook score + spoiler check + one-line setup
    per passage (offline batch); taste-vector recommender with ~15% exploration.
+   - **AI cliffhangers:** the LLM picks each card's window and cut-off, replacing the `card_text` rule.
+   - **Mood picker:** choose a mood ("cosy", "eerie", "swept away") and the feed follows it.
 6. **Extras:** "Catch me up" summaries, vibe search, quote cards, audio mode.
 
 ## Recommender (target design)

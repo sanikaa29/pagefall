@@ -1,0 +1,72 @@
+/**
+ * Reader settings: text size, prose font, night reading mode and the daily
+ * page goal. Saved through storage.ts.
+ *
+ * Also works out the colour "mode" every screen draws with:
+ *   light / dark  follow the phone's own setting
+ *   night         warm, low-blue colours for reading in bed; switched on in
+ *                 Settings, or automatically from 9 pm to 6 am
+ */
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { useColorScheme } from 'react-native';
+import { KEYS, usePersistedState } from './storage';
+
+export const TEXT_SIZES = { S: 0.88, M: 1, L: 1.14, XL: 1.3 } as const; // multiplier on the base size
+export type TextSize = keyof typeof TEXT_SIZES;
+
+export type ProseFont = 'literata' | 'atkinson' | 'sans';
+export type NightSetting = 'off' | 'on' | 'auto';
+export type Mode = 'light' | 'dark' | 'night';
+
+export type Settings = {
+  textSize: TextSize;
+  font: ProseFont;
+  night: NightSetting;
+  dailyGoal: number; // pages per day
+};
+
+const defaults = (): Settings => ({ textSize: 'M', font: 'literata', night: 'off', dailyGoal: 5 });
+
+type SettingsApi = Settings & {
+  update: (change: Partial<Settings>) => void;
+};
+
+const SettingsContext = createContext<SettingsApi | null>(null);
+
+export function SettingsProvider({ children }: { children: ReactNode }) {
+  const [settings, setSettings] = usePersistedState<Settings>(KEYS.settings, defaults, (stored) => ({
+    ...defaults(),
+    ...stored,
+  }));
+  const update = (change: Partial<Settings>) => setSettings((s) => ({ ...s, ...change }));
+  return <SettingsContext.Provider value={{ ...settings, update }}>{children}</SettingsContext.Provider>;
+}
+
+export function useSettings(): SettingsApi {
+  const api = useContext(SettingsContext);
+  if (!api) throw new Error('useSettings must be used inside <SettingsProvider>');
+  return api;
+}
+
+/** "Auto" night mode runs from 9 pm until 6 am. */
+export const isNightHour = (date: Date) => date.getHours() >= 21 || date.getHours() < 6;
+
+/** The current hour's night status, re-checked every minute. */
+function useNightHour(): boolean {
+  const [night, setNight] = useState(() => isNightHour(new Date()));
+  useEffect(() => {
+    const timer = setInterval(() => setNight(isNightHour(new Date())), 60_000);
+    return () => clearInterval(timer);
+  }, []);
+  return night;
+}
+
+/** Which colours to draw with right now: light, dark or night. */
+export function useMode(): Mode {
+  const scheme = useColorScheme();
+  const nightHour = useNightHour();
+  // Outside <SettingsProvider> (only the root layout) there's no night mode.
+  const night = useContext(SettingsContext)?.night ?? 'off';
+  if (night === 'on' || (night === 'auto' && nightHour)) return 'night';
+  return scheme === 'dark' ? 'dark' : 'light';
+}

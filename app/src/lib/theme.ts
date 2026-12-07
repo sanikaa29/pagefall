@@ -3,7 +3,7 @@
  * paper cards on a warm grey (light) or near-black (dark) background, one ink
  * colour per genre, Literata for prose and Inter for the controls.
  */
-import { useColorScheme } from 'react-native';
+import { useMode, type ProseFont } from './settings';
 
 export const GENRES = ['Mystery', 'Horror', 'Romance', 'Adventure', 'Sci-fi', 'Fantasy', 'Classic'] as const;
 export type Genre = (typeof GENRES)[number];
@@ -40,11 +40,32 @@ const dark: typeof light = {
   chip: '#1a1a1dcc',
 };
 
+// Night reading: warm browns and amber, soft cream text, no bright blues.
+const night: typeof light = {
+  genre: {
+    Mystery: '#c9a878',
+    Horror: '#d0705a',
+    Romance: '#d98b7a',
+    Adventure: '#a8a060',
+    'Sci-fi': '#e3b06a',
+    Fantasy: '#c49a3c',
+    Classic: '#a89880',
+  },
+  bg: '#140d08',
+  paper: '#1f160f',
+  ink: '#e3cfae',
+  mute: '#ad967a',
+  line: '#3a2a1c',
+  chip: '#1f160fcc',
+};
+
 export type Palette = typeof light;
 
-/** The palette for the phone's current light/dark setting. */
+const PALETTES = { light, dark, night };
+
+/** The neutral palette (settings, shelf, taste sheet) for the current mode. */
 export function usePalette(): Palette {
-  return useColorScheme() === 'dark' ? dark : light;
+  return PALETTES[useMode()];
 }
 
 /**
@@ -57,4 +78,28 @@ export const FONTS = {
   proseMedium: 'Literata_500Medium',
   ui: 'Inter_400Regular',
   uiMedium: 'Inter_500Medium',
+};
+
+/**
+ * The three prose font choices in Settings. Atkinson Hyperlegible was designed
+ * by the Braille Institute so letters are hard to confuse (b/d, I/l/1), which
+ * many readers with dyslexia find easier. Line height is per font because
+ * the faces have different proportions.
+ */
+export const PROSE_FONTS: Record<ProseFont, { label: string; regular: string; italic: string; medium: string; line: number }> = {
+  literata: {
+    label: 'Literata',
+    regular: 'Literata_400Regular',
+    italic: 'Literata_400Regular_Italic',
+    medium: 'Literata_500Medium',
+    line: 1.55,
+  },
+  atkinson: {
+    label: 'Atkinson Hyperlegible',
+    regular: 'AtkinsonHyperlegible_400Regular',
+    italic: 'AtkinsonHyperlegible_400Regular_Italic',
+    medium: 'AtkinsonHyperlegible_700Bold',
+    line: 1.5,
+  },
+  sans: { label: 'Plain sans', regular: 'Inter_400Regular', italic: 'Inter_400Regular', medium: 'Inter_500Medium', line: 1.5 },
 };

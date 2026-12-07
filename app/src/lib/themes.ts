@@ -2,7 +2,8 @@
  * Genre themes: each genre gets its own "atmosphere" for the card and the
  * screen behind it, built only from colours, gradients and faint SVG patterns.
  *
- * Every theme has a light and a dark variant. The text colours are checked
+ * Every theme has a light, a dark and a night variant (night = warm, low-blue
+ * colours for reading in bed; see nightTheme below). The text colours are checked
  * for WCAG AA contrast (4.5:1 for normal text) against both ends of each
  * gradient, with the pattern overlay at full strength, by
  * `node scripts/check-contrast.ts`. Run it after changing any colour here.
@@ -40,7 +41,30 @@ type Variant = Omit<GenreTheme, 'key'>;
 
 const none: Pattern = { kind: 'none', color: '#000', opacity: 0 };
 
-export const THEMES: Record<string, { light: Variant; dark: Variant }> = {
+/**
+ * Night reading variant: every genre shares warm dark-brown cards and soft
+ * cream text (less glare and blue light than white on black). Each genre keeps
+ * its pattern and a toned-down, warm version of its accent, so you can still
+ * tell genres apart, but bright themes like Romance don't flash.
+ */
+function nightTheme(genre: Partial<Variant> & Pick<Variant, 'screen' | 'tag' | 'accent' | 'onAccent'>): Variant {
+  return {
+    screenInk: '#ead6bd',
+    screenPattern: { kind: 'vignette', color: '#000000', opacity: 0.5 },
+    card: ['#26190f', '#1a110a'],
+    cardPattern: { kind: 'vignette', color: '#000000', opacity: 0.25 },
+    ink: '#e3cfae',
+    mute: '#ad967a',
+    line: '#3d2b1d',
+    heart: '#e8705a',
+    ...genre,
+  };
+}
+
+const warmGlow = (opacity: number): Pattern => ({ kind: 'glow', color: '#d9826a', opacity });
+const warmFog = (opacity: number): Pattern => ({ kind: 'fog', color: '#c9a679', opacity });
+
+export const THEMES: Record<string, { light: Variant; dark: Variant; night: Variant }> = {
   // Near-black with deep blood-red accents and a faint vignette.
   Horror: {
     light: {
@@ -71,6 +95,7 @@ export const THEMES: Record<string, { light: Variant; dark: Variant }> = {
       onAccent: '#ffffff',
       heart: '#ff4d5e',
     },
+    night: nightTheme({ screen: ['#1e0f0a', '#0c0604'], tag: '#e08a6e', accent: '#9a3f2c', onAccent: '#f5e6d3' }),
   },
 
   // Foggy slate grey / noir, with a muted gold accent.
@@ -103,6 +128,14 @@ export const THEMES: Record<string, { light: Variant; dark: Variant }> = {
       onAccent: '#14181c',
       heart: '#ff4d5e',
     },
+    night: nightTheme({
+      screen: ['#1b1610', '#0b0906'],
+      screenPattern: warmFog(0.08),
+      cardPattern: warmFog(0.05),
+      tag: '#cfb48a',
+      accent: '#a88e62',
+      onAccent: '#1a120b',
+    }),
   },
 
   // Soft blush and rose, warm and light.
@@ -135,6 +168,14 @@ export const THEMES: Record<string, { light: Variant; dark: Variant }> = {
       onAccent: '#1e0c15',
       heart: '#ff5c8a',
     },
+    night: nightTheme({
+      screen: ['#221310', '#100806'],
+      screenPattern: warmGlow(0.1),
+      cardPattern: warmGlow(0.06),
+      tag: '#e8998a',
+      accent: '#c97a66',
+      onAccent: '#1a0e0a',
+    }),
   },
 
   // Deep indigo / space with a faint star-dot pattern and a cyan accent.
@@ -167,6 +208,14 @@ export const THEMES: Record<string, { light: Variant; dark: Variant }> = {
       onAccent: '#061024',
       heart: '#ff4d7a',
     },
+    night: nightTheme({
+      screen: ['#1c1214', '#0b0708'],
+      screenPattern: { kind: 'stars', color: '#e8c48a', opacity: 0.35 },
+      cardPattern: { kind: 'stars', color: '#e8c48a', opacity: 0.16 },
+      tag: '#e3b06a',
+      accent: '#c99a50',
+      onAccent: '#140d08',
+    }),
   },
 
   // Parchment and forest green with gold.
@@ -199,6 +248,13 @@ export const THEMES: Record<string, { light: Variant; dark: Variant }> = {
       onAccent: '#13241a',
       heart: '#ff5c6c',
     },
+    night: nightTheme({
+      screen: ['#151a0e', '#090b06'],
+      line: '#5a4520',
+      tag: '#d9b45a',
+      accent: '#c49a3c',
+      onAccent: '#13100a',
+    }),
   },
 
   // Ocean teal and sand, with a faint map-grid pattern.
@@ -231,6 +287,14 @@ export const THEMES: Record<string, { light: Variant; dark: Variant }> = {
       onAccent: '#0a2427',
       heart: '#ff5c6c',
     },
+    night: nightTheme({
+      screen: ['#17150d', '#0a0906'],
+      screenPattern: { kind: 'grid', color: '#c9a679', opacity: 0.07 },
+      cardPattern: { kind: 'grid', color: '#c9a679', opacity: 0.05 },
+      tag: '#c8bc80',
+      accent: '#a89a5a',
+      onAccent: '#14110a',
+    }),
   },
 
   // Warm paper and ink black.
@@ -263,13 +327,14 @@ export const THEMES: Record<string, { light: Variant; dark: Variant }> = {
       onAccent: '#15130f',
       heart: '#ff5c6c',
     },
+    night: nightTheme({ screen: ['#1a140e', '#0b0805'], tag: '#d8c6a5', accent: '#d8c6a5', onAccent: '#1a120b' }),
   },
 };
 
-/** The theme for a genre in light or dark mode (Classic for anything unknown). */
-export function getTheme(genre: string, scheme: 'light' | 'dark'): GenreTheme {
+/** The theme for a genre in light, dark or night mode (Classic for anything unknown). */
+export function getTheme(genre: string, mode: 'light' | 'dark' | 'night'): GenreTheme {
   const variants = THEMES[genre] ?? THEMES.Classic;
-  return { key: `${genre}-${scheme}`, ...variants[scheme] };
+  return { key: `${genre}-${mode}`, ...variants[mode] };
 }
 
 /** True for light colours: used to pick light or dark status-bar icons. */

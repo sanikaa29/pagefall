@@ -14,6 +14,9 @@ How passages are picked, per book:
      are some of the best hooks there are.
   4. Store each hook plus the CONTINUATION passages right after it, so the
      app's reader can show what happens next.
+  5. Give each hook a `card_text`: the best 100-160 word window of the
+     passage, so the feed card fits one screen without a "…" (see
+     card_window). The reader still shows the full passage.
 
 Only hooks appear as cards in the feed; continuations are for the reader.
 
@@ -43,10 +46,106 @@ MAX_BYTES = 4_000_000
 
 QUOTES = "\"“‘'"
 
+CARD_MIN_WORDS = 100  # card_text window size
+CARD_MAX_WORDS = 160
+
 
 def sentences(text: str) -> list[str]:
     """Rough sentence split on . ! ? followed by a space."""
     return [s for s in re.split(r"(?<=[.!?])[\"”’]?\s+", text) if s.strip()]
+
+
+# ---- Cliffhanger card text -------------------------------------------------
+
+# A full stop after these words doesn't end a sentence ("Mr. Holmes").
+ABBREVIATIONS = {"mr", "mrs", "ms", "dr", "st", "mme", "mlle", "capt", "col", "gen", "lt",
+                 "rev", "prof", "sr", "jr", "messrs", "no", "vol", "ch", "esq"}
+
+# A sentence ends at . ! ? (plus any closing quotes or brackets), followed by
+# a space and then something that can start a sentence.
+SENTENCE_END = re.compile(r"[.!?][\"”’')\]]*(?=\s+[\"“‘'(\[]?[A-Z0-9])")
+
+
+def split_sentences(paragraph: str) -> list[str]:
+    """Split one paragraph into full sentences, skipping "Mr." and initials like "J."."""
+    result, start = [], 0
+    for m in SENTENCE_END.finditer(paragraph):
+        last_word = re.findall(r"[A-Za-z]+", paragraph[start: m.start() + 1])
+        word = last_word[-1] if last_word else ""
+        if paragraph[m.start()] == "." and (word.lower() in ABBREVIATIONS or len(word) == 1):
+            continue
+        result.append(paragraph[start: m.end()].strip())
+        start = m.end()
+    tail = paragraph[start:].strip()
+    if tail:
+        result.append(tail)
+    return result
+
+
+def is_complete(sentence: str) -> bool:
+    """Ends like a finished sentence (a paragraph can end on "—" in dialogue)."""
+    return bool(re.search(r"([.!?]|—|--)[\"”’')\]]*$", sentence))
+
+
+def suspense(sentence: str, is_dialogue: bool) -> float:
+    """How much a closing sentence makes you want to read on.
+
+    A simple rule for now: questions, exclamations and broken-off lines ("—")
+    score highest, a line of dialogue a little less, plain statements zero.
+    In Step 5 the AI hook score replaces this rule.
+    """
+    end = sentence.rstrip("\"”’')] ")
+    if end.endswith(("?", "!", "—", "--")):
+        return 1.0
+    return 0.6 if is_dialogue else 0.0
+
+
+def card_window(text: str, opening: bool) -> str:
+    """The best CARD_MIN_WORDS-CARD_MAX_WORDS window of full sentences.
+
+    Every run of whole sentences in that size range is a candidate. Each one is
+    scored by how suspenseful its last sentence is, with small bonuses for
+    starting at the beginning of a paragraph (cleaner to read cold) and for
+    being longer. A book's opening passage always starts at its first
+    sentence, because first lines are famous hooks.
+    Paragraph breaks inside the window are kept.
+    """
+    # Every sentence, with the paragraph it belongs to.
+    paragraphs = [p for p in text.split("\n\n") if p.strip()]
+    units: list[tuple[int, str]] = []
+    for p_index, para in enumerate(paragraphs):
+        units += [(p_index, s) for s in split_sentences(para)]
+    words = [len(s.split()) for _, s in units]
+
+    best, best_score = None, -1.0
+    for i in range(len(units)):
+        if opening and i > 0:
+            break
+        total = 0
+        for j in range(i, len(units)):
+            total += words[j]
+            if total > CARD_MAX_WORDS:
+                break
+            p_index, last = units[j]
+            if total < CARD_MIN_WORDS or not is_complete(last):
+                continue
+            paragraph_start = i == 0 or units[i - 1][0] != units[i][0]
+            # Dialogue: the sentence has a quote mark, or its paragraph opens with one.
+            dialogue = paragraphs[p_index].lstrip()[:1] in QUOTES or any(q in last for q in "\"“”")
+            score = 2 * suspense(last, dialogue) + 0.5 * paragraph_start + 0.5 * total / CARD_MAX_WORDS
+            if score > best_score:
+                best, best_score = (i, j), score
+    if best is None and opening:
+        return card_window(text, opening=False)  # the first lines are too long: use any window
+    if best is None:
+        return text  # no window fits (e.g. very long sentences, or a short passage)
+
+    # Rebuild the text, joining sentences of the same paragraph with spaces.
+    out, prev_para = "", None
+    for p_index, sentence in units[best[0]: best[1] + 1]:
+        out += ("" if prev_para is None else " " if p_index == prev_para else "\n\n") + sentence
+        prev_para = p_index
+    return out
 
 
 def hook_score(text: str) -> float:
@@ -122,16 +221,19 @@ def main() -> None:
             "url": book["gutenberg_url"],
         }
         for p in stored:
+            is_hook = p["id"] in hook_ids
             out_passages.append({
                 "id": p["id"],
                 "book_id": p["book_id"],
                 "position": p["position"],
                 "chapter_hint": p["chapter_hint"],
                 "word_count": p["word_count"],
-                "hook": p["id"] in hook_ids,  # True = show as a feed card
+                "hook": is_hook,  # True = show as a feed card
                 "hook_score": hook_score(p["text"]),
                 "text": p["text"],
             })
+            if is_hook:  # only feed cards need a card window
+                out_passages[-1]["card_text"] = card_window(p["text"], opening=p["position"] == 0)
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     data = json.dumps({"books": out_books, "passages": out_passages}, ensure_ascii=False, separators=(",", ":"))
@@ -140,6 +242,12 @@ def main() -> None:
     size = len(data.encode("utf-8"))
     hooks = sum(p["hook"] for p in out_passages)
     print(f"{len(out_books)} books, {len(out_passages)} passages ({hooks} feed cards), {size / 1e6:.2f} MB")
+    cards = [p for p in out_passages if p["hook"]]
+    fitted = [p for p in cards if p["card_text"] != p["text"]]
+    cliff = [p for p in fitted if re.search(r"[?!—\"”]|--", p["card_text"].rstrip()[-3:])]
+    lengths = sorted(len(p["card_text"].split()) for p in fitted)
+    print(f"card_text: {len(fitted)}/{len(cards)} cards fitted to {CARD_MIN_WORDS}-{CARD_MAX_WORDS} words "
+          f"(median {lengths[len(lengths) // 2]}), {len(cliff)} end on a suspenseful line")
     if size > MAX_BYTES:
         raise SystemExit(f"Too big: {size:,} bytes (limit {MAX_BYTES:,}). Lower HOOKS_PER_BOOK.")
 
