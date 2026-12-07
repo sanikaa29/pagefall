@@ -4,10 +4,11 @@
  *   read for more than 4 s   +1
  *   quick skip (< 1.5 s)     -0.5
  *   Skip button              -0.5
- *   Save                     +2
+ *   Save (bookmark)          +2
+ *   Heart (I loved this)     +2.5
  *   Continue reading         +3
  *
- * Scores and saved passages are stored on the phone with AsyncStorage, so
+ * Scores, saved and hearted passages are stored on the phone with AsyncStorage, so
  * they survive app restarts. In Step 5 this becomes a taste *vector* built
  * from passage embeddings.
  */
@@ -21,18 +22,23 @@ export type Scores = Record<Genre, number>;
 
 type TasteState = {
   scores: Scores;
-  saved: string[]; // passage ids
+  saved: string[]; // bookmarked passage ids ("read later")
+  hearted: string[]; // liked passage ids ("I loved this")
   log: string[]; // recent events, newest first, e.g. "Saved · Horror +2"
 };
 
 type TasteApi = TasteState & {
   bump: (genre: Genre, delta: number, why: string) => void;
   toggleSave: (passageId: string) => void;
+  toggleHeart: (passageId: string) => void;
   reset: () => void;
 };
 
 const zeroScores = (): Scores => Object.fromEntries(GENRES.map((g) => [g, 0])) as Scores;
-const empty = (): TasteState => ({ scores: zeroScores(), saved: [], log: [] });
+const empty = (): TasteState => ({ scores: zeroScores(), saved: [], hearted: [], log: [] });
+
+/** Add `id` to the list if it's missing, remove it if it's there. */
+const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
 
 const TasteContext = createContext<TasteApi | null>(null);
 
@@ -68,18 +74,18 @@ export function TasteProvider({ children }: { children: ReactNode }) {
     }));
   }, []);
 
-  // Adds or removes a bookmark. The +2 taste signal is added by the caller
-  // (only when saving, not when un-saving).
+  // Add or remove a bookmark / heart. The taste signal (+2 / +2.5) is added
+  // by the caller, and only when switching on, not off.
   const toggleSave = useCallback((passageId: string) => {
-    setState((s) => ({
-      ...s,
-      saved: s.saved.includes(passageId) ? s.saved.filter((id) => id !== passageId) : [...s.saved, passageId],
-    }));
+    setState((s) => ({ ...s, saved: toggle(s.saved, passageId) }));
+  }, []);
+  const toggleHeart = useCallback((passageId: string) => {
+    setState((s) => ({ ...s, hearted: toggle(s.hearted, passageId) }));
   }, []);
 
   const reset = useCallback(() => setState(empty()), []);
 
-  return <TasteContext.Provider value={{ ...state, bump, toggleSave, reset }}>{children}</TasteContext.Provider>;
+  return <TasteContext.Provider value={{ ...state, bump, toggleSave, toggleHeart, reset }}>{children}</TasteContext.Provider>;
 }
 
 /** Access the taste profile from any component under <TasteProvider>. */

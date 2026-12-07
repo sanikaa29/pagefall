@@ -40,7 +40,7 @@ export function TasteSheet({ visible, onClose, onRebuild }: Props) {
         ))}
 
         <Text style={[styles.note, { color: c.mute }]}>
-          Reading over 4 s adds +1, a skip under 1.5 s subtracts 0.5, Save adds 2, Continue adds 3. This toy
+          Reading over 4 s adds +1, a skip under 1.5 s subtracts 0.5, Save adds 2, a heart adds 2.5, Continue adds 3. This toy
           version becomes an embedding-based taste vector in Step 5.
         </Text>
 

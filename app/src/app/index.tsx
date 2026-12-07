@@ -1,22 +1,27 @@
 /**
  * The feed screen: genre chips on top, then a vertical, snapping list with
- * one passage per screen.
+ * one passage per screen, over a background themed by the passage's genre.
  *
  * It also measures "dwell time", how long each passage stays on screen, and
  * turns it into taste signals: over 4 s counts as reading (+1), under 1.5 s
  * as a quick skip (-0.5).
  */
 import { useRouter } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, Platform, Pressable, StyleSheet, Text, View, type ListViewToken } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { FlatList, Platform, StyleSheet, Text, useColorScheme, View, type ListViewToken } from 'react-native';
+import { EndCard } from '@/components/EndCard';
 import { Header, type Filter } from '@/components/Header';
 import { PassageCard } from '@/components/PassageCard';
 import { TasteSheet } from '@/components/TasteSheet';
+import { ThemedBackground } from '@/components/ThemedBackground';
 import { feedPassages, getBook, type Passage } from '@/lib/data';
+import { useFeedLayout } from '@/lib/layout';
 import { forYouOrder, shuffle } from '@/lib/order';
+import { sharePassage } from '@/lib/share';
 import { useTaste } from '@/lib/taste';
-import { FONTS, type Genre, usePalette } from '@/lib/theme';
+import { FONTS, type Genre } from '@/lib/theme';
+import { getTheme, isLight } from '@/lib/themes';
 
 /** A card counts as "on screen" once 60% of it is visible. */
 const VIEWABILITY = { itemVisiblePercentThreshold: 60 };
@@ -24,11 +29,13 @@ const VIEWABILITY = { itemVisiblePercentThreshold: 60 };
 /** The passage currently on screen, and when it appeared. */
 type Viewing = { passage: Passage; index: number; since: number; skipped: boolean };
 
+const genreOf = (p: Passage): Genre => getBook(p.book_id).genre;
+
 export default function FeedScreen() {
-  const c = usePalette();
-  const insets = useSafeAreaInsets();
   const router = useRouter();
-  const { scores, saved, bump, toggleSave } = useTaste();
+  const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
+  const layout = useFeedLayout();
+  const { scores, saved, hearted, bump, toggleSave, toggleHeart } = useTaste();
 
   const [filter, setFilter] = useState<Filter>('All');
   const [order, setOrder] = useState(() => shuffle(feedPassages));
@@ -36,13 +43,17 @@ export default function FeedScreen() {
   const [listHeight, setListHeight] = useState(0);
   const [tasteOpen, setTasteOpen] = useState(false);
   const [hint, setHint] = useState(true);
+  const [toast, setToast] = useState<string | null>(null);
   const listRef = useRef<FlatList<Passage>>(null);
 
-  const genreOf = (p: Passage): Genre => getBook(p.book_id).genre;
   const items = useMemo(
     () => (filter === 'All' || filter === 'For you' ? order : order.filter((p) => genreOf(p) === filter)),
     [order, filter],
   );
+
+  // The background and header follow the genre of the card on screen.
+  const [screenGenre, setScreenGenre] = useState<Genre>(() => (items[0] ? genreOf(items[0]) : 'Classic'));
+  const screenTheme = getTheme(screenGenre, scheme);
 
   // ---- Dwell tracking ---------------------------------------------------
   const viewing = useRef<Viewing | null>(null);
@@ -65,6 +76,7 @@ export default function FeedScreen() {
       if (!top || !passage || viewing.current?.passage.id === passage.id) return;
       settle();
       viewing.current = { passage, index: top.index ?? 0, since: Date.now(), skipped: false };
+      setScreenGenre(genreOf(passage));
     },
     [settle],
   );
@@ -77,10 +89,14 @@ export default function FeedScreen() {
   const selectFilter = (f: Filter) => {
     settle();
     viewing.current = null;
-    if (f === 'For you') setOrder(forYouOrder(feedPassages, scores)); // re-tapping rebuilds it
-    else if (f === 'All' && filter === 'For you') setOrder(shuffle(feedPassages));
+    let next = order;
+    if (f === 'For you') next = forYouOrder(feedPassages, scores); // re-tapping rebuilds it
+    else if (f === 'All' && filter === 'For you') next = shuffle(feedPassages);
+    setOrder(next);
     setFilter(f);
     setListKey((k) => k + 1);
+    const first = f === 'All' || f === 'For you' ? next[0] : next.find((p) => genreOf(p) === f);
+    if (first) setScreenGenre(genreOf(first));
   };
 
   const onSkip = (p: Passage, index: number) => {
@@ -95,6 +111,23 @@ export default function FeedScreen() {
     if (!wasSaved) bump(genreOf(p), 2, 'Saved');
   };
 
+  const onHeart = (p: Passage) => {
+    const wasHearted = hearted.includes(p.id);
+    toggleHeart(p.id);
+    if (!wasHearted) bump(genreOf(p), 2.5, 'Loved');
+  };
+
+  // Double-tap only ever adds a heart (like Instagram); a second double-tap
+  // replays the animation without un-hearting.
+  const onDoubleTap = (p: Passage) => {
+    if (!hearted.includes(p.id)) onHeart(p);
+  };
+
+  const onShare = async (p: Passage) => {
+    const result = await sharePassage(p, getBook(p.book_id));
+    if (result === 'copied') setToast('Copied to clipboard');
+  };
+
   const onContinue = (p: Passage) => {
     bump(genreOf(p), 3, 'Continued');
     router.push({ pathname: '/reader/[id]', params: { id: p.id } });
@@ -105,6 +138,13 @@ export default function FeedScreen() {
     const t = setTimeout(() => setHint(false), 5000);
     return () => clearTimeout(t);
   }, []);
+
+  // Hide the toast after a moment.
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(null), 1800);
+    return () => clearTimeout(t);
+  }, [toast]);
 
   // On the web, the arrow keys move between passages, like the prototype.
   useEffect(() => {
@@ -118,10 +158,34 @@ export default function FeedScreen() {
     return () => window.removeEventListener('keydown', onKey);
   });
 
+  const { insets } = layout;
   return (
-    <View style={[styles.screen, { backgroundColor: c.bg, paddingTop: insets.top, paddingBottom: insets.bottom }]}>
-      <View style={styles.column}>
-        <Header active={filter} onSelect={selectFilter} onOpenTaste={() => setTasteOpen(true)} />
+    <View style={styles.screen}>
+      {/* Fills the whole window, including the sides on tablets and desktops. */}
+      <ThemedBackground theme={screenTheme} />
+      {/* Light status-bar icons on dark backgrounds, dark icons on light ones. */}
+      <StatusBar style={isLight(screenTheme.screenInk) ? 'light' : 'dark'} />
+
+      <View
+        style={[
+          styles.column,
+          {
+            maxWidth: layout.columnWidth,
+            paddingTop: insets.top,
+            paddingBottom: insets.bottom,
+            marginLeft: insets.left,
+            marginRight: insets.right,
+          },
+        ]}
+      >
+        <Header
+          active={filter}
+          onSelect={selectFilter}
+          onOpenTaste={() => setTasteOpen(true)}
+          theme={screenTheme}
+          compact={layout.compact}
+          gutter={layout.gutter}
+        />
 
         {/* The list fills the rest of the screen; each card is exactly this tall. */}
         <View style={styles.listArea} onLayout={(e) => setListHeight(e.nativeEvent.layout.height)}>
@@ -134,14 +198,20 @@ export default function FeedScreen() {
               renderItem={({ item, index }) => (
                 <PassageCard
                   passage={item}
+                  theme={getTheme(genreOf(item), scheme)}
+                  layout={layout}
                   height={listHeight}
                   saved={saved.includes(item.id)}
-                  onSkip={() => onSkip(item, index)}
+                  hearted={hearted.includes(item.id)}
+                  onHeart={() => onHeart(item)}
+                  onDoubleTap={() => onDoubleTap(item)}
                   onSave={() => onSave(item)}
+                  onShare={() => onShare(item)}
+                  onSkip={() => onSkip(item, index)}
                   onContinue={() => onContinue(item)}
                 />
               )}
-              extraData={saved}
+              extraData={[saved, hearted, layout, scheme]}
               pagingEnabled // snap to one card per screen
               decelerationRate="fast"
               showsVerticalScrollIndicator={false}
@@ -152,14 +222,11 @@ export default function FeedScreen() {
               onViewableItemsChanged={onViewableItemsChanged}
               viewabilityConfig={VIEWABILITY}
               onScrollBeginDrag={() => setHint(false)}
-              ListFooterComponent={<EndCard height={listHeight} onRestart={() => goTo(0)} />}
+              ListFooterComponent={<EndCard height={listHeight} theme={screenTheme} onRestart={() => goTo(0)} />}
             />
           )}
-          {hint && (
-            <View style={[styles.hint, { backgroundColor: c.ink }]} pointerEvents="none">
-              <Text style={[styles.hintText, { color: c.paper }]}>Swipe up for the next page</Text>
-            </View>
-          )}
+          {hint && <Bubble text="Swipe up for the next page" ink={screenTheme.screenInk} bg={screenTheme.screen[1]} />}
+          {toast && <Bubble text={toast} ink={screenTheme.screenInk} bg={screenTheme.screen[1]} />}
         </View>
       </View>
 
@@ -175,29 +242,19 @@ export default function FeedScreen() {
   );
 }
 
-/** Shown after the last card of the current filter. */
-function EndCard({ height, onRestart }: { height: number; onRestart: () => void }) {
-  const c = usePalette();
+/** A small floating message near the bottom of the feed ("Swipe up…", "Copied…"). */
+function Bubble({ text, ink, bg }: { text: string; ink: string; bg: string }) {
   return (
-    <View style={[styles.end, { height }]}>
-      <Text style={[styles.endTitle, { color: c.ink }]}>You’ve reached the end of this shelf</Text>
-      <Text style={[styles.endText, { color: c.mute }]}>Pick another genre, or start over.</Text>
-      <Pressable onPress={onRestart} style={[styles.endButton, { backgroundColor: c.ink }]} accessibilityRole="button">
-        <Text style={[styles.endButtonText, { color: c.paper }]}>Start over</Text>
-      </Pressable>
+    <View style={[styles.bubble, { backgroundColor: ink }]} pointerEvents="none">
+      <Text style={[styles.bubbleText, { color: bg }]}>{text}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  column: { flex: 1, width: '100%', maxWidth: 480, alignSelf: 'center' }, // phone-width column on the web
+  column: { flex: 1, width: '100%', alignSelf: 'center' }, // phone-width column, centred on wide screens
   listArea: { flex: 1 },
-  hint: { position: 'absolute', bottom: 150, alignSelf: 'center', borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8 },
-  hintText: { fontFamily: FONTS.ui, fontSize: 13 },
-  end: { alignItems: 'center', justifyContent: 'center', padding: 30 },
-  endTitle: { fontFamily: FONTS.proseMedium, fontSize: 22, textAlign: 'center', marginBottom: 8 },
-  endText: { fontFamily: FONTS.ui, fontSize: 15 },
-  endButton: { marginTop: 14, borderRadius: 12, minHeight: 44, paddingHorizontal: 16, justifyContent: 'center' },
-  endButtonText: { fontFamily: FONTS.uiMedium, fontSize: 15 },
+  bubble: { position: 'absolute', bottom: 140, alignSelf: 'center', borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8 },
+  bubbleText: { fontFamily: FONTS.ui, fontSize: 13 },
 });

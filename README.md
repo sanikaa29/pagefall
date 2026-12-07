@@ -34,13 +34,20 @@ python pipeline/make_feed_sample.py  # -> app/assets/feed_sample.json (bundled i
 cd app
 npm install
 npx expo start        # scan the QR code with Expo Go, or press w for the web
+npm run check:contrast   # WCAG AA check for every genre theme
 ```
+
+<p>
+  <img src="docs/screenshots/horror-large-phone.png" width="240" alt="Horror theme">
+  <img src="docs/screenshots/sci-fi-large-phone.png" width="240" alt="Sci-fi theme">
+  <img src="docs/screenshots/romance-large-phone.png" width="240" alt="Romance theme">
+</p>
 
 ## Roadmap
 
 1. HTML prototype ✅
 2. Data pipeline (Gutendex → passages) ✅
-3. Expo app ✅
+3. Expo app ✅ (+ genre themes, Heart, adaptive layout)
 4. Supabase (users, reading events, taste profiles)
 5. AI layer (local embeddings, hook scores, recommender)
 6. Extras (summaries, vibe search, quote cards, audio)

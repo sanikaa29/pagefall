@@ -4,6 +4,7 @@
  *   /             the feed      (src/app/index.tsx)
  *   /reader/[id]  the reader    (src/app/reader/[id].tsx)
  */
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Inter_400Regular, Inter_500Medium } from '@expo-google-fonts/inter';
 import { Literata_400Regular, Literata_400Regular_Italic, Literata_500Medium } from '@expo-google-fonts/literata';
 import { useFonts } from 'expo-font';
@@ -24,6 +25,7 @@ export default function RootLayout() {
     Literata_500Medium,
     Inter_400Regular,
     Inter_500Medium,
+    ...Ionicons.font, // icon font, loaded up front so icons don't pop in late
   });
 
   useEffect(() => {
