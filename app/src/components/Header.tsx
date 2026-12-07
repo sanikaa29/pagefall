@@ -1,9 +1,13 @@
 /**
  * Top bar: the Pagefall wordmark, a "Your taste" button, and a horizontal row
  * of chips: "For you", "All", then one per genre.
+ *
+ * It sits on the genre background, so it takes its colours from the current
+ * theme. In compact mode (short screens, landscape) everything goes on one row.
  */
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { FONTS, GENRES, usePalette } from '@/lib/theme';
+import { FONTS, GENRES } from '@/lib/theme';
+import type { GenreTheme } from '@/lib/themes';
 
 export const FILTERS = ['For you', 'All', ...GENRES] as const;
 export type Filter = (typeof FILTERS)[number];
@@ -12,55 +16,78 @@ type Props = {
   active: Filter;
   onSelect: (filter: Filter) => void;
   onOpenTaste: () => void;
+  theme: GenreTheme;
+  compact: boolean;
+  gutter: number;
 };
 
-export function Header({ active, onSelect, onOpenTaste }: Props) {
-  const c = usePalette();
-  return (
-    <View style={styles.wrap}>
-      <View style={styles.brandRow}>
-        <Text style={[styles.brand, { color: c.ink }]}>Pagefall</Text>
-        <Text style={[styles.small, { color: c.mute }]}>public-domain passages</Text>
-        <Pressable
-          onPress={onOpenTaste}
-          style={[styles.pill, { borderColor: c.line, backgroundColor: c.chip }]}
-          accessibilityRole="button"
-        >
-          <Text style={[styles.pillText, { color: c.ink }]}>Your taste</Text>
-        </Pressable>
-      </View>
+export function Header({ active, onSelect, onOpenTaste, theme, compact, gutter }: Props) {
+  const ink = theme.screenInk;
+  const faint = ink + '33'; // ~20% opacity, for outlines
 
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-        {FILTERS.map((f) => {
-          const on = f === active;
-          return (
-            <Pressable
-              key={f}
-              onPress={() => onSelect(f)}
-              accessibilityRole="button"
-              accessibilityState={{ selected: on }}
-              style={[
-                styles.chip,
-                { borderColor: on ? c.ink : c.line, backgroundColor: on ? c.ink : c.chip },
-              ]}
-            >
-              <Text style={[styles.chipText, { color: on ? c.paper : c.ink }]}>{f}</Text>
-            </Pressable>
-          );
-        })}
-      </ScrollView>
+  const tasteButton = (
+    <Pressable
+      onPress={onOpenTaste}
+      style={[styles.pill, { borderColor: faint }]}
+      accessibilityRole="button"
+    >
+      <Text style={[styles.pillText, { color: ink }]}>Your taste</Text>
+    </Pressable>
+  );
+
+  const chips = (
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      contentContainerStyle={styles.chips}
+      style={compact ? styles.chipsCompact : undefined}
+    >
+      {FILTERS.map((f) => {
+        const on = f === active;
+        return (
+          <Pressable
+            key={f}
+            onPress={() => onSelect(f)}
+            accessibilityRole="button"
+            accessibilityState={{ selected: on }}
+            style={[styles.chip, { borderColor: on ? ink : faint, backgroundColor: on ? ink : 'transparent' }]}
+          >
+            {/* The selected chip is "inverted": screen colour on ink. */}
+            <Text style={[styles.chipText, { color: on ? theme.screen[0] : ink }]}>{f}</Text>
+          </Pressable>
+        );
+      })}
+    </ScrollView>
+  );
+
+  if (compact) {
+    return (
+      <View style={[styles.row, { paddingHorizontal: gutter, paddingVertical: 6, gap: 10 }]}>
+        <Text style={[styles.brand, { color: ink }]}>Pagefall</Text>
+        {chips}
+        {tasteButton}
+      </View>
+    );
+  }
+
+  return (
+    <View style={{ paddingHorizontal: gutter, paddingTop: 8, paddingBottom: 8 }}>
+      <View style={[styles.row, { justifyContent: 'space-between', marginBottom: 10 }]}>
+        <Text style={[styles.brand, { color: ink }]}>Pagefall</Text>
+        {tasteButton}
+      </View>
+      {chips}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  wrap: { paddingHorizontal: 14, paddingTop: 8, paddingBottom: 8 },
-  brandRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 },
-  brand: { fontFamily: FONTS.proseMedium, fontSize: 20 },
-  small: { fontFamily: FONTS.ui, fontSize: 12 },
-  pill: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 12, minHeight: 36, justifyContent: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center' },
+  brand: { fontFamily: FONTS.proseMedium, fontSize: 21 },
+  pill: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 14, minHeight: 44, justifyContent: 'center' },
   pillText: { fontFamily: FONTS.ui, fontSize: 13 },
   chips: { gap: 8 },
-  chip: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 14, minHeight: 38, justifyContent: 'center' },
+  chipsCompact: { flex: 1 },
+  chip: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 15, minHeight: 44, justifyContent: 'center' },
   chipText: { fontFamily: FONTS.ui, fontSize: 13 },
 });

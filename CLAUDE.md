@@ -46,6 +46,12 @@ from reading signals (dwell time, quick skips, saves, continues).
      logic in `app/src/lib/`, UI in `app/src/components/`. Taste profile in AsyncStorage (`pf-taste`).
    - Feed cards clamp the passage to the lines that fit (no nested scrolling); the reader shows the
      full passage + continuation, then links to Project Gutenberg. Step 4 should serve whole books.
+   - ✅ **UI upgrade:** Heart (like, +2.5, double-tap with a pop) is separate from Save (bookmark,
+     +2). Heart, Save and Share sit in a right-edge icon column. Genre themes are in `lib/themes.ts`
+     (colours + gradients + SVG patterns in `Atmosphere.tsx`, no images), and the background
+     cross-fades between genres. `npm run check:contrast` checks WCAG AA for every theme in light and
+     dark mode. `lib/layout.ts` scales type and padding, centres a ≤520 px column on wide screens and
+     has a compact mode for landscape. Every button is ≥44 px. Screenshots are in `docs/screenshots/`.
 4. **Supabase:** store passages, users, and reading events; save the taste profile per user.
 5. **AI layer:** local embeddings for every passage; LLM hook score + spoiler check + one-line setup
    per passage (offline batch); taste-vector recommender with ~15% exploration.
