@@ -1,27 +1,36 @@
 /**
- * Reading progress, saved through storage.ts:
+ * Reading progress, saved on the phone (storage.ts) and in the cloud (sync.ts):
  *
  *  - Pages read per day, for the daily goal and the streak. A "page" is one
  *    passage: it counts when a feed card stays on screen for over 4 seconds,
  *    or when you read it in the reader. Each passage counts once per day.
- *  - Progress per book, for books opened with "Continue reading": which of
- *    the book's passages in our sample you've read.
- *  - Completed readings: passages you opened in the reader and read to the
- *    end (through every continuation page). The Bookshelf's "Read" shelf.
+ *    (Cloud: the view / read_complete rows in reading_events.)
+ *  - Progress per book: which of the book's passages you've read in the
+ *    reader, out of all of them. A book is Completed once you've read its
+ *    last passage and at least 90% of it. (Cloud: read_complete events.)
+ *  - The "Read" shelf: passages you opened with Continue reading and read.
+ *    (Cloud: library_items with kind 'read'.)
  *
  * The streak is the number of days in a row you hit your daily goal, ending
- * today (or yesterday, if today's goal isn't reached yet).
+ * today (or yesterday, if today's goal isn't reached yet). It's also written
+ * to user_profile (streak_count, last_read_date).
  */
-import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
-import { allPassages } from './data';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { getBook, knownPassageCount, positionOf, useCatalog } from './data';
+import { dayKey, KEEP_DAYS } from './days';
 import { useSettings } from './settings';
 import { KEYS, usePersistedState } from './storage';
+import { logEvent, profileChanged, shelfChanged } from './sync';
 
-type ReadingState = {
+export { dayKey } from './days';
+
+export type ReadingState = {
   days: Record<string, string[]>; // "2026-12-07" -> passage ids counted that day
   books: Record<string, string[]>; // book id -> passage ids read in the reader
-  finished: string[]; // passages read to the end in the reader, oldest first
+  finished: string[]; // the "Read" shelf: passages read in the reader, oldest first
 };
+
+export type Progress = { read: number; total: number; done: boolean };
 
 type ReadingApi = {
   loaded: boolean;
@@ -34,30 +43,20 @@ type ReadingApi = {
   markRead: (bookId: number, passageId: string) => void;
   finished: string[];
   markFinished: (passageId: string) => void;
-  progressOf: (bookId: number) => { read: number; total: number } | null; // null = never opened
+  progressOf: (bookId: number) => Progress | null; // null = never opened
+  completedBooks: number[]; // whole books read to the end
 };
 
-const KEEP_DAYS = 90; // older days are dropped to keep storage small
+const COMPLETE_SHARE = 0.9; // read this much of a book (and its last page) to complete it
 
 const empty = (): ReadingState => ({ days: {}, books: {}, finished: [] });
-
-/** Local date as "YYYY-MM-DD", `daysAgo` days before today. */
-export function dayKey(daysAgo = 0): string {
-  const d = new Date();
-  d.setDate(d.getDate() - daysAgo);
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-}
-
-/** How many passages of each book the bundled sample has (the progress bar's 100%). */
-const passagesPerBook = new Map<number, number>();
-for (const p of allPassages) passagesPerBook.set(p.book_id, (passagesPerBook.get(p.book_id) ?? 0) + 1);
 
 const addOnce = (list: string[] | undefined, id: string) => (list?.includes(id) ? list : [...(list ?? []), id]);
 
 const ReadingContext = createContext<ReadingApi | null>(null);
 
 export function ReadingProvider({ children }: { children: ReactNode }) {
+  useCatalog(); // re-render when the book list (passage counts) arrives
   const { dailyGoal } = useSettings();
   const [state, setState, loaded] = usePersistedState<ReadingState>(KEYS.reading, empty, (stored) => ({
     ...empty(),
@@ -77,6 +76,8 @@ export function ReadingProvider({ children }: { children: ReactNode }) {
     [setState],
   );
 
+  // Opening a book shows it with a progress bar on the Bookshelf, even before
+  // you've read a page of it.
   const openBook = useCallback(
     (bookId: number) => setState((s) => (s.books[bookId] ? s : { ...s, books: { ...s.books, [bookId]: [] } })),
     [setState],
@@ -86,19 +87,41 @@ export function ReadingProvider({ children }: { children: ReactNode }) {
     (bookId: number, passageId: string) => {
       setState((s) => ({ ...s, books: { ...s.books, [bookId]: addOnce(s.books[bookId], passageId) } }));
       countPage(passageId);
+      logEvent(passageId, 'read_complete');
     },
     [setState, countPage],
   );
 
+  // The Read shelf: added on the phone, and sent to the cloud below.
+  const ours = useRef(false);
   const markFinished = useCallback(
-    (passageId: string) => setState((s) => (s.finished.includes(passageId) ? s : { ...s, finished: [...s.finished, passageId] })),
+    (passageId: string) => {
+      ours.current = true;
+      setState((s) => (s.finished.includes(passageId) ? s : { ...s, finished: [...s.finished, passageId] }));
+    },
     [setState],
   );
+  const previousFinished = useRef(state.finished);
+  useEffect(() => {
+    const before = previousFinished.current;
+    previousFinished.current = state.finished;
+    if (!ours.current) return;
+    ours.current = false;
+    state.finished.filter((id) => !before.includes(id)).forEach((id) => shelfChanged('read', id, true));
+  }, [state.finished]);
 
-  const progressOf = (bookId: number) => {
+  const progressOf = (bookId: number): Progress | null => {
     const read = state.books[bookId];
-    return read ? { read: read.length, total: passagesPerBook.get(bookId) ?? read.length } : null;
+    if (!read) return null;
+    // The whole book's length comes from the cloud's book list; offline before
+    // it ever loaded, we can only count the bundled sample.
+    const total = getBook(bookId).passageCount ?? Math.max(knownPassageCount(bookId), read.length);
+    const readLast = read.some((id) => positionOf(id) === total - 1);
+    return { read: read.length, total, done: readLast && read.length >= total * COMPLETE_SHARE };
   };
+  const completedBooks = Object.keys(state.books)
+    .map(Number)
+    .filter((bookId) => progressOf(bookId)?.done);
 
   // Streak: count back from today while each day met the goal. Today
   // doesn't break the streak until it's over, so we start from yesterday if
@@ -108,6 +131,17 @@ export function ReadingProvider({ children }: { children: ReactNode }) {
   const goalMet = todayPages >= dailyGoal;
   let streak = 0;
   for (let i = goalMet ? 0 : 1; i < KEEP_DAYS && pagesOn(i) >= dailyGoal; i++) streak++;
+  const readDays = Object.keys(state.days).filter((d) => state.days[d].length > 0);
+  const lastReadDate = readDays.length ? readDays.sort().at(-1)! : null;
+
+  // Keep the cloud's copy of the streak current.
+  const sent = useRef('');
+  useEffect(() => {
+    const key = `${streak}|${lastReadDate}`;
+    if (!loaded || sent.current === key) return;
+    sent.current = key;
+    profileChanged({ streak_count: streak, last_read_date: lastReadDate });
+  }, [loaded, streak, lastReadDate]);
 
   return (
     <ReadingContext.Provider
@@ -123,6 +157,7 @@ export function ReadingProvider({ children }: { children: ReactNode }) {
         finished: state.finished,
         markFinished,
         progressOf,
+        completedBooks,
       }}
     >
       {children}

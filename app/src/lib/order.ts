@@ -1,8 +1,8 @@
 /**
- * Feed ordering: a plain shuffle for "All", and a taste-based order for "For you".
+ * Feed ordering (of passage ids): a plain shuffle for "All", and a taste-based
+ * order for "For you". (Step 5 replaces this with the embedding recommender.)
  */
-import type { Passage } from './data';
-import { getBook } from './data';
+import { bookIdOf, getBook } from './data';
 import type { Scores } from './taste';
 
 /** Fisher–Yates shuffle (returns a new array). */
@@ -26,14 +26,14 @@ const JITTER = 0.6; // random nudge so the feed is a mix, not one solid block pe
  * Cards are then sorted by key, highest first. Favourite genres come first
  * without completely hiding the others.
  */
-export function forYouOrder(passages: Passage[], scores: Scores): Passage[] {
+export function forYouOrder(passageIds: string[], scores: Scores): string[] {
   const maxAbs = Math.max(1, ...Object.values(scores).map(Math.abs));
-  return passages
-    .map((p) => {
-      const taste = scores[getBook(p.book_id).genre] / maxAbs;
+  return passageIds
+    .map((id) => {
+      const taste = scores[getBook(bookIdOf(id)).genre] / maxAbs;
       const base = Math.random() < EXPLORATION ? Math.random() * 2 - 1 : taste;
-      return { p, key: base + Math.random() * JITTER };
+      return { id, key: base + Math.random() * JITTER };
     })
     .sort((a, b) => b.key - a.key)
-    .map(({ p }) => p);
+    .map(({ id }) => id);
 }

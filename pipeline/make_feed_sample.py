@@ -234,8 +234,12 @@ def hook_score(text: str) -> float:
     return round(dialogue + tension + pace, 3)
 
 
-def pick_for_book(passages: list[dict]) -> tuple[list[dict], set[str]]:
-    """Return (all passages to store for this book, ids of the hook passages)."""
+def pick_for_book(passages: list[dict], hooks_per_book: int = HOOKS_PER_BOOK) -> tuple[list[dict], set[str]]:
+    """Return (all passages to store for this book, ids of the hook passages).
+
+    upload_to_supabase.py calls this with more hooks per book: the database
+    has no app-size limit.
+    """
     passages = sorted(passages, key=lambda p: p["position"])
     usable = passages[: int(len(passages) * (1 - SPOILER_ZONE))]
     # Leave room after each hook for its continuation.
@@ -243,9 +247,9 @@ def pick_for_book(passages: list[dict]) -> tuple[list[dict], set[str]]:
     if not candidates:
         return [], set()
 
-    segment = len(candidates) / HOOKS_PER_BOOK
+    segment = len(candidates) / hooks_per_book
     hooks = []
-    for i in range(HOOKS_PER_BOOK):
+    for i in range(hooks_per_book):
         chunk = candidates[int(i * segment): int((i + 1) * segment)]
         if not chunk:
             continue

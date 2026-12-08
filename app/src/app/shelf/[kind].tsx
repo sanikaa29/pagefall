@@ -18,7 +18,8 @@ import { UndoToast, type Removed } from '@/components/library/UndoToast';
 import { WOOD } from '@/components/library/wood';
 import { TopBar } from '@/components/TopBar';
 import { useMode } from '@/lib/settings';
-import { booksFrom, libraryOrder, SHELF_KINDS, SHELVES, useShelf, type ShelfKind } from '@/lib/shelf';
+import { makeId } from '@/lib/data';
+import { libraryOrder, SHELF_KINDS, SHELVES, useShelf, type ShelfKind } from '@/lib/shelf';
 import { FONTS, usePalette } from '@/lib/theme';
 
 const FRAME = 8; // width of the bookcase's wooden sides
@@ -31,9 +32,10 @@ export default function LibraryScreen() {
   const mode = useMode();
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  const { ids, toggle } = useShelf(kind);
+  const shelf = useShelf(kind);
+  const { toggle } = shelf;
 
-  const books = libraryOrder(booksFrom(ids));
+  const books = libraryOrder(shelf.books);
   const [width, setWidth] = useState(0); // inside width of the bookcase
   const [outId, setOutId] = useState<number | null>(params.book ? Number(params.book) : null);
   const [removed, setRemoved] = useState<Removed | null>(null);
@@ -96,7 +98,8 @@ export default function LibraryScreen() {
             key={active.bookId} // start at its first passage when another book is picked
             book={active}
             c={c}
-            onRead={(id) => router.push({ pathname: '/reader/[id]', params: { id } })}
+            // A passage opens at that passage; a Completed book opens at its first page.
+            onRead={(id) => router.push({ pathname: '/reader/[id]', params: { id: id ?? makeId(active.bookId, 0) } })}
             onRemove={toggle ? remove : undefined}
             onClose={() => setOutId(null)}
             bottomInset={insets.bottom}

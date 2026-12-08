@@ -21,7 +21,7 @@ const CLOSE_DISTANCE = 80; // drag down this far (or flick) to close
 type Props = {
   book: ShelfBook;
   c: Palette;
-  onRead: (passageId: string) => void;
+  onRead: (passageId?: string) => void; // no id: a whole book, from the start
   onRemove?: (passageId: string) => void; // missing on the "Read" shelf
   onClose: () => void;
   bottomInset: number;
@@ -32,7 +32,7 @@ export function BookDetail({ book, c, onRead, onRemove, onClose, bottomInset }: 
   const progress = useReading().progressOf(book.bookId);
   const [index, setIndex] = useState(0);
   const i = Math.min(index, book.passages.length - 1); // the list can shrink after a removal
-  const passage = book.passages[i];
+  const passage = book.passages[i] as (typeof book.passages)[number] | undefined; // none for a Completed book
   const colour = c.genre[info.genre];
 
   // Swipe down to close: the panel follows your finger down (never up). Let
@@ -69,7 +69,7 @@ export function BookDetail({ book, c, onRead, onRemove, onClose, bottomInset }: 
         <View style={[styles.dot, { backgroundColor: colour }]} />
         <Text style={[styles.genre, { color: c.mute }]}>
           {info.genre}
-          {passage.chapter_hint ? ` · ${passage.chapter_hint}` : ''}
+          {passage?.chapter_hint ? ` · ${passage.chapter_hint}` : ''}
         </Text>
         <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Close" style={styles.icon}>
           <Ionicons name="close" size={22} color={c.ink} />
@@ -94,12 +94,12 @@ export function BookDetail({ book, c, onRead, onRemove, onClose, bottomInset }: 
 
       {/* The hook: the start of the card text you saw in the feed. */}
       <Text style={[styles.hook, { color: c.ink }]} numberOfLines={4}>
-        {(passage.card_text ?? passage.text).replace(/\n+/g, ' ')}
+        {passage ? (passage.card_text ?? passage.text).replace(/\n+/g, ' ') : 'You read this whole book, to the last page.'}
       </Text>
 
       <View style={styles.actions}>
-        <Pressable onPress={() => onRead(passage.id)} accessibilityRole="button" style={[styles.read, { backgroundColor: c.ink }]}>
-          <Text style={[styles.readText, { color: c.paper }]}>Read this passage</Text>
+        <Pressable onPress={() => onRead(passage?.id)} accessibilityRole="button" style={[styles.read, { backgroundColor: c.ink }]}>
+          <Text style={[styles.readText, { color: c.paper }]}>{passage ? 'Read this passage' : 'Read it again'}</Text>
         </Pressable>
         {book.passages.length > 1 ? (
           <View style={styles.pager}>
@@ -114,7 +114,7 @@ export function BookDetail({ book, c, onRead, onRemove, onClose, bottomInset }: 
             </Pressable>
           </View>
         ) : null}
-        {onRemove ? (
+        {onRemove && passage ? (
           <Pressable onPress={() => onRemove(passage.id)} accessibilityRole="button" accessibilityLabel="Remove from this shelf" style={styles.icon}>
             <Ionicons name="trash-outline" size={21} color={c.ink} />
           </Pressable>

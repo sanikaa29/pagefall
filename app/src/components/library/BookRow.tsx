@@ -16,7 +16,7 @@ export function BookRow({ book, c, onPress }: Props) {
   const info = getBook(book.bookId);
   const { spine, text } = spineColours(c.genre[info.genre], book.bookId);
   const progress = useReading().progressOf(book.bookId);
-  const hook = book.passages[0];
+  const hook = book.passages[0]; // missing for a Completed (whole) book
 
   return (
     <Pressable
@@ -38,7 +38,7 @@ export function BookRow({ book, c, onPress }: Props) {
           {book.passages.length > 1 ? ` · ${book.passages.length} passages` : ''}
         </Text>
         <Text style={[styles.hook, { color: c.ink }]} numberOfLines={2}>
-          {(hook.card_text ?? hook.text).replace(/\n+/g, ' ')}
+          {hook ? (hook.card_text ?? hook.text).replace(/\n+/g, ' ') : `Finished · all ${progress?.total ?? ''} passages`}
         </Text>
         {progress ? (
           <View style={[styles.track, { backgroundColor: c.line }]}>
