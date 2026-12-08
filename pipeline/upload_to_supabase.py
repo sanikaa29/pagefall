@@ -9,7 +9,11 @@ API using the service_role key from pipeline/.env.
 Safe to re-run: rows are upserted on their natural keys (books on
 gutenberg_id, passages on id), so running it twice changes nothing, and a
 re-run after changing the pipeline updates rows in place. Columns this script
-doesn't send (hook_score, embedding, filled in Step 5) are left untouched.
+doesn't send (embedding, from embed_passages.py) are left untouched.
+
+Step 5: once pick_feed_cards.py has written data/feed_cards.json, the feed
+cards, their card_text, hook_score, setup line and moods come from that file
+(the AI's picks) instead of the old rule, so a re-run doesn't undo them.
 
 Run:
     python pipeline/upload_to_supabase.py            # upload
@@ -33,6 +37,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ENV_FILE = Path(__file__).resolve().parent / ".env"
 BOOKS_JSON = ROOT / "data" / "books.json"
 PASSAGES_JSON = ROOT / "data" / "passages.json"
+FEED_CARDS = ROOT / "data" / "feed_cards.json"  # Step 5: the AI's picks (pick_feed_cards.py)
 
 HOOKS_PER_BOOK = 30  # feed cards per book in the database (the app bundle has 13)
 BATCH_SIZE = 500     # rows per request
@@ -100,11 +105,19 @@ def build_rows() -> tuple[list[dict], dict[int, list[dict]]]:
     for p in passages:
         by_book[p["book_id"]].append(p)
 
+    ai_cards = json.loads(FEED_CARDS.read_text(encoding="utf-8")) if FEED_CARDS.exists() else None
+    if ai_cards:
+        print(f"Using the AI's feed cards from {FEED_CARDS.name}")
+
     book_rows, passage_rows = [], {}
     for book in books:
         gid = book["book_id"]
         mine = sorted(by_book[gid], key=lambda p: p["position"])
-        _, hook_ids = pick_for_book(mine, HOOKS_PER_BOOK)
+        if ai_cards is None:
+            _, hook_ids = pick_for_book(mine, HOOKS_PER_BOOK)
+            cards = {pid: {"card_text": None, "hook_score": None, "setup": None, "moods": []} for pid in hook_ids}
+        else:
+            cards = {p["id"]: ai_cards[p["id"]] for p in mine if p["id"] in ai_cards}
         book_rows.append({
             "gutenberg_id": gid,
             "title": clean_title(book["title"]),
@@ -122,7 +135,11 @@ def build_rows() -> tuple[list[dict], dict[int, list[dict]]]:
             "text": p["text"],
             # Feed cards get their cliffhanger window; every other passage gets
             # null, which also clears a card that's no longer picked.
-            "card_text": card_window(p["text"], opening=p["position"] == 0) if p["id"] in hook_ids else None,
+            "card_text": (cards[p["id"]]["card_text"] or card_window(p["text"], opening=p["position"] == 0))
+            if p["id"] in cards else None,
+            "hook_score": cards[p["id"]]["hook_score"] if p["id"] in cards else None,
+            "setup": cards[p["id"]]["setup"] if p["id"] in cards else None,
+            "moods": cards[p["id"]]["moods"] if p["id"] in cards else [],
         } for p in mine]
     return book_rows, passage_rows
 

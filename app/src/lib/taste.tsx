@@ -1,5 +1,9 @@
 /**
- * The toy taste profile from the prototype: one score per genre.
+ * Your hearts, bookmarks, and a log of recent taste signals.
+ *
+ * Since Step 5 your taste itself is a *vector* in the cloud
+ * (user_profile.taste_vector), moved by a database trigger with every
+ * reading event (sync.ts logEvent), with these weights:
  *
  *   read for more than 4 s   +1
  *   quick skip (< 1.5 s)     -0.5
@@ -8,34 +12,29 @@
  *   Heart (I loved this)     +2.5
  *   Continue reading         +3
  *
- * Scores, saved and hearted passages are saved on the phone (storage.ts) and
- * in the cloud (sync.ts): scores in user_profile.taste, hearts and bookmarks
- * as library_items. In Step 5 this becomes a taste *vector* built from
- * passage embeddings.
+ * On the phone we only keep the log of those signals ("Loved · Horror
+ * +2.5") for the Your taste sheet. Hearts and bookmarks are saved on the
+ * phone (storage.ts) and in the cloud as library_items (sync.ts).
  */
 import { createContext, useCallback, useContext, useEffect, useRef, type ReactNode } from 'react';
 import { KEYS, usePersistedState } from './storage';
-import { profileChanged, shelfChanged, type Shelf } from './sync';
-import { GENRES, type Genre } from './theme';
-
-export type Scores = Record<Genre, number>;
+import { shelfChanged, type Shelf } from './sync';
+import type { Genre } from './theme';
 
 export type TasteState = {
-  scores: Scores;
   saved: string[]; // bookmarked passage ids ("read later")
   hearted: string[]; // liked passage ids ("I loved this")
   log: string[]; // recent events, newest first, e.g. "Saved · Horror +2"
 };
 
 type TasteApi = TasteState & {
-  bump: (genre: Genre, delta: number, why: string) => void;
+  signal: (genre: Genre, delta: number, why: string) => void; // add a line to the log
   toggleSave: (passageId: string) => void;
   toggleHeart: (passageId: string) => void;
   reset: () => void;
 };
 
-const zeroScores = (): Scores => Object.fromEntries(GENRES.map((g) => [g, 0])) as Scores;
-const empty = (): TasteState => ({ scores: zeroScores(), saved: [], hearted: [], log: [] });
+const empty = (): TasteState => ({ saved: [], hearted: [], log: [] });
 
 /** Add `id` to the list if it's missing, remove it if it's there. */
 const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
@@ -43,10 +42,11 @@ const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter(
 const TasteContext = createContext<TasteApi | null>(null);
 
 export function TasteProvider({ children }: { children: ReactNode }) {
+  // (Older versions also stored genre scores here; they're simply ignored.)
   const [state, setState] = usePersistedState<TasteState>(KEYS.taste, empty, (stored) => ({
-    ...empty(),
-    ...stored,
-    scores: { ...zeroScores(), ...stored.scores },
+    saved: stored.saved ?? [],
+    hearted: stored.hearted ?? [],
+    log: stored.log ?? [],
   }));
 
   // Send the reader's own changes to the cloud. (Changes that came *from* the
@@ -65,18 +65,12 @@ export function TasteProvider({ children }: { children: ReactNode }) {
     };
     diff('save', before.saved, state.saved);
     diff('heart', before.hearted, state.hearted);
-    if (before.scores !== state.scores) profileChanged({ taste: state.scores });
   }, [state]);
 
   // useCallback keeps these functions stable (setState never changes), so the
   // feed's scroll handlers can hold on to them safely.
-  const bump = useCallback((genre: Genre, delta: number, why: string) => {
-    ours.current = true;
-    setState((s) => ({
-      ...s,
-      scores: { ...s.scores, [genre]: Math.round((s.scores[genre] + delta) * 10) / 10 },
-      log: [`${why} · ${genre} ${delta > 0 ? '+' : ''}${delta}`, ...s.log].slice(0, 30),
-    }));
+  const signal = useCallback((genre: Genre, delta: number, why: string) => {
+    setState((s) => ({ ...s, log: [`${why} · ${genre} ${delta > 0 ? '+' : ''}${delta}`, ...s.log].slice(0, 30) }));
   }, [setState]);
 
   // Add or remove a bookmark / heart. The taste signal (+2 / +2.5) is added
@@ -90,13 +84,12 @@ export function TasteProvider({ children }: { children: ReactNode }) {
     setState((s) => ({ ...s, hearted: toggle(s.hearted, passageId) }));
   }, [setState]);
 
-  // Reset clears the taste scores and the log (not your shelves).
+  // Clears the log on this phone (your taste vector lives in the cloud).
   const reset = useCallback(() => {
-    ours.current = true;
-    setState((s) => ({ ...s, scores: zeroScores(), log: [] }));
+    setState((s) => ({ ...s, log: [] }));
   }, [setState]);
 
-  return <TasteContext.Provider value={{ ...state, bump, toggleSave, toggleHeart, reset }}>{children}</TasteContext.Provider>;
+  return <TasteContext.Provider value={{ ...state, signal, toggleSave, toggleHeart, reset }}>{children}</TasteContext.Provider>;
 }
 
 /** Access the taste profile from any component under <TasteProvider>. */

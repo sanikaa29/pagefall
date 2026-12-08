@@ -2,13 +2,15 @@
  * Settings: text size, prose font, night reading and the daily page goal.
  * Changes apply immediately (to the feed cards and the reader) and are saved
  * on the phone and in the cloud. A preview card shows the current text
- * settings. At the bottom, "Your library" leads to the email sign-in.
+ * settings. "Your library" leads to the email sign-in, and Metrics shows how
+ * well the recommender works (components/MetricsPanel.tsx).
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { MetricsPanel } from '@/components/MetricsPanel';
 import { Segmented } from '@/components/Segmented';
 import { TopBar } from '@/components/TopBar';
 import { useProse } from '@/lib/layout';
@@ -130,6 +132,10 @@ export default function SettingsScreen() {
             </View>
             <Ionicons name="chevron-forward" size={20} color={c.ink} />
           </Pressable>
+        </Section>
+
+        <Section title="Metrics" c={c}>
+          <MetricsPanel c={c} />
         </Section>
       </ScrollView>
     </View>

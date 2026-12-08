@@ -4,7 +4,7 @@
  *   ┌──────────────────────────────┐
  *   │▔▔▔▔▔▔▔▔ colour band ▔▔▔▔▔▔▔▔▔│
  *   │ Horror · about 1 min read     │
- *   │ Chapter IV                    │
+ *   │ A setup line from the AI…     │  (or the chapter, on older cards)
  *   │ passage text…            ♥    │  ← icon column: Heart, Save, Share
  *   │                          ⌑    │
  *   │                          ↗    │
@@ -18,6 +18,11 @@
  * swipe, so the card shows `card_text` (a 100-160 word "cliffhanger" window
  * picked by the pipeline), and FittedProse trims whole sentences if even that
  * doesn't fit. The reader shows the full passage.
+ *
+ * Step 5: AI-picked cards have a `setup` line (one spoiler-free sentence of
+ * context from the local LLM, e.g. "A young lawyer arrives at a count's
+ * castle in the Carpathians.") shown in place of the chapter line, and their
+ * card_text ends on the sentence the LLM chose as the cliffhanger.
  */
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRef, useState } from 'react';
@@ -82,9 +87,18 @@ export function PassageCard(props: Props) {
             <Text style={[styles.meta, { color: t.mute, marginTop: l.compact ? 10 : l.tight ? 12 : 16 }]}>
               <Text style={{ color: t.tag, fontFamily: FONTS.uiMedium }}>{book.genre}</Text> · {readingTime(passage.word_count)}
             </Text>
-            {/* The chapter line is hidden on short or narrow screens, to leave room for
-                the passage (the reader still shows it). */}
-            {passage.chapter_hint && !l.tight ? (
+            {/* The AI's setup line: always shown (it's what makes a cold excerpt
+                make sense), up to 2 lines. Otherwise the chapter line, hidden on
+                short or narrow screens to leave room for the passage. */}
+            {passage.setup ? (
+              <Text
+                style={[styles.setup, { color: t.ink, fontFamily: l.prose.font.italic, opacity: 0.85 }]}
+                numberOfLines={2}
+                accessibilityLabel={`Setup: ${passage.setup}`}
+              >
+                {passage.setup}
+              </Text>
+            ) : passage.chapter_hint && !l.tight ? (
               <Text style={[styles.setup, { color: t.mute, fontFamily: l.prose.font.italic }]} numberOfLines={1}>
                 {passage.chapter_hint}
               </Text>

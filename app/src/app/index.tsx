@@ -2,24 +2,28 @@
  * The feed screen: genre chips on top, then a vertical, snapping list with
  * one passage per screen, over a background themed by the passage's genre.
  *
- * It also measures "dwell time", how long each passage stays on screen, and
- * turns it into taste signals: over 4 s counts as reading (+1), under 1.5 s
- * as a quick skip (-0.5). A card on screen for 4 s also counts as a page
- * toward the daily goal. Everything you do is also logged to the cloud's
- * reading_events (view with its dwell time, skip, heart, save, continue).
+ * It also measures "dwell time", how long each passage stays on screen. Over
+ * 4 s counts as reading (+1), under 1.5 s as a quick skip (-0.5). A card on
+ * screen for 4 s also counts as a page toward the daily goal. Everything you
+ * do is logged to the cloud's reading_events (view with its dwell time, skip,
+ * heart, save, continue), tagged with the feed it happened in (For you,
+ * All, a genre, a mood) for the Metrics. In the database, each event moves
+ * your taste vector, which ranks the next For you page.
  *
- * The cards come from useFeed (lib/feed.ts): the bundled sample at first,
- * then the cloud's cards, 20 at a time.
+ * The cards come from useFeed (lib/feed.ts), 20 at a time: "All" is a
+ * shuffle; For you, genres and moods are ranked by the database.
  */
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, Platform, StyleSheet, Text, View, type ListViewToken } from 'react-native';
 import { EndCard } from '@/components/EndCard';
-import { Header, type Filter } from '@/components/Header';
+import { Header } from '@/components/Header';
+import { MoodSheet } from '@/components/MoodSheet';
 import { PassageCard } from '@/components/PassageCard';
 import { TasteSheet } from '@/components/TasteSheet';
 import { ThemedBackground } from '@/components/ThemedBackground';
+import { isGenre, sourceOf, type EventSource, type FeedFilter } from '@/lib/ai';
 import { getBook, type Passage } from '@/lib/data';
 import { useFeed } from '@/lib/feed';
 import { useFeedLayout } from '@/lib/layout';
@@ -37,8 +41,8 @@ const VIEWABILITY = { itemVisiblePercentThreshold: 60 };
 /** Seconds on a card before it counts as read (a page toward the goal, and +1 taste). */
 const READ_MS = 4000;
 
-/** The passage currently on screen, and when it appeared. */
-type Viewing = { passage: Passage; index: number; since: number; skipped: boolean };
+/** The passage currently on screen, when it appeared, and which feed it's in. */
+type Viewing = { passage: Passage; index: number; since: number; skipped: boolean; source: EventSource };
 
 const genreOf = (p: Passage): Genre => getBook(p.book_id).genre;
 
@@ -49,10 +53,12 @@ export default function FeedScreen() {
   const router = useRouter();
   const mode = useMode(); // light, dark or night
   const layout = useFeedLayout();
-  const { scores, saved, hearted, bump, toggleSave, toggleHeart } = useTaste();
+  const { saved, hearted, signal, toggleSave, toggleHeart } = useTaste();
   const { countPage, openBook, todayPages, goal, streak } = useReading();
 
-  const [filter, setFilter] = useState<Filter>('All');
+  const [filter, setFilter] = useState<FeedFilter>('All');
+  const filterRef = useRef(filter); // for the (never-changing) viewability callback
+  const [moodOpen, setMoodOpen] = useState(false);
   const [listKey, setListKey] = useState(0); // changing it remounts the list at the top
   const [listHeight, setListHeight] = useState(0);
   const [tasteOpen, setTasteOpen] = useState(false);
@@ -76,20 +82,20 @@ export default function FeedScreen() {
     const v = viewing.current;
     if (!v || v.skipped) return; // the Skip button already counted it
     const ms = Date.now() - v.since;
-    logEvent(v.passage.id, 'view', ms);
-    if (ms > READ_MS) bump(genreOf(v.passage), 1, `Read ${Math.round(ms / 1000)} s`);
-    else if (ms < 1500) bump(genreOf(v.passage), -0.5, 'Quick skip');
-  }, [bump]);
+    logEvent(v.passage.id, 'view', ms, v.source);
+    if (ms > READ_MS) signal(genreOf(v.passage), 1, `Read ${Math.round(ms / 1000)} s`);
+    else if (ms < 1500) signal(genreOf(v.passage), -0.5, 'Quick skip');
+  }, [signal]);
 
   // FlatList requires this callback to never change. It doesn't: `settle`
-  // only depends on `bump`, which is stable (see taste.tsx).
+  // only depends on `signal`, which is stable (see taste.tsx).
   const onViewableItemsChanged = useCallback(
     ({ viewableItems }: { viewableItems: ListViewToken[] }) => {
       const top = viewableItems.find((v) => v.isViewable && v.item);
       const passage = top?.item as Passage | undefined; // the footer has no item
       if (!top || !passage || viewing.current?.passage.id === passage.id) return;
       settle();
-      viewing.current = { passage, index: top.index ?? 0, since: Date.now(), skipped: false };
+      viewing.current = { passage, index: top.index ?? 0, since: Date.now(), skipped: false, source: sourceOf(filterRef.current) };
       setScreenGenre(genreOf(passage));
       // Count a page once this card has been on screen for 4 s. A timer (not
       // waiting for the swipe away) lets the goal ring fill while you read.
@@ -110,25 +116,23 @@ export default function FeedScreen() {
     listRef.current?.scrollToIndex({ index, animated: true });
   };
 
-  const selectFilter = (f: Filter) => {
+  // Switching feeds (or re-tapping one) starts it fresh from the top: a new
+  // shuffle for All, a new first page from the recommender for the others.
+  const selectFilter = (f: FeedFilter) => {
     settle();
     viewing.current = null;
+    filterRef.current = f;
     setFilter(f);
     setListKey((k) => k + 1);
-    if (f === 'For you' || (f === 'All' && filter === 'For you')) {
-      // A new order: the taste order for "For you" (re-tapping rebuilds it), a shuffle for "All".
-      const first = feed.reorder(f, scores)[0];
-      if (first) setScreenGenre(getBook(Number(first.split('-')[0])).genre);
-    } else {
-      feed.firstPage();
-      if (f !== 'All') setScreenGenre(f);
-    }
+    feed.reorder(f);
+    if (isGenre(f)) setScreenGenre(f);
   };
+  const source = sourceOf(filter);
 
   const onSkip = (p: Passage, index: number) => {
-    bump(genreOf(p), -0.5, 'Skipped');
+    signal(genreOf(p), -0.5, 'Skipped');
     const v = viewing.current;
-    logEvent(p.id, 'skip', dwellOn(v, p.id));
+    logEvent(p.id, 'skip', dwellOn(v, p.id), source);
     if (v?.passage.id === p.id) v.skipped = true;
     goTo(index + 1);
   };
@@ -137,8 +141,8 @@ export default function FeedScreen() {
     const wasSaved = saved.includes(p.id);
     toggleSave(p.id);
     if (!wasSaved) {
-      bump(genreOf(p), 2, 'Saved');
-      logEvent(p.id, 'save');
+      signal(genreOf(p), 2, 'Saved');
+      logEvent(p.id, 'save', null, source);
     }
   };
 
@@ -146,8 +150,8 @@ export default function FeedScreen() {
     const wasHearted = hearted.includes(p.id);
     toggleHeart(p.id);
     if (!wasHearted) {
-      bump(genreOf(p), 2.5, 'Loved');
-      logEvent(p.id, 'heart');
+      signal(genreOf(p), 2.5, 'Loved');
+      logEvent(p.id, 'heart', null, source);
     }
   };
 
@@ -163,8 +167,8 @@ export default function FeedScreen() {
   };
 
   const onContinue = (p: Passage) => {
-    bump(genreOf(p), 3, 'Continued');
-    logEvent(p.id, 'continue');
+    signal(genreOf(p), 3, 'Continued');
+    logEvent(p.id, 'continue', null, source);
     openBook(p.book_id); // the Bookshelf shows progress for books you've opened
     router.push({ pathname: '/reader/[id]', params: { id: p.id } });
   };
@@ -225,6 +229,8 @@ export default function FeedScreen() {
         <Header
           active={filter}
           onSelect={selectFilter}
+          onOpenMood={() => setMoodOpen(true)}
+          onOpenSearch={() => router.push('/search')}
           onOpenTaste={() => setTasteOpen(true)}
           onOpenShelf={() => router.push('/shelf')}
           onOpenSettings={() => router.push('/settings')}
@@ -289,6 +295,16 @@ export default function FeedScreen() {
           {toast && <Bubble text={toast} ink={screenTheme.screenInk} bg={screenTheme.screen[1]} />}
         </View>
       </View>
+
+      <MoodSheet
+        visible={moodOpen}
+        active={filter}
+        onClose={() => setMoodOpen(false)}
+        onPick={(f) => {
+          setMoodOpen(false);
+          selectFilter(f);
+        }}
+      />
 
       <TasteSheet
         visible={tasteOpen}

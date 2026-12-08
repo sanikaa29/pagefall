@@ -4,7 +4,7 @@
  * Phone -> cloud: the outbox
  *   Every change is queued here (and saved on the phone, so it survives the
  *   app closing): reading events, shelf changes (add / remove), and profile
- *   changes (taste, settings, streak). `flush` sends the queue in order when
+ *   changes (settings, streak). `flush` sends the queue in order when
  *   we're online and removes what got through. Offline, it simply waits and
  *   tries again: every 20 s, when the app comes back to the front, and (web)
  *   when the browser goes back online.
@@ -14,7 +14,7 @@
  *   reading history and merge them into the phone's copy:
  *     - shelves (Saved, Liked, Read): the cloud's list, plus anything still
  *       waiting in the outbox;
- *     - taste and settings: the cloud's values (the most recent change wins);
+ *     - settings: the cloud's values (the most recent change wins);
  *     - pages per day and book progress: everything from both (a union), so
  *       nothing read on either phone is lost.
  *
@@ -32,6 +32,7 @@ import type { ReadingState } from './reading';
 import type { Settings } from './settings';
 import { applyRemote, clearLocal, KEYS, load, save } from './storage';
 import { cloudEnabled, ensureSignedIn, supabase } from './supabase';
+import type { EventSource } from './ai';
 import type { TasteState } from './taste';
 
 // ---- What we send ------------------------------------------------------------
@@ -41,7 +42,6 @@ export type Shelf = 'heart' | 'save' | 'read';
 
 /** user_profile columns we write (the database fills in user_id). */
 type ProfilePatch = Partial<{
-  taste: Record<string, number>;
   text_size: Settings['textSize'];
   font: Settings['font'];
   night_mode: Settings['night'];
@@ -57,6 +57,7 @@ type EventRow = {
   dwell_ms: number | null;
   local_day: string;
   created_at: string;
+  source?: EventSource; // which feed it happened in (for the metrics)
 };
 
 type Op =
@@ -127,8 +128,11 @@ function idFrom(text: string): string {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
 }
 
-/** Record something the reader did (the recommender's raw signal). */
-export function logEvent(passageId: string, action: EventAction, dwellMs: number | null = null) {
+/**
+ * Record something the reader did: the recommender's raw signal. In the
+ * database, a trigger moves the reader's taste vector with every event.
+ */
+export function logEvent(passageId: string, action: EventAction, dwellMs: number | null = null, source?: EventSource) {
   enqueue({
     type: 'event',
     row: {
@@ -138,6 +142,7 @@ export function logEvent(passageId: string, action: EventAction, dwellMs: number
       dwell_ms: dwellMs === null ? null : Math.round(dwellMs),
       local_day: dayKey(),
       created_at: new Date().toISOString(),
+      ...(source ? { source } : {}),
     },
   });
 }
@@ -298,7 +303,6 @@ async function pull(): Promise<void> {
     ...s,
     saved: shelfIds(library, 'save'),
     hearted: shelfIds(library, 'heart'),
-    scores: profile ? ({ ...s.scores, ...profile.taste, ...pendingProfile().taste } as TasteState['scores']) : s.scores,
   }));
 
   if (profile) {
@@ -392,7 +396,7 @@ async function migrate(userId: string): Promise<void> {
   else if (taste || settings) {
     outbox.push({
       type: 'profile',
-      patch: { ...(taste ? { taste: taste.scores } : {}), ...(settings ? settingsToProfile(settings) : {}) },
+      patch: settings ? settingsToProfile(settings) : {},
     });
   }
   save(KEYS.outbox, outbox);

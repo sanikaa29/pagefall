@@ -20,8 +20,10 @@ How passages are picked, per book:
 
 Only hooks appear as cards in the feed; continuations are for the reader.
 
-The hook score is a deliberately simple heuristic. In Step 5 it will be
-replaced by an LLM-generated hook score.
+The hook score is a deliberately simple heuristic. Step 5: once
+pick_feed_cards.py has written data/feed_cards.json, each book's hooks are
+instead its HOOKS_PER_BOOK best AI-scored cards (with their AI card_text,
+setup line and moods); the rule is only the fallback.
 
 Run (after make_passages.py):
     python pipeline/make_feed_sample.py
@@ -38,6 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PASSAGES_JSON = ROOT / "data" / "passages.json"
 BOOKS_JSON = ROOT / "data" / "books.json"
 OUTPUT = ROOT / "app" / "assets" / "feed_sample.json"
+FEED_CARDS = ROOT / "data" / "feed_cards.json"  # Step 5: the AI's picks (pick_feed_cards.py)
 
 HOOKS_PER_BOOK = 13   # feed cards per book
 CONTINUATION = 2      # passages stored after each hook, for the reader
@@ -146,7 +149,28 @@ def se_words(units: list[tuple[int, str]], opening: bool) -> int:
     return 0
 
 
-def card_window(text: str, opening: bool) -> str:
+def sentence_units(text: str) -> tuple[list[str], list[tuple[int, str]]]:
+    """The passage's paragraphs, and every sentence with the paragraph it belongs to."""
+    paragraphs = [p for p in text.split("\n\n") if p.strip()]
+    units: list[tuple[int, str]] = []
+    for p_index, para in enumerate(paragraphs):
+        units += [(p_index, s) for s in split_sentences(para)]
+    return paragraphs, units
+
+
+def ending_choices(text: str, opening: bool) -> list[int]:
+    """Sentences a card can end on: a CARD_MIN_WORDS+ window of full sentences fits
+    before them (for a book's opening passage, the window must start at the top)."""
+    _, units = sentence_units(text)
+    total, choices = 0, []
+    for j, (_, sentence) in enumerate(units):
+        total += len(sentence.split())
+        if total >= CARD_MIN_WORDS and is_complete(sentence) and (not opening or total <= CARD_MAX_WORDS):
+            choices.append(j)
+    return choices
+
+
+def card_window(text: str, opening: bool, end_at: int | None = None) -> str:
     """The best CARD_MIN_WORDS-CARD_MAX_WORDS window of full sentences.
 
     Every run of whole sentences in that size range is a candidate. Each one is
@@ -162,13 +186,12 @@ def card_window(text: str, opening: bool) -> str:
         to read cold) and for being longer (big phones show it all).
     A book's opening passage always starts at its first sentence, because
     first lines are famous hooks.
+    `end_at` (Step 5): the index of the sentence the AI picked as the
+    cliffhanger; only windows ending there are considered, and the rule
+    above just picks where the window starts.
     Paragraph breaks inside the window are kept.
     """
-    # Every sentence, with the paragraph it belongs to.
-    paragraphs = [p for p in text.split("\n\n") if p.strip()]
-    units: list[tuple[int, str]] = []
-    for p_index, para in enumerate(paragraphs):
-        units += [(p_index, s) for s in split_sentences(para)]
+    paragraphs, units = sentence_units(text)
     words = [len(s.split()) for _, s in units]
 
     best, best_score = None, -1.0
@@ -183,6 +206,8 @@ def card_window(text: str, opening: bool) -> str:
             p_index, last = units[j]
             if total < CARD_MIN_WORDS or not is_complete(last):
                 continue
+            if end_at is not None and j != end_at:
+                continue  # Step 5: the AI chose the sentence the card ends on
             paragraph_start = i == 0 or units[i - 1][0] != units[i][0]
             # Dialogue: the sentence has a quote mark, or its paragraph opens with one.
             dialogue = paragraphs[p_index].lstrip()[:1] in QUOTES or any(q in last for q in "\"“”")
@@ -196,6 +221,8 @@ def card_window(text: str, opening: bool) -> str:
             )
             if score > best_score:
                 best, best_score = (i, j), score
+    if best is None and end_at is not None:
+        return card_window(text, opening)  # no window ends there: use the rule instead
     if best is None and opening:
         return card_window(text, opening=False)  # the first lines are too long: use any window
     if best is None:
@@ -207,6 +234,26 @@ def card_window(text: str, opening: bool) -> str:
         out += ("" if prev_para is None else " " if p_index == prev_para else "\n\n") + sentence
         prev_para = p_index
     return out
+
+
+def card_se_words(card_text: str, full_text: str, position: int) -> int:
+    """Words of a finished card an iPhone SE shows at 14 px (as the app's FittedProse decides)."""
+    paras = [x for x in card_text.split("\n\n") if x.strip()]
+    keeps_start = position == 0 and full_text.startswith(card_text[:40])
+    return se_words([(k, s) for k, para in enumerate(paras) for s in split_sentences(para)], keeps_start)
+
+
+def ai_card_window(text: str, position: int, end_at: int | None) -> str:
+    """The card ending on the AI's cliffhanger, unless that can't fit a small
+    phone (only long sentences lead up to it): then the rule's window, if it
+    fits better."""
+    opening = position == 0
+    ai = card_window(text, opening, end_at=end_at)
+    ai_fit = card_se_words(ai, text, position)
+    if ai_fit >= SE_TARGET_WORDS:
+        return ai
+    rule = card_window(text, opening)
+    return rule if card_se_words(rule, text, position) > ai_fit else ai
 
 
 def hook_score(text: str) -> float:
@@ -264,7 +311,25 @@ def pick_for_book(passages: list[dict], hooks_per_book: int = HOOKS_PER_BOOK) ->
     return [keep[k] for k in sorted(keep)], {h["id"] for h in hooks}
 
 
+def ai_hooks(passages: list[dict], ai_cards: dict[str, dict]) -> tuple[list[dict], set[str]]:
+    """Like pick_for_book, but the hooks are the book's best AI-scored cards."""
+    passages = sorted(passages, key=lambda p: p["position"])
+    mine = [p for p in passages if p["id"] in ai_cards and ai_cards[p["id"]]["hook_score"] is not None]
+    mine.sort(key=lambda p: -ai_cards[p["id"]]["hook_score"])
+    hooks = mine[:HOOKS_PER_BOOK]
+    if len(hooks) < HOOKS_PER_BOOK:  # not all scored yet: top up with the rule's picks
+        _, rule_ids = pick_for_book(passages)
+        chosen = {h["id"] for h in hooks}
+        hooks += [p for p in passages if p["id"] in rule_ids and p["id"] not in chosen][: HOOKS_PER_BOOK - len(hooks)]
+    keep: dict[int, dict] = {}
+    for hook in hooks:
+        for p in passages[hook["position"]: hook["position"] + 1 + CONTINUATION]:
+            keep[p["position"]] = p
+    return [keep[k] for k in sorted(keep)], {h["id"] for h in hooks}
+
+
 def main() -> None:
+    ai_cards = json.loads(FEED_CARDS.read_text(encoding="utf-8")) if FEED_CARDS.exists() else {}
     all_passages = json.loads(PASSAGES_JSON.read_text(encoding="utf-8"))
     books = json.loads(BOOKS_JSON.read_text(encoding="utf-8"))
 
@@ -275,7 +340,7 @@ def main() -> None:
     out_books = {}
     out_passages = []
     for book in books:
-        stored, hook_ids = pick_for_book(by_book[book["book_id"]])
+        stored, hook_ids = ai_hooks(by_book[book["book_id"]], ai_cards) if ai_cards else pick_for_book(by_book[book["book_id"]])
         if not stored:
             continue
         # Book details are stored once per book, not on every passage, to save space.
@@ -297,7 +362,11 @@ def main() -> None:
                 "hook_score": hook_score(p["text"]),
                 "text": p["text"],
             })
-            if is_hook:  # only feed cards need a card window
+            if is_hook and p["id"] in ai_cards:  # Step 5: the AI's card, setup line and moods
+                ai = ai_cards[p["id"]]
+                out_passages[-1].update(card_text=ai["card_text"], hook_score=ai["hook_score"],
+                                        setup=ai["setup"], moods=ai["moods"])
+            elif is_hook:  # only feed cards need a card window
                 out_passages[-1]["card_text"] = card_window(p["text"], opening=p["position"] == 0)
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
@@ -314,11 +383,7 @@ def main() -> None:
     print(f"card_text: {len(fitted)}/{len(cards)} cards fitted to {CARD_MIN_WORDS}-{CARD_MAX_WORDS} words "
           f"(median {lengths[len(lengths) // 2]}), {len(cliff)} end on a suspenseful line")
     # Predicted words on an iPhone SE card at 14 px, using the same model as the scoring.
-    def predicted(p: dict) -> int:
-        paras = [x for x in p["card_text"].split("\n\n") if x.strip()]
-        keeps_start = p["position"] == 0 and p["text"].startswith(p["card_text"][:40])  # as the app decides
-        return se_words([(k, s) for k, para in enumerate(paras) for s in split_sentences(para)], keeps_start)
-    se = sorted(predicted(p) for p in cards)
+    se = sorted(card_se_words(p["card_text"], p["text"], p["position"]) for p in cards)
     print(f"predicted on iPhone SE at 14 px: median {se[len(se) // 2]} words, lowest {se[0]}, "
           f"{sum(w >= SE_TARGET_WORDS for w in se)}/{len(se)} cards at {SE_TARGET_WORDS}+")
     if size > MAX_BYTES:

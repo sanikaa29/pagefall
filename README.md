@@ -15,7 +15,8 @@ All books come from [Project Gutenberg](https://www.gutenberg.org) through the f
 | `pipeline/` | Python scripts that build the passage dataset |
 | `data/` | `books.json` (book metadata) and `passages.json` (the feed's content) |
 | `app/` | Expo + React Native app (TypeScript, Expo Router) |
-| `supabase/migrations/` | Database schema (tables, Row Level Security, indexes) |
+| `supabase/migrations/` | Database schema (tables, Row Level Security, indexes, recommender functions) |
+| `supabase/functions/` | Edge Function `vibe-search` (embeds a search query with the built-in gte-small) |
 
 ## Build the dataset
 
@@ -46,6 +47,56 @@ python pipeline/upload_to_supabase.py   # 49 books, ~22k passages; prints the da
 
 Without `app/.env` the app still runs, on the bundled sample, with everything kept on the device.
 
+## The AI layer (Step 5): all local and free
+
+Nothing here calls a paid AI service. Two open models run on your own computer, and a third
+(the same embedding model) runs inside Supabase's free Edge Functions.
+
+| What | Model | Where |
+|---|---|---|
+| A 384-number "meaning vector" for every passage | [gte-small](https://huggingface.co/thenlper/gte-small) (MIT) via `sentence-transformers` | your computer (~2 min on an Apple M-series GPU) |
+| Hook score, spoiler check, setup line, moods, cliffhanger sentence | [Qwen3 8B](https://ollama.com/library/qwen3) (Apache 2.0) via [Ollama](https://ollama.com) | your computer (overnight batch) |
+| The vector for a typed vibe search | gte-small, built into Supabase Edge Functions | Supabase free plan |
+
+**Python version.** The AI scripts need PyTorch. They were tested on Python 3.14 (torch 2.15,
+sentence-transformers 6.3), so one venv works for everything. If a future Python breaks the ML
+packages, make a separate venv just for them with an older Python (e.g. `brew install python@3.12`,
+then `python3.12 -m venv pipeline/.venv`); the other scripts only need `requests`.
+
+```bash
+python3 -m venv pipeline/.venv
+pipeline/.venv/bin/pip install -r pipeline/requirements-ai.txt
+
+# 1. Run supabase/migrations/20261208120000_ai_layer.sql in the SQL Editor first.
+
+# 2. Embeddings: every passage -> passages.embedding (re-runs skip what's done)
+pipeline/.venv/bin/python pipeline/embed_passages.py
+
+# 3. Hook scores with a local LLM (~3,900 passages; hours, so leave it overnight; resumable)
+ollama pull qwen3:8b
+caffeinate -i pipeline/.venv/bin/python pipeline/score_hooks.py
+
+# 4. Pick 30 cards per book by hook score (no spoilers), rebuild card_text on the AI's cliffhanger
+pipeline/.venv/bin/python pipeline/pick_feed_cards.py
+pipeline/.venv/bin/python pipeline/make_moods.py        # mood vectors (description + tagged passages)
+python3 pipeline/make_feed_sample.py                     # refresh the app's bundled sample
+
+# 5. Vibe search: deploy the Edge Function (once; `npx supabase login` first)
+npx supabase functions deploy vibe-search --project-ref <your-project-ref>
+```
+
+How the recommender works:
+
+- **Taste vector.** Each reader has one vector (`user_profile.taste_vector`). A database trigger
+  moves it with every reading event: toward a passage you read for 4+ s (+1), save (+2), heart (+2.5)
+  or continue (+3), and away from a skip (-0.5).
+- **`match_feed()`** (Postgres) ranks feed cards by 0.7 × similarity to your taste vector + 0.3 ×
+  hook score, at most 2 cards per book per page, with ~15% exploration from genres outside your top
+  two, and never repeats cards you've seen in the last 7 days. Genre chips filter it; a mood ranks
+  by the mood's vector instead of yours.
+- **Metrics** (Settings): continue rate, average dwell and skip rate per feed, so For you can be
+  compared with the random "All" feed.
+
 ## Run the app
 
 ```bash
@@ -68,5 +119,6 @@ npm run check:contrast   # WCAG AA check for every genre theme
 3. Expo app ✅ (+ genre themes, Heart, adaptive layout)
 3.5 Reader features ✅ (settings, night mode, bookshelf, streaks, cliffhanger cards)
 4. Supabase ✅ (guest + email sign-in, cloud library and streaks, offline sync, whole books)
-5. AI layer (local embeddings, hook scores, recommender)
-6. Extras (summaries, vibe search, quote cards, audio)
+5. AI layer ✅ (local embeddings, LLM hook scores + setup lines, taste-vector recommender, moods,
+   vibe search, metrics)
+6. Extras (catch-me-up summaries, quote cards, audio)

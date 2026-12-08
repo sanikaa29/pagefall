@@ -87,7 +87,7 @@ export function ReadingProvider({ children }: { children: ReactNode }) {
     (bookId: number, passageId: string) => {
       setState((s) => ({ ...s, books: { ...s.books, [bookId]: addOnce(s.books[bookId], passageId) } }));
       countPage(passageId);
-      logEvent(passageId, 'read_complete');
+      logEvent(passageId, 'read_complete', null, 'reader');
     },
     [setState, countPage],
   );

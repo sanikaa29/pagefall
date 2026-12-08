@@ -20,7 +20,7 @@ import { useEffect, useRef, useState } from 'react';
 
 /** Every stored record, with its key. */
 export const KEYS = {
-  taste: 'pf-taste', // genre scores, hearts, bookmarks
+  taste: 'pf-taste', // hearts, bookmarks, recent taste signals
   settings: 'pf-settings', // text size, font, night mode, daily goal
   reading: 'pf-reading', // pages read per day, progress per book, Read shelf
   passages: 'pf-passages', // passages downloaded from the cloud (for offline reading)

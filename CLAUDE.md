@@ -105,11 +105,50 @@ from reading signals (dwell time, quick skips, saves, continues).
      · Read (passages) · Saved · Liked.
    - Web build: `asyncRoutes: false` in app.json so every screen works offline.
    - Screenshots in `docs/screenshots/step-4/`.
-5. **AI layer:** local embeddings for every passage; LLM hook score + spoiler check + one-line setup
-   per passage (offline batch); taste-vector recommender with ~15% exploration.
-   - **AI cliffhangers:** the LLM picks each card's window and cut-off, replacing the `card_text` rule.
-   - **Mood picker:** choose a mood ("cosy", "eerie", "swept away") and the feed follows it.
-6. **Extras:** "Catch me up" summaries, vibe search, quote cards, audio mode.
+5. ✅ **AI layer** (built and tested; the overnight hook-score batch then needs `pick_feed_cards.py`,
+   `make_moods.py`, `make_feed_sample.py` re-run to finish). All free and local; see README.
+   - Migration `20261208120000_ai_layer.sql`: `passages.setup` + `moods`, HNSW index on
+     `embedding`, `passage_ai` (raw LLM results, service_role only), `moods` (7 mood vectors),
+     `user_profile.taste_vector`, `reading_events.source` (for_you / random / genre / mood / search /
+     reader), trigger `nudge_taste_vector`, functions `match_feed`, `search_passages`, `my_taste`,
+     `feed_metrics`.
+   - Python 3.14 works for torch + sentence-transformers: one venv `pipeline/.venv`,
+     `pipeline/requirements-ai.txt`.
+   - `embed_passages.py`: gte-small (thenlper/gte-small, 384-d, mean pooling, normalised) on the
+     Mac's GPU, ~100 s for 22,223 passages. Vectors are **mean-centred** (the average passage vector
+     subtracted, then re-normalised): old prose all shares one direction, which squeezed similarities
+     into 0.83-0.84 and broke short searches. The mean is saved to
+     `supabase/functions/vibe-search/embedding_mean.json`; moods and queries are centred the same way.
+   - `score_hooks.py`: Qwen3 8B through Ollama, JSON schema output, ~80 candidates per book (the
+     30 rule cards first, round-robin, then the next 50 by the rule's score). Asking for one score
+     gave everything 7-8, so it rates tension / curiosity / standalone / prose and each mood 0-9,
+     and takes the **expected value from Ollama's logprobs**. hook_score = weighted average x 10/9.
+     Resumable: `data/ai/hook_scores.jsonl` (committed) + `passage_ai`; log in
+     `data/ai/score_hooks.log`. ~8-12 s a passage on an M5, so ~10 h awake time (lid open and
+     plugged in: `caffeinate -ims` doesn't stop sleep on a closed lid).
+   - `pick_feed_cards.py`: 30 per book by hook_score, spoilers dropped, card_text ends on the AI's
+     cliffhanger sentence (`card_window(end_at=)`) unless that can't fit an iPhone SE (then the
+     rule's window); tops up with rule cards; writes `data/feed_cards.json`, which
+     `upload_to_supabase.py` and `make_feed_sample.py` now use. Cards show the `setup` line in
+     place of the chapter line.
+   - Recommender: the trigger moves the taste vector on every event (lr 0.15 x weight: view 4 s+ +1,
+     quick view -0.5, skip -0.5, save +2, heart +2.5, continue +3). `match_feed(limit, genres, mood,
+     exclude)`: 0.7 x min-max-rescaled similarity + 0.3 x hook/10 (+0.15 if the card has the mood),
+     max 2 per book a page, ~15% exploration from outside your top 2 genres on For you (every ~7th
+     card), cards viewed/skipped in the last 7 days last. Genre chips and moods also go through it;
+     "All" stays a phone-side shuffle (the random baseline). Offline: phone-side fallback.
+     The app no longer keeps genre scores (`taste.tsx` keeps hearts, saves and a signal log).
+   - Moods (`make_moods.py`): description vector blended 40/60 with the centroid of LLM-tagged
+     passages. Mood chip + `MoodSheet`; filter value `mood:<id>`.
+   - Vibe search: Edge Function `vibe-search` (Supabase.ai gte-small, query wrapped as "A scene from
+     a classic novel: ...", centred) then `search_passages` (HNSW, first 85% of books, max 2 per
+     book). Deploy: `npx supabase functions deploy vibe-search --remote=<ref> --yes`
+     (`verify_jwt = false` in `supabase/config.toml`; the function checks the session itself).
+     Screen `app/search.tsx` (search chip at the start of the chip row).
+   - Settings > Metrics (`MetricsPanel`): per feed views, avg dwell, continue / liked / skip rate,
+     For you vs random headline, You / Everyone.
+   - Screenshots in `docs/screenshots/step-5/`.
+6. **Extras:** "Catch me up" summaries, quote cards, audio mode.
 
 ## Recommender (target design)
 - Score = cosine(user_vector, passage_vector) + hook_score weight + exploration bonus.

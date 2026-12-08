@@ -25,8 +25,15 @@ yarn-error.log*
 data/raw/
 # passages.json is ~35 MB; rebuild it with pipeline/make_passages.py
 data/passages.json
+# Passage vectors (~34 MB); rebuild with pipeline/embed_passages.py --local (~2 min)
+data/embeddings.npy
+data/embedding_ids.json
+# Supabase CLI working files
+supabase/.temp/
+supabase/.branches/
 
 # --- OS / editor ---
 .DS_Store
 .vscode/
 .idea/
+data/ai/*.log
