@@ -1,0 +1,10 @@
+# Supabase CLI settings, used only to deploy the Edge Function:
+#   npx supabase functions deploy vibe-search --project-ref <your project ref>
+# (The database schema is applied by pasting supabase/migrations/*.sql into
+# the dashboard's SQL Editor.)
+project_id = "pagefall"
+
+[functions.vibe-search]
+# The function checks the caller's session itself (see its index.ts), which
+# works with both the old JWT keys and the new sb_publishable_ keys.
+verify_jwt = false

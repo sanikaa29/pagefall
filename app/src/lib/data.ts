@@ -35,7 +35,9 @@ export type Passage = {
   word_count: number;
   text: string; // paragraphs separated by blank lines
   card_text?: string | null; // feed cards only: the best 100-160 word window, ending on a cliffhanger
-  hook_score?: number | null;
+  hook_score?: number | null; // 0-10, from the local LLM (Step 5)
+  setup?: string | null; // AI-picked cards: one spoiler-free line of context, shown above the text
+  moods?: string[]; // AI-picked cards: 1-3 mood ids (lib/ai.ts MOODS)
 };
 
 type SampleBook = Omit<Book, 'passageCount'>;
@@ -138,7 +140,7 @@ export function getPassage(id: string): Passage | undefined {
 
 // Every column but the embedding. The database's book_id is its own id, so
 // we work out the Gutenberg number from the passage id instead.
-const COLUMNS = 'id, position, chapter_hint, word_count, text, card_text, hook_score';
+const COLUMNS = 'id, position, chapter_hint, word_count, text, card_text, hook_score, setup, moods';
 const fromRow = (row: Omit<Passage, 'book_id'>): Passage => ({ ...row, book_id: bookIdOf(row.id) });
 
 /**
