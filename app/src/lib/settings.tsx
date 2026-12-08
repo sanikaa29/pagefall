@@ -1,15 +1,17 @@
 /**
  * Reader settings: text size, prose font, night reading mode and the daily
- * page goal. Saved through storage.ts.
+ * page goal. Saved on the phone (storage.ts) and in the cloud's user_profile
+ * (sync.ts), so they follow you to a new phone.
  *
  * Also works out the colour "mode" every screen draws with:
  *   light / dark  follow the phone's own setting
  *   night         warm, low-blue colours for reading in bed; switched on in
  *                 Settings, or automatically from 9 pm to 6 am
  */
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
 import { KEYS, usePersistedState } from './storage';
+import { profileChanged, settingsToProfile } from './sync';
 
 export const TEXT_SIZES = { S: 0.88, M: 1, L: 1.14, XL: 1.3 } as const; // multiplier on the base size
 export type TextSize = keyof typeof TEXT_SIZES;
@@ -45,7 +47,17 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     ...defaults(),
     ...stored,
   }));
-  const update = (change: Partial<Settings>) => setSettings((s) => ({ ...s, ...change }));
+  // The reader's own changes go to the cloud too (not the ones that came from it).
+  const ours = useRef(false);
+  useEffect(() => {
+    if (!ours.current) return;
+    ours.current = false;
+    profileChanged(settingsToProfile(settings));
+  }, [settings]);
+  const update = (change: Partial<Settings>) => {
+    ours.current = true;
+    setSettings((s) => ({ ...s, ...change }));
+  };
   return <SettingsContext.Provider value={{ ...settings, update }}>{children}</SettingsContext.Provider>;
 }
 

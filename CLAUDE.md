@@ -78,8 +78,33 @@ from reading signals (dwell time, quick skips, saves, continues).
      Text size's floor in `MIN_CARD_SIZE`: S 12.5, M 14, L 15.5, XL 17 px), then drops as few whole
      sentences as fit (from the start, or from the end for a book's opening passage, never after
      "…he said:"), so cards never show "…". Small phones get tighter padding and no chapter line. The reader shows the full passage.
-4. **Supabase:** store passages, users, and reading events; save the taste profile, settings,
-   Bookshelf and reading progress per user (swap the body of `lib/storage.ts`).
+4. ✅ **Supabase** (free tier; project URL + keys in `app/.env` and `pipeline/.env`, gitignored;
+   new-format keys: `sb_publishable_` in the app, `sb_secret_` only in the pipeline).
+   - Schema in `supabase/migrations/` (run in the SQL Editor): `books`, `passages` (with `card_text`,
+     `hook_score` and a 384-dim pgvector `embedding`, both empty until Step 5), `library_items`
+     (heart / save / read), `reading_events` (view with dwell_ms, skip, heart, save, continue,
+     read_complete; `local_day`; `client_event_id` makes re-sends safe), `user_profile` (taste,
+     settings, streak). RLS: anyone reads the catalogue, users only their own rows. The second
+     migration grants `service_role` table access (this project doesn't auto-expose tables).
+   - `pipeline/upload_to_supabase.py` upserts 49 books + 22,223 passages (30 feed cards per book get
+     `card_text`) and prints the database size (~53 MB after a fresh upload; re-runs leave dead rows
+     that Postgres reuses).
+   - App: `lib/supabase.ts` (client, guest sign-in, magic link), `lib/storage.ts` (the device copy +
+     `applyRemote` for cloud merges), `lib/sync.ts` (outbox → cloud, pull → device, first-run
+     migration of data already on the phone). Shelves and history merge as a union; taste and
+     settings: latest change wins, and an existing account keeps its own on sign-in.
+   - Everyone starts as an anonymous user; `app/account.tsx` ("Save your library", from Settings and
+     the Bookshelf banner) adds an email by magic link, or signs in to an existing library on a new
+     phone. Sign out wipes the device.
+   - Feed (`lib/feed.ts`): opens on the bundled sample, then the cloud's ~1,470 card ids, ordered on
+     the device (shuffle / For you), text downloaded 20 cards at a time. Offline: the sample plus
+     cached passages (last 800 downloaded, `pf-passages`).
+   - Reader loads the whole book chapter by chapter from the tapped passage (`fetchChapter`, 40 rows
+     a request, reusing cached passages), "Start from the beginning", % progress in the top bar.
+     Completed = read the last passage and 90%+ of the book; the Bookshelf is now Completed (books)
+     · Read (passages) · Saved · Liked.
+   - Web build: `asyncRoutes: false` in app.json so every screen works offline.
+   - Screenshots in `docs/screenshots/step-4/`.
 5. **AI layer:** local embeddings for every passage; LLM hook score + spoiler check + one-line setup
    per passage (offline batch); taste-vector recommender with ~15% exploration.
    - **AI cliffhangers:** the LLM picks each card's window and cut-off, replacing the `card_text` rule.

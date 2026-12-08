@@ -5,23 +5,28 @@
  * It also measures "dwell time", how long each passage stays on screen, and
  * turns it into taste signals: over 4 s counts as reading (+1), under 1.5 s
  * as a quick skip (-0.5). A card on screen for 4 s also counts as a page
- * toward the daily goal.
+ * toward the daily goal. Everything you do is also logged to the cloud's
+ * reading_events (view with its dwell time, skip, heart, save, continue).
+ *
+ * The cards come from useFeed (lib/feed.ts): the bundled sample at first,
+ * then the cloud's cards, 20 at a time.
  */
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, Platform, StyleSheet, Text, View, type ListViewToken } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, FlatList, Platform, StyleSheet, Text, View, type ListViewToken } from 'react-native';
 import { EndCard } from '@/components/EndCard';
 import { Header, type Filter } from '@/components/Header';
 import { PassageCard } from '@/components/PassageCard';
 import { TasteSheet } from '@/components/TasteSheet';
 import { ThemedBackground } from '@/components/ThemedBackground';
-import { feedPassages, getBook, type Passage } from '@/lib/data';
+import { getBook, type Passage } from '@/lib/data';
+import { useFeed } from '@/lib/feed';
 import { useFeedLayout } from '@/lib/layout';
-import { forYouOrder, shuffle } from '@/lib/order';
 import { useGoalCelebration, useReading } from '@/lib/reading';
 import { useMode } from '@/lib/settings';
 import { sharePassage } from '@/lib/share';
+import { logEvent } from '@/lib/sync';
 import { useTaste } from '@/lib/taste';
 import { FONTS, type Genre } from '@/lib/theme';
 import { getTheme, isLight } from '@/lib/themes';
@@ -37,6 +42,9 @@ type Viewing = { passage: Passage; index: number; since: number; skipped: boolea
 
 const genreOf = (p: Passage): Genre => getBook(p.book_id).genre;
 
+/** How long the card on screen has been there (ms), if it's this passage. */
+const dwellOn = (v: Viewing | null, passageId: string) => (v?.passage.id === passageId ? Date.now() - v.since : null);
+
 export default function FeedScreen() {
   const router = useRouter();
   const mode = useMode(); // light, dark or night
@@ -45,7 +53,6 @@ export default function FeedScreen() {
   const { countPage, openBook, todayPages, goal, streak } = useReading();
 
   const [filter, setFilter] = useState<Filter>('All');
-  const [order, setOrder] = useState(() => shuffle(feedPassages));
   const [listKey, setListKey] = useState(0); // changing it remounts the list at the top
   const [listHeight, setListHeight] = useState(0);
   const [tasteOpen, setTasteOpen] = useState(false);
@@ -53,10 +60,8 @@ export default function FeedScreen() {
   const [toast, setToast] = useState<string | null>(null);
   const listRef = useRef<FlatList<Passage>>(null);
 
-  const items = useMemo(
-    () => (filter === 'All' || filter === 'For you' ? order : order.filter((p) => genreOf(p) === filter)),
-    [order, filter],
-  );
+  const feed = useFeed(filter);
+  const { items } = feed;
 
   // The background and header follow the genre of the card on screen.
   const [screenGenre, setScreenGenre] = useState<Genre>(() => (items[0] ? genreOf(items[0]) : 'Classic'));
@@ -71,6 +76,7 @@ export default function FeedScreen() {
     const v = viewing.current;
     if (!v || v.skipped) return; // the Skip button already counted it
     const ms = Date.now() - v.since;
+    logEvent(v.passage.id, 'view', ms);
     if (ms > READ_MS) bump(genreOf(v.passage), 1, `Read ${Math.round(ms / 1000)} s`);
     else if (ms < 1500) bump(genreOf(v.passage), -0.5, 'Quick skip');
   }, [bump]);
@@ -107,32 +113,42 @@ export default function FeedScreen() {
   const selectFilter = (f: Filter) => {
     settle();
     viewing.current = null;
-    let next = order;
-    if (f === 'For you') next = forYouOrder(feedPassages, scores); // re-tapping rebuilds it
-    else if (f === 'All' && filter === 'For you') next = shuffle(feedPassages);
-    setOrder(next);
     setFilter(f);
     setListKey((k) => k + 1);
-    const first = f === 'All' || f === 'For you' ? next[0] : next.find((p) => genreOf(p) === f);
-    if (first) setScreenGenre(genreOf(first));
+    if (f === 'For you' || (f === 'All' && filter === 'For you')) {
+      // A new order: the taste order for "For you" (re-tapping rebuilds it), a shuffle for "All".
+      const first = feed.reorder(f, scores)[0];
+      if (first) setScreenGenre(getBook(Number(first.split('-')[0])).genre);
+    } else {
+      feed.firstPage();
+      if (f !== 'All') setScreenGenre(f);
+    }
   };
 
   const onSkip = (p: Passage, index: number) => {
     bump(genreOf(p), -0.5, 'Skipped');
-    if (viewing.current?.passage.id === p.id) viewing.current.skipped = true;
+    const v = viewing.current;
+    logEvent(p.id, 'skip', dwellOn(v, p.id));
+    if (v?.passage.id === p.id) v.skipped = true;
     goTo(index + 1);
   };
 
   const onSave = (p: Passage) => {
     const wasSaved = saved.includes(p.id);
     toggleSave(p.id);
-    if (!wasSaved) bump(genreOf(p), 2, 'Saved');
+    if (!wasSaved) {
+      bump(genreOf(p), 2, 'Saved');
+      logEvent(p.id, 'save');
+    }
   };
 
   const onHeart = (p: Passage) => {
     const wasHearted = hearted.includes(p.id);
     toggleHeart(p.id);
-    if (!wasHearted) bump(genreOf(p), 2.5, 'Loved');
+    if (!wasHearted) {
+      bump(genreOf(p), 2.5, 'Loved');
+      logEvent(p.id, 'heart');
+    }
   };
 
   // Double-tap only ever adds a heart (like Instagram); a second double-tap
@@ -148,6 +164,7 @@ export default function FeedScreen() {
 
   const onContinue = (p: Passage) => {
     bump(genreOf(p), 3, 'Continued');
+    logEvent(p.id, 'continue');
     openBook(p.book_id); // the Bookshelf shows progress for books you've opened
     router.push({ pathname: '/reader/[id]', params: { id: p.id } });
   };
@@ -252,9 +269,20 @@ export default function FeedScreen() {
               maxToRenderPerBatch={3}
               windowSize={5}
               onViewableItemsChanged={onViewableItemsChanged}
+              // The next 20 cards download when you're 3 screens from the end.
+              onEndReached={feed.loadMore}
+              onEndReachedThreshold={3}
               viewabilityConfig={VIEWABILITY}
               onScrollBeginDrag={() => setHint(false)}
-              ListFooterComponent={<EndCard height={listHeight} theme={screenTheme} onRestart={() => goTo(0)} />}
+              ListFooterComponent={
+                feed.hasMore ? (
+                  <View style={[styles.loadingCard, { height: listHeight }]}>
+                    <ActivityIndicator color={screenTheme.screenInk} />
+                  </View>
+                ) : (
+                  <EndCard height={listHeight} theme={screenTheme} onRestart={() => goTo(0)} />
+                )
+              }
             />
           )}
           {hint && <Bubble text="Swipe up for the next page" ink={screenTheme.screenInk} bg={screenTheme.screen[1]} />}
@@ -287,6 +315,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   column: { flex: 1, width: '100%', alignSelf: 'center' }, // phone-width column, centred on wide screens
   listArea: { flex: 1 },
+  loadingCard: { alignItems: 'center', justifyContent: 'center' },
   bubble: { position: 'absolute', bottom: 140, alignSelf: 'center', borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8 },
   bubbleText: { fontFamily: FONTS.ui, fontSize: 13 },
 });

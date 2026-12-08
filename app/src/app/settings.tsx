@@ -1,16 +1,19 @@
 /**
  * Settings: text size, prose font, night reading and the daily page goal.
  * Changes apply immediately (to the feed cards and the reader) and are saved
- * through storage.ts. A preview card shows the current text settings.
+ * on the phone and in the cloud. A preview card shows the current text
+ * settings. At the bottom, "Your library" leads to the email sign-in.
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Segmented } from '@/components/Segmented';
 import { TopBar } from '@/components/TopBar';
 import { useProse } from '@/lib/layout';
 import { useReading } from '@/lib/reading';
+import { useSyncStatus } from '@/lib/sync';
 import { useMode, useSettings, type NightSetting, type ProseFont, type TextSize } from '@/lib/settings';
 import { FONTS, PROSE_FONTS, usePalette, type Palette } from '@/lib/theme';
 import { getTheme } from '@/lib/themes';
@@ -42,6 +45,8 @@ export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
   const settings = useSettings();
   const { todayPages, streak } = useReading();
+  const router = useRouter();
+  const { email } = useSyncStatus();
 
   return (
     <View style={[styles.screen, { backgroundColor: c.bg, paddingTop: insets.top }]}>
@@ -106,6 +111,25 @@ export default function SettingsScreen() {
             A page counts when a card stays on screen for more than 4 seconds, or when you read a passage in the reader. Today:{' '}
             {todayPages} of {settings.dailyGoal}. Streak: {streak} {streak === 1 ? 'day' : 'days'}.
           </Text>
+        </Section>
+
+        <Section title="Your library" c={c}>
+          <Pressable
+            onPress={() => router.push('/account')}
+            accessibilityRole="button"
+            style={[styles.choice, { borderColor: c.line, backgroundColor: c.paper }]}
+          >
+            <Ionicons name={email ? 'cloud-done-outline' : 'cloud-upload-outline'} size={22} color={c.ink} />
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.choiceLabel, { color: c.ink, fontFamily: FONTS.uiMedium }]}>
+                {email ? 'Saved to your email' : 'Save your library'}
+              </Text>
+              <Text style={[styles.choiceNote, { color: c.mute }]}>
+                {email ?? 'Keep your shelves, streak and taste if you reinstall or switch phones.'}
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={c.ink} />
+          </Pressable>
         </Section>
       </ScrollView>
     </View>

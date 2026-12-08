@@ -1,6 +1,6 @@
 /**
- * The Bookshelf overview. Three sections, in this order:
- *   Read · Saved · Liked
+ * The Bookshelf overview. Four sections, in this order:
+ *   Completed (whole books) · Read (passages) · Saved · Liked
  * Each shows its 4 most recent books as compact rows. "Open shelf" (or
  * tapping a row) opens that section as a library bookcase (shelf/[kind].tsx).
  */
@@ -9,8 +9,9 @@ import { useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BookRow } from '@/components/library/BookRow';
+import { SaveLibraryBanner } from '@/components/SaveLibraryBanner';
 import { TopBar } from '@/components/TopBar';
-import { booksFrom, SHELF_KINDS, SHELVES, useShelf, type ShelfKind } from '@/lib/shelf';
+import { SHELF_KINDS, SHELVES, useShelf, type ShelfKind } from '@/lib/shelf';
 import { FONTS, usePalette, type Palette } from '@/lib/theme';
 
 const PREVIEW_ROWS = 4;
@@ -20,12 +21,13 @@ export default function ShelfScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const counts = {
-    completed: useShelf('completed').ids.length,
-    saved: useShelf('saved').ids.length,
-    liked: useShelf('liked').ids.length,
+    completed: useShelf('completed').books.length,
+    read: useShelf('read').books.length,
+    saved: useShelf('saved').books.length,
+    liked: useShelf('liked').books.length,
   };
   const pad = { paddingLeft: insets.left + 18, paddingRight: insets.right + 18 };
-  const isEmpty = counts.completed + counts.saved + counts.liked === 0;
+  const isEmpty = counts.completed + counts.read + counts.saved + counts.liked === 0;
 
   // Open a section as a bookcase, optionally with one book pulled out.
   const openShelf = (kind: ShelfKind, bookId?: number) =>
@@ -35,6 +37,7 @@ export default function ShelfScreen() {
     <View style={[styles.screen, { backgroundColor: c.bg, paddingTop: insets.top }]}>
       <View style={[styles.column, pad]}>
         <TopBar title="Bookshelf" c={c} />
+        <SaveLibraryBanner c={c} />
       </View>
 
       {isEmpty ? (
@@ -52,7 +55,7 @@ export default function ShelfScreen() {
 
 function Section({ kind, c, onOpen }: { kind: ShelfKind; c: Palette; onOpen: (bookId?: number) => void }) {
   const shelf = SHELVES[kind];
-  const books = booksFrom(useShelf(kind).ids);
+  const { books } = useShelf(kind);
   const more = books.length - PREVIEW_ROWS;
 
   return (
