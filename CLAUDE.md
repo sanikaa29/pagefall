@@ -105,8 +105,10 @@ from reading signals (dwell time, quick skips, saves, continues).
      · Read (passages) · Saved · Liked.
    - Web build: `asyncRoutes: false` in app.json so every screen works offline.
    - Screenshots in `docs/screenshots/step-4/`.
-5. ✅ **AI layer** (built and tested; the overnight hook-score batch then needs `pick_feed_cards.py`,
-   `make_moods.py`, `make_feed_sample.py` re-run to finish). All free and local; see README.
+5. ✅ **AI layer**: all free and local; see README. The full batch is done: 3,919 passages scored,
+   all 1,470 feed cards picked by AI score (10 spoilers dropped). Known issues: mood tags use a fixed
+   > 4.5 cut-off, so "thrilling" is on 1,461 cards and "cozy" on 2; setup lines sometimes get a
+   detail wrong (e.g. Stubb called the captain).
    - Migration `20261208120000_ai_layer.sql`: `passages.setup` + `moods`, HNSW index on
      `embedding`, `passage_ai` (raw LLM results, service_role only), `moods` (7 mood vectors),
      `user_profile.taste_vector`, `reading_events.source` (for_you / random / genre / mood / search /
