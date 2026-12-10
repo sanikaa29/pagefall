@@ -25,6 +25,8 @@ export type Book = {
   genre: Genre;
   url: string; // the book's Project Gutenberg page
   passageCount: number | null; // passages in the whole book (null until the cloud's book list has loaded)
+  year: number | null; // first published (assets/book_meta.json, from pipeline/make_book_meta.py)
+  words: number; // the whole book's word count (for page estimates)
 };
 
 export type Passage = {
@@ -40,12 +42,13 @@ export type Passage = {
   moods?: string[]; // AI-picked cards: 1-3 mood ids (lib/ai.ts MOODS)
 };
 
-type SampleBook = Omit<Book, 'passageCount'>;
+type SampleBook = Omit<Book, 'passageCount' | 'year' | 'words'>;
 type FeedSample = { books: Record<string, SampleBook>; passages: (Passage & { hook: boolean })[] };
 
 // require() rather than import: TypeScript would otherwise try to infer a
 // type from the whole 3 MB file.
 const sample = require('../../assets/feed_sample.json') as FeedSample;
+const meta = require('../../assets/book_meta.json') as Record<string, { year: number | null; words: number }>;
 
 /** The bundled feed cards: the feed's offline fallback. */
 export const sampleFeedIds: string[] = sample.passages.filter((p) => p.hook).map((p) => p.id);
@@ -111,7 +114,13 @@ export function makeId(bookId: number, position: number): string {
 }
 
 export function getBook(bookId: number): Book {
-  return { ...sample.books[String(bookId)], passageCount: cloudBooks.get(bookId)?.passage_count ?? null };
+  const m = meta[String(bookId)];
+  return {
+    ...sample.books[String(bookId)],
+    passageCount: cloudBooks.get(bookId)?.passage_count ?? null,
+    year: m?.year ?? null,
+    words: m?.words ?? 0,
+  };
 }
 
 /** Download the book list (49 small rows) once per launch. */
@@ -224,6 +233,51 @@ export async function fetchChapter(bookId: number, fromPosition: number): Promis
   const rows = data.map(fromRow);
   addPassages(rows);
   return firstChapter([...have, ...rows]).rows;
+}
+
+/**
+ * The reader going backwards: the chapter (or the rest of the chapter) that
+ * ends just before `beforePosition`. Turning back past the first loaded page,
+ * or opening the book mid-chapter (to find where that chapter starts, for its
+ * opening page and page numbers).
+ *
+ * `boundary` is true when the rows start exactly at a chapter's first passage
+ * (or the book's); false when the chapter is longer than one request, and
+ * there's more of it before.
+ */
+export async function fetchBefore(
+  bookId: number,
+  beforePosition: number,
+): Promise<{ rows: Passage[]; boundary: boolean } | null> {
+  if (beforePosition <= 0) return { rows: [], boundary: true };
+  await restored;
+  const from = Math.max(0, beforePosition - CHAPTER_LIMIT);
+  let rows: Passage[] = [];
+  for (let pos = from; pos < beforePosition && byId.has(makeId(bookId, pos)); pos++) rows.push(byId.get(makeId(bookId, pos))!);
+  if (rows.length < beforePosition - from) {
+    if (!(await loadBooks())) return null;
+    const book = cloudBooks.get(bookId);
+    if (!book) return null;
+    const { data, error } = await supabase
+      .from('passages')
+      .select(COLUMNS)
+      .eq('book_id', book.id)
+      .gte('position', from)
+      .lt('position', beforePosition)
+      .order('position');
+    if (error || !data) return null;
+    rows = data.map(fromRow);
+    addPassages(rows);
+  }
+  if (!rows.length) return { rows: [], boundary: true };
+
+  // Each row's chapter ('' continues the one before), then the trailing rows in the last row's chapter.
+  const chapterOf: (string | undefined)[] = [];
+  rows.forEach((r, i) => chapterOf.push(r.chapter_hint !== '' ? r.chapter_hint : chapterOf[i - 1]));
+  const last = chapterOf.at(-1);
+  let start = rows.length - 1;
+  while (start > 0 && chapterOf[start - 1] === last) start--;
+  return { rows: rows.slice(start), boundary: start > 0 || rows[0].position === 0 };
 }
 
 /**

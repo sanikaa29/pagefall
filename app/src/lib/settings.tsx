@@ -1,6 +1,6 @@
 /**
- * Reader settings: text size, prose font, night reading mode and the daily
- * page goal. Saved on the phone (storage.ts) and in the cloud's user_profile
+ * Reader settings: text size, prose font, night reading mode, the daily page
+ * goal and the whole-book reader's mode (scroll / single page / two pages). Saved on the phone (storage.ts) and in the cloud's user_profile
  * (sync.ts), so they follow you to a new phone.
  *
  * Also works out the colour "mode" every screen draws with:
@@ -26,15 +26,22 @@ export const MIN_CARD_SIZE: Record<TextSize, number> = { S: 12.5, M: 14, L: 15.5
 export type ProseFont = 'literata' | 'atkinson' | 'sans';
 export type NightSetting = 'off' | 'on' | 'auto';
 export type Mode = 'light' | 'dark' | 'night';
+/**
+ * How the whole-book reader lays out text. 'auto' = single page on phones,
+ * a two-page spread on wide screens. 'spread' falls back to a single page on
+ * screens too narrow for two (see canSpread in lib/paginate.ts).
+ */
+export type ReaderMode = 'auto' | 'scroll' | 'single' | 'spread';
 
 export type Settings = {
   textSize: TextSize;
   font: ProseFont;
   night: NightSetting;
   dailyGoal: number; // pages per day
+  readerMode: ReaderMode;
 };
 
-const defaults = (): Settings => ({ textSize: 'M', font: 'literata', night: 'off', dailyGoal: 5 });
+const defaults = (): Settings => ({ textSize: 'M', font: 'literata', night: 'off', dailyGoal: 5, readerMode: 'auto' });
 
 type SettingsApi = Settings & {
   update: (change: Partial<Settings>) => void;

@@ -1,5 +1,6 @@
 /**
- * Settings: text size, prose font, night reading and the daily page goal.
+ * Settings: text size, prose font, night reading, the reader's mode (scroll,
+ * single page, two pages) and the daily page goal.
  * Changes apply immediately (to the feed cards and the reader) and are saved
  * on the phone and in the cloud. A preview card shows the current text
  * settings. "Your library" leads to the email sign-in, and Metrics shows how
@@ -16,7 +17,7 @@ import { TopBar } from '@/components/TopBar';
 import { useProse } from '@/lib/layout';
 import { useReading } from '@/lib/reading';
 import { useSyncStatus } from '@/lib/sync';
-import { useMode, useSettings, type NightSetting, type ProseFont, type TextSize } from '@/lib/settings';
+import { useMode, useSettings, type NightSetting, type ProseFont, type ReaderMode, type TextSize } from '@/lib/settings';
 import { FONTS, PROSE_FONTS, usePalette, type Palette } from '@/lib/theme';
 import { getTheme } from '@/lib/themes';
 
@@ -37,6 +38,13 @@ const NIGHT_OPTIONS: { value: NightSetting; label: string }[] = [
   { value: 'off', label: 'Off' },
   { value: 'on', label: 'On' },
   { value: 'auto', label: 'After 9 pm' },
+];
+
+const READER_OPTIONS: { value: ReaderMode; label: string }[] = [
+  { value: 'auto', label: 'Auto' },
+  { value: 'scroll', label: 'Scroll' },
+  { value: 'single', label: 'Page' },
+  { value: 'spread', label: 'Two pages' },
 ];
 
 const MIN_GOAL = 1;
@@ -86,6 +94,15 @@ export default function SettingsScreen() {
           <Text style={[styles.note, { color: c.mute }]}>
             Warm, low-blue colours for reading in the dark, separate from your phone’s dark mode. Every genre gets a softer, warm
             version of its theme. “After 9 pm” switches it on from 9 pm to 6 am.
+          </Text>
+        </Section>
+
+        <Section title="Reading mode" c={c}>
+          <Segmented options={READER_OPTIONS} value={settings.readerMode} onChange={(readerMode) => settings.update({ readerMode })} c={c} />
+          <Text style={[styles.note, { color: c.mute }]}>
+            How “Continue reading” shows the whole book: one long scroll, one page at a time, or an open book with two pages side by
+            side. Two pages needs a wide screen (a computer, or a tablet or phone turned sideways); elsewhere it shows one page.
+            Auto picks one page on phones and two on wide screens.
           </Text>
         </Section>
 

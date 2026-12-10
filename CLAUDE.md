@@ -106,9 +106,7 @@ from reading signals (dwell time, quick skips, saves, continues).
    - Web build: `asyncRoutes: false` in app.json so every screen works offline.
    - Screenshots in `docs/screenshots/step-4/`.
 5. ✅ **AI layer**: all free and local; see README. The full batch is done: 3,919 passages scored,
-   all 1,470 feed cards picked by AI score (10 spoilers dropped). Known issues: mood tags use a fixed
-   > 4.5 cut-off, so "thrilling" is on 1,461 cards and "cozy" on 2; setup lines sometimes get a
-   detail wrong (e.g. Stubb called the captain).
+   all 1,470 feed cards picked by AI score (10 spoilers dropped).
    - Migration `20261208120000_ai_layer.sql`: `passages.setup` + `moods`, HNSW index on
      `embedding`, `passage_ai` (raw LLM results, service_role only), `moods` (7 mood vectors),
      `user_profile.taste_vector`, `reading_events.source` (for_you / random / genre / mood / search /
@@ -132,7 +130,22 @@ from reading signals (dwell time, quick skips, saves, continues).
      cliffhanger sentence (`card_window(end_at=)`) unless that can't fit an iPhone SE (then the
      rule's window); tops up with rule cards; writes `data/feed_cards.json`, which
      `upload_to_supabase.py` and `make_feed_sample.py` now use. Cards show the `setup` line in
-     place of the chapter line.
+     place of the chapter line (or the chapter line if the card has none).
+   - Mood tags (`mood_tags.py`) are relative: a passage gets a mood if it's in the top 18% of all
+     scored passages for it (ties by hook_score) and rated 3+/9; max 3, may be none. A fixed > 4.5
+     cut-off put "thrilling" on 99% of cards (the model rates most hooks 8-9) and "cozy" on 2.
+     `pick_feed_cards.py` also reserves up to 3 cozy cards per book (hook 5+) where they exist.
+   - Card endings: never a sentence under 4 words ("Hi!"); `ai_card_window` falls back to the
+     last good sentence before the AI's pick.
+   - Result of the full run: 917 setup lines passed first time, 355 regenerated, 198 hidden (of 1,470).
+     Card examples in `docs/screenshots/step-5/cards/`.
+   - `fix_setups.py` rewrites the setup line of every feed card from the card text alone (strict
+     prompt: only names/relationships/events in the text, generic descriptions otherwise, <= 15
+     words, asks for 12), fact-checks it with a second call (`{consistent, reason}`), regenerates
+     once on failure and hides the line if it fails again. Overlong lines are shortened first and
+     don't use up the regeneration. Resumable: `data/ai/setups.jsonl` (committed), log
+     `data/ai/fix_setups.log`; `--report` prints counts + 20 random cards. Re-run it after
+     `pick_feed_cards.py` whenever the picks change, then pick again so the lines are used.
    - Recommender: the trigger moves the taste vector on every event (lr 0.15 x weight: view 4 s+ +1,
      quick view -0.5, skip -0.5, save +2, heart +2.5, continue +3). `match_feed(limit, genres, mood,
      exclude)`: 0.7 x min-max-rescaled similarity + 0.3 x hook/10 (+0.15 if the card has the mood),
@@ -150,7 +163,31 @@ from reading signals (dwell time, quick skips, saves, continues).
    - Settings > Metrics (`MetricsPanel`): per feed views, avg dwell, continue / liked / skip rate,
      For you vs random headline, You / Everyone.
    - Screenshots in `docs/screenshots/step-5/`.
-6. **Extras:** "Catch me up" summaries, quote cards, audio mode.
+5.5 ✅ **Book-like reader** (the feed is unchanged): `reader/[id].tsx` has three modes, Scroll, Single
+   page and Two-page spread (spread only where `canSpread`: landscape ≥600 px or ≥1100 px wide).
+   Switcher in the top bar + Settings > Reading mode (`readerMode`: auto = single on phones, spread
+   on wide screens), synced as `user_profile.reader_mode`. Migration
+   `20261209120000_reader_modes.sql` adds `reader_mode` + `reading_positions` (sync retries without
+   them if the migration hasn't run).
+   - Position = passage id + character offset (`lib/positions.ts`, `pf-positions`, merged by newest
+     `at`); every mode, resize, orientation and text-size change reopens at the same spot.
+   - `lib/paginate.ts` paginates chapter by chapter (`fetchChapter` / `fetchBefore`): own line
+     breaker with measured glyph widths (canvas on web, `GlyphProbe` on native, `lib/bookLayout.tsx`),
+     Liang hyphenation (`hyphen`, ISC), breaks after em dashes, `--` drawn as an em dash (also on feed
+     cards, in `FittedProse`), justified
+     rows of words, first-line indents, chapter openings on a new page, widow/orphan control.
+     Page numbers are estimated from `app/assets/book_meta.json` (word counts + first-published
+     year, `pipeline/make_book_meta.py`) and held steady.
+   - Book parts (`components/book/`): `Cover` (genre emblem from shapes + the theme gradient, title,
+     author, year), title page, running heads (title left, chapter right), page numbers in the outer
+     corners, gutter shadow, `PaperGrain` (SVG), `PageTurner` (page-curl turn; slide with reduce
+     motion; swipe, edge taps, arrow keys), `ScrollBook`, `ProgressBar` ("Page 34 of ≈412 · 92% left
+     · ≈378 pages left", pages left in the chapter, scrubber), `ModeSwitcher`.
+   - Paper colours in `lib/paper.ts` (cream; dark sepia in night mode), the genre theme is the desk;
+     `check:contrast` covers paper text and cover titles.
+   - Screenshots in `docs/screenshots/reader/` (small phone, large phone portrait + landscape,
+     tablet, desktop; all three modes; night).
+6. **Extras** (later): "Catch me up" summaries, quote cards, audio mode.
 
 ## Recommender (target design)
 - Score = cosine(user_vector, passage_vector) + hook_score weight + exploration bonus.

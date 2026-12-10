@@ -74,15 +74,17 @@ pipeline/.venv/bin/python pipeline/embed_passages.py
 
 # 3. Hook scores with a local LLM (~3,900 passages; hours, so leave it overnight; resumable)
 ollama pull qwen3:8b
-caffeinate -i pipeline/.venv/bin/python pipeline/score_hooks.py
+caffeinate -ims pipeline/.venv/bin/python pipeline/score_hooks.py   # plugged in, lid open
 
 # 4. Pick 30 cards per book by hook score (no spoilers), rebuild card_text on the AI's cliffhanger
 pipeline/.venv/bin/python pipeline/pick_feed_cards.py
+pipeline/.venv/bin/python pipeline/fix_setups.py        # rewrite + fact-check each card's setup line (~2-3 h)
+pipeline/.venv/bin/python pipeline/pick_feed_cards.py   # again, to use the checked lines
 pipeline/.venv/bin/python pipeline/make_moods.py        # mood vectors (description + tagged passages)
 python3 pipeline/make_feed_sample.py                     # refresh the app's bundled sample
 
 # 5. Vibe search: deploy the Edge Function (once; `npx supabase login` first)
-npx supabase functions deploy vibe-search --project-ref <your-project-ref>
+npx supabase functions deploy vibe-search --remote=<your-project-ref> --yes
 ```
 
 How the recommender works:
@@ -112,6 +114,20 @@ npm run check:contrast   # WCAG AA check for every genre theme
   <img src="docs/screenshots/romance-large-phone.png" width="240" alt="Romance theme">
 </p>
 
+### The reader
+
+Continue reading opens the whole book. Pick **Scroll**, **Page** or **Two pages** (wide screens) in
+the top bar or in Settings; the choice and your spot sync to your account. Swipe, tap the page
+edges or use the arrow keys to turn pages. Run `supabase/migrations/20261209120000_reader_modes.sql`
+to sync the reading mode and positions (the app works without it).
+
+<p>
+  <img src="docs/screenshots/reader/01-cover-small-phone.jpg" width="200" alt="Cover">
+  <img src="docs/screenshots/reader/03-chapter-opening-small-phone.jpg" width="200" alt="Chapter opening">
+  <img src="docs/screenshots/reader/20-night-single-phone.jpg" width="200" alt="Night mode">
+</p>
+<img src="docs/screenshots/reader/17-spread-desktop.jpg" width="620" alt="Two-page spread">
+
 ## Roadmap
 
 1. HTML prototype ✅
@@ -121,4 +137,5 @@ npm run check:contrast   # WCAG AA check for every genre theme
 4. Supabase ✅ (guest + email sign-in, cloud library and streaks, offline sync, whole books)
 5. AI layer ✅ (local embeddings, LLM hook scores + setup lines, taste-vector recommender, moods,
    vibe search, metrics)
-6. Extras (catch-me-up summaries, quote cards, audio)
+5.5 Book-like reader ✅ (scroll / page / two-page spread, covers, page numbers, synced position)
+6. Extras (later: catch-me-up summaries, quote cards, audio)
