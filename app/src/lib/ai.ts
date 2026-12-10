@@ -12,7 +12,7 @@
  * Every function returns null when it can't reach the cloud, so callers can
  * fall back to what's on the phone.
  */
-import { cloudEnabled, supabase } from './supabase';
+import { cloudEnabled, supabase, waitForSession } from './supabase';
 import { GENRES, type Genre } from './theme';
 
 // ---- Moods ----------------------------------------------------------------------
@@ -105,6 +105,8 @@ export type MetricsRow = {
 /** Per-feed engagement from reading_events: just you, or every reader together. */
 export async function fetchMetrics(everyone: boolean): Promise<MetricsRow[] | null> {
   if (!cloudEnabled) return null;
+  // Signed-in readers only: on a first visit the guest sign-in may still be on its way.
+  if (!(await waitForSession(8000))) return null;
   const { data, error } = await supabase.rpc('feed_metrics', { p_everyone: everyone });
   return error || !data ? null : (data as MetricsRow[]);
 }
