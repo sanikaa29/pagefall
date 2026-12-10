@@ -124,9 +124,10 @@ project, run `supabase/migrations/` in its SQL Editor, copy `app/.env.example` t
 key, pipeline only), then upload the data:
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt -r pipeline/requirements-ai.txt
 python pipeline/fetch_books.py && python pipeline/make_passages.py
-python pipeline/upload_to_supabase.py && python pipeline/pick_feed_cards.py
+python pipeline/upload_to_supabase.py && python pipeline/embed_passages.py
+python pipeline/pick_feed_cards.py && python pipeline/make_moods.py
 ```
 
-The AI results are committed in `data/`, so the overnight model steps are optional.
+The LLM results are committed in `data/`, so the overnight scoring step (`score_hooks.py`) is optional.
