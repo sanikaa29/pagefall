@@ -1,18 +1,8 @@
 /**
- * One printed page of the reader: cream paper with a faint grain, and on it
- * the cover, the title page, a page of text or "The End".
- *
- * A text page has a small running head (the book's title on left-hand pages,
- * the chapter on right-hand ones; none on a chapter's opening page), the text
- * on an exact line grid (lib/paginate.ts decided which lines go here), and the
- * page number at the bottom: in the outer corner on a two-page spread,
- * centred on a single page.
- *
- * The text is drawn line by line exactly as lib/paginate.ts broke it
- * (hyphenated, with a first-line indent): each line is a row of words spread
- * to the full width (justified), except a paragraph's last line. That's the
- * same on every platform, and a page can never overflow. Screen readers get
- * each paragraph as one piece of text, not word by word.
+ * One printed page: the cover, the title page, a text page or "The End", on
+ * cream paper with a faint grain. Text pages have a running head (title on
+ * the left, chapter on the right), lines drawn exactly as paginate.ts broke
+ * them (justified, except a paragraph's last line) and a page number.
  */
 import { LinearGradient } from 'expo-linear-gradient';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';

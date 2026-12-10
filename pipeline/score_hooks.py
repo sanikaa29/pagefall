@@ -1,36 +1,17 @@
 """
-score_hooks.py: a local AI reads each feed-card candidate and scores it.
+Score feed-card candidates with a local LLM (Qwen3 8B via Ollama).
 
-Runs a small open model through Ollama (https://ollama.com), on this computer,
-free. For each candidate passage the model returns JSON:
-    hook_score   0-10: how much a reader who knows nothing about the book
-                 wants to read on (a weighted average of four ratings:
-                 tension, curiosity, standalone, prose; see SCHEMA)
-    spoiler      does it give away a twist, a death, a mystery's solution?
-    setup        one spoiler-free line shown above the card ("who / where /
-                 what's at stake")
-    moods        1-3 of: cozy, dark, thrilling, romantic, adventurous,
-                 mind-bending, funny (each rated 0-9; the strong ones are tags)
-    cliffhanger  the number of the sentence the card should end on
-    reason       a few words on why (for us, to sanity-check the scores)
+For ~80 candidates per book the model returns JSON: 0-9 ratings for tension,
+curiosity, standalone clarity and prose (hook_score is their weighted average,
+using expected values from the token probabilities), a spoiler flag, mood
+ratings, a setup line and the cliffhanger sentence.
 
-Candidates per book (~80): the 30 feed cards picked by the old rule
-(make_feed_sample.pick_for_book), plus the next 50 best passages by the same
-rule's hook_score, all outside the last 15% of the book. The current cards go
-first, round-robin over the books, so a short run already covers every book.
+Resumable: results go to data/ai/hook_scores.jsonl and Supabase (passage_ai);
+done passages are skipped on restart.
 
-Resumable: every result is appended to data/ai/hook_scores.jsonl at once, and
-copied to Supabase (table passage_ai) every few passages. On restart,
-passages already in either place are skipped. If Supabase can't be reached
-(offline, or the Step 5 migration isn't run yet), it keeps going locally;
-run with --sync later to copy everything up.
-
-Run (leave it overnight; `caffeinate -i` keeps the Mac awake):
-    ollama pull qwen3:8b
-    caffeinate -i pipeline/.venv/bin/python pipeline/score_hooks.py
-    pipeline/.venv/bin/python pipeline/score_hooks.py --limit 20   # just try 20
-    pipeline/.venv/bin/python pipeline/score_hooks.py --sync       # only copy results to Supabase
-Then: pipeline/pick_feed_cards.py picks the final cards.
+    caffeinate -ims pipeline/.venv/bin/python pipeline/score_hooks.py
+    pipeline/.venv/bin/python pipeline/score_hooks.py --limit 20   # quick test
+    pipeline/.venv/bin/python pipeline/score_hooks.py --sync       # only upload results
 """
 
 from __future__ import annotations

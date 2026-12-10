@@ -1,32 +1,11 @@
 /**
- * The reader, opened by "Continue reading" (or from the Bookshelf): the
- * whole book, made to feel like a real one.
+ * The whole-book reader, in three modes: scroll, single page, or a two-page
+ * spread on wide screens ("auto" picks per screen; synced with settings).
  *
- * Three reading modes (Settings > Reading mode, or the icons in the top bar;
- * saved and synced with your other settings):
- *   - Scroll: one long sheet of paper (components/book/ScrollBook).
- *   - Single page: one page at a time, turned left/right (PageTurner).
- *   - Two pages: an open book, on screens wide enough (tablets, desktop, a
- *     phone on its side); elsewhere it shows a single page.
- * "Automatic" picks single page on phones and two pages on wide screens.
- *
- * The text comes one chapter at a time (lib/data.ts fetchChapter going
- * forward, fetchBefore going back), and each chapter is paginated as it
- * arrives (lib/paginate.ts), so even Les Misérables opens at once. Where you
- * are is a passage id + character offset (an Anchor), so switching modes,
- * text size, font or turning the phone re-paginates and stays on the same
- * spot. It's saved per book (lib/positions.ts) and reopened next time.
- *
- * The book starts with a designed cover and a title page ("Start from the
- * beginning" opens the cover); every chapter starts on a new page; pages have
- * running heads and numbers; the bottom bar shows the page, what's left of
- * the book and the chapter, and a scrubber to jump anywhere. Page totals are
- * estimated from the book's word count until the whole book is known.
- *
- * Reading still counts the same in every mode: a passage is read (a page
- * toward the daily goal, a read_complete event, book progress) once 70% of
- * it has been on screen. The passage you opened then goes on the Bookshelf's
- * "Read" shelf, and reading to the last page puts the book on "Completed".
+ * Chapters load and paginate one at a time (lib/data.ts, lib/paginate.ts).
+ * The position is a passage id + character offset, so changing mode, text
+ * size or orientation keeps your spot; it's saved per book (lib/positions.ts).
+ * A passage counts as read once 70% of it has been on screen.
  */
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';

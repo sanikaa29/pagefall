@@ -1,31 +1,15 @@
 """
-pick_feed_cards.py: picks each book's 30 feed cards from the AI scores.
+Pick each book's 30 feed cards from the AI scores and update Supabase.
 
-Reads the LLM results (data/ai/hook_scores.jsonl from score_hooks.py, plus
-anything in Supabase's passage_ai), and for every book:
-  1. drops passages the model marked as spoilers,
-  2. keeps the 30 with the highest hook_score (ties: the old rule's score),
-  3. rebuilds each card's card_text so it ENDS on the sentence the model chose
-     as the cliffhanger (make_feed_sample.card_window(end_at=...) picks where
-     it starts, with the same small-phone rules as before),
-  4. reserves up to 3 cozy cards per book where the book has them (hook-score
-     picking favours tense passages, which squeezed cozy out of the feed),
-  5. tops up with the old rule's picks if a book has fewer than 30 scored.
+Per book: drop spoilers, keep the 30 best by hook_score, reserve up to 3 cozy
+cards, end each card_text on the model's cliffhanger sentence. Moods come from
+mood_tags.py; setup lines from fix_setups.py, then hand fixes
+(data/ai/setup_overrides.json) and the name check (setup_names.py).
 
-Moods come from mood_tags.relative_moods (top 18% per mood), not the
-scorer's original fixed cut-off. Setup lines come from fix_setups.py's
-checked lines (data/ai/setups.jsonl) where a card has one; a card whose line
-failed the check twice gets none. Re-run fix_setups.py after this if the
-picks change, so new cards get checked lines too.
+Writes data/feed_cards.json and updates card_text, hook_score, setup and moods.
 
-Writes data/feed_cards.json (committed: upload_to_supabase.py and
-make_feed_sample.py use it), then updates Supabase: the chosen passages get
-card_text, hook_score, setup and moods; cards that are no longer picked are
-cleared (card_text = null).
-
-Run:
     pipeline/.venv/bin/python pipeline/pick_feed_cards.py
-    pipeline/.venv/bin/python pipeline/pick_feed_cards.py --local   # just write the file
+    pipeline/.venv/bin/python pipeline/pick_feed_cards.py --local   # file only
 """
 
 from __future__ import annotations

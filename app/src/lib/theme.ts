@@ -1,5 +1,5 @@
 /**
- * Colours and fonts, copied from prototype/index.html so the app keeps its look:
+ * Colours and fonts, copied from docs/prototype/index.html so the app keeps its look:
  * paper cards on a warm grey (light) or near-black (dark) background, one ink
  * colour per genre, Literata for prose and Inter for the controls.
  */

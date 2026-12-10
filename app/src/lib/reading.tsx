@@ -1,19 +1,8 @@
 /**
- * Reading progress, saved on the phone (storage.ts) and in the cloud (sync.ts):
- *
- *  - Pages read per day, for the daily goal and the streak. A "page" is one
- *    passage: it counts when a feed card stays on screen for over 4 seconds,
- *    or when you read it in the reader. Each passage counts once per day.
- *    (Cloud: the view / read_complete rows in reading_events.)
- *  - Progress per book: which of the book's passages you've read in the
- *    reader, out of all of them. A book is Completed once you've read its
- *    last passage and at least 90% of it. (Cloud: read_complete events.)
- *  - The "Read" shelf: passages you opened with Continue reading and read.
- *    (Cloud: library_items with kind 'read'.)
- *
- * The streak is the number of days in a row you hit your daily goal, ending
- * today (or yesterday, if today's goal isn't reached yet). It's also written
- * to user_profile (streak_count, last_read_date).
+ * Reading progress: pages per day (a card on screen 4 s+, or a passage read in
+ * the reader; once per passage per day), progress per book (Completed = last
+ * passage read and 90%+ of the book), the Read shelf, and the streak (days in
+ * a row the daily goal was met).
  */
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { getBook, knownPassageCount, positionOf, useCatalog } from './data';

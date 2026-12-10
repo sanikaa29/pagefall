@@ -1,5 +1,5 @@
 /**
- * The Step 5 AI features, as calls to Supabase. The heavy lifting happens
+ * The AI features, as calls to Supabase. The heavy lifting happens
  * elsewhere: passage vectors and hook scores were made offline by the
  * pipeline, ranking runs in Postgres, and search queries are embedded by the
  * vibe-search Edge Function. The phone only asks.

@@ -1,6 +1,6 @@
 /**
  * A plain shuffle, for the "All" feed (and the offline fallback). The other
- * feeds are ranked by the database's match_feed() since Step 5 (lib/ai.ts).
+ * feeds are ranked by the database's match_feed() (lib/ai.ts).
  */
 
 /** Fisher–Yates shuffle (returns a new array). */

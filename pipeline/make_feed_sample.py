@@ -1,31 +1,12 @@
 """
-make_feed_sample.py: builds the small dataset the Expo app bundles.
+Build app/assets/feed_sample.json, the offline sample bundled in the app.
 
-The full data/passages.json (~22,000 passages, ~38 MB) is too big to ship
-inside a phone app. This script picks about 40 passages per book (~2,000
-total, under 4 MB) and writes app/assets/feed_sample.json.
+Per book: the best AI-scored cards from data/feed_cards.json (or a simple
+rule-based hook score as a fallback, never from the last 15% of the book),
+each with the two passages that follow it for the reader. Also holds the
+card_text windowing rules (100-160 words of whole sentences that fit a small
+phone, never ending on a very short sentence) used by pick_feed_cards.py.
 
-How passages are picked, per book:
-  1. Ignore the last 15% of the book, so the feed never gives away endings.
-  2. Split the rest into HOOKS_PER_BOOK equal segments, so picks are spread
-     through the whole book instead of clumping in one exciting chapter.
-  3. In each segment, pick the passage with the best "hook score" (below).
-     The book's opening passage always counts as a hook: famous first lines
-     are some of the best hooks there are.
-  4. Store each hook plus the CONTINUATION passages right after it, so the
-     app's reader can show what happens next.
-  5. Give each hook a `card_text`: the best 100-160 word window of the
-     passage, so the feed card fits one screen without a "…" (see
-     card_window). The reader still shows the full passage.
-
-Only hooks appear as cards in the feed; continuations are for the reader.
-
-The hook score is a deliberately simple heuristic. Step 5: once
-pick_feed_cards.py has written data/feed_cards.json, each book's hooks are
-instead its HOOKS_PER_BOOK best AI-scored cards (with their AI card_text,
-setup line and moods); the rule is only the fallback.
-
-Run (after make_passages.py):
     python pipeline/make_feed_sample.py
 """
 
@@ -40,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PASSAGES_JSON = ROOT / "data" / "passages.json"
 BOOKS_JSON = ROOT / "data" / "books.json"
 OUTPUT = ROOT / "app" / "assets" / "feed_sample.json"
-FEED_CARDS = ROOT / "data" / "feed_cards.json"  # Step 5: the AI's picks (pick_feed_cards.py)
+FEED_CARDS = ROOT / "data" / "feed_cards.json"  # the AI's picks (pick_feed_cards.py)
 
 HOOKS_PER_BOOK = 13   # feed cards per book
 CONTINUATION = 2      # passages stored after each hook, for the reader
@@ -114,7 +95,7 @@ def suspense(sentence: str, is_dialogue: bool) -> float:
 
     A simple rule for now: questions, exclamations and broken-off lines ("—")
     score highest, a line of dialogue a little less, plain statements zero.
-    In Step 5 the AI hook score replaces this rule.
+    The AI hook score replaces this rule when data/feed_cards.json exists.
     """
     end = sentence.rstrip("\"”’')] ")
     if end.endswith(("?", "!", "—", "--")):
@@ -193,7 +174,7 @@ def card_window(text: str, opening: bool, end_at: int | None = None) -> str:
         to read cold) and for being longer (big phones show it all).
     A book's opening passage always starts at its first sentence, because
     first lines are famous hooks.
-    `end_at` (Step 5): the index of the sentence the AI picked as the
+    `end_at`: the index of the sentence the AI picked as the
     cliffhanger; only windows ending there are considered, and the rule
     above just picks where the window starts.
     Paragraph breaks inside the window are kept.
@@ -214,7 +195,7 @@ def card_window(text: str, opening: bool, end_at: int | None = None) -> str:
             if total < CARD_MIN_WORDS or not good_ending(last):
                 continue
             if end_at is not None and j != end_at:
-                continue  # Step 5: the AI chose the sentence the card ends on
+                continue  # the AI chose the sentence the card ends on
             paragraph_start = i == 0 or units[i - 1][0] != units[i][0]
             # Dialogue: the sentence has a quote mark, or its paragraph opens with one.
             dialogue = paragraphs[p_index].lstrip()[:1] in QUOTES or any(q in last for q in "\"“”")
@@ -379,7 +360,7 @@ def main() -> None:
                 "hook_score": hook_score(p["text"]),
                 "text": p["text"],
             })
-            if is_hook and p["id"] in ai_cards:  # Step 5: the AI's card, setup line and moods
+            if is_hook and p["id"] in ai_cards:  # the AI's card, setup line and moods
                 ai = ai_cards[p["id"]]
                 out_passages[-1].update(card_text=ai["card_text"], hook_score=ai["hook_score"],
                                         setup=ai["setup"], moods=ai["moods"])

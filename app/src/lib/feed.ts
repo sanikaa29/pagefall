@@ -1,22 +1,10 @@
 /**
  * Which cards the feed shows, 20 at a time.
  *
- * Two kinds of feed:
- *
- *  - "All" (random): every card, shuffled on the phone. It opens instantly on
- *    the bundled sample; when the cloud's list of card ids (~1,500, no text)
- *    arrives, the cards on screen stay and the cloud's cards follow. As you
- *    near the end, the next 20 cards' text is downloaded. This is also the
- *    "random" baseline the Metrics compare For you with.
- *
- *  - Ranked: "For you", a genre chip, or a mood. Each page of 20 comes from
- *    the database's match_feed() (lib/ai.ts): ranked by your taste vector (or
- *    the mood's vector) plus the AI hook score, with ~15% exploration on For
- *    you, skipping cards you've seen lately and cards already in the feed.
- *
- * Offline (or before the Step 5 database is set up), a ranked feed falls back
- * to the cards on the phone: shuffled for For you, filtered for a genre, and
- * the cards the AI tagged with that mood for a mood.
+ * - "All": every card shuffled on the device (the random baseline for
+ *   Metrics); starts on the bundled sample, then the cloud's card ids.
+ * - Ranked ("For you", a genre, a mood): pages from match_feed() (lib/ai.ts).
+ *   Offline, these fall back to matching cards already on the device.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { isGenre, moodOf, rankFeed, type FeedFilter } from './ai';

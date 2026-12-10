@@ -1,28 +1,15 @@
 /**
- * Splits a book into pages that exactly fit the screen, for the reader's
- * single-page and two-page modes (and for page numbers in scroll mode).
+ * Splits a book into pages that exactly fit the screen.
  *
- * How it works:
- *  1. Glyph widths: the width of every common character in the prose font,
- *     measured once per font at 100 px (with a canvas on the web, with hidden
- *     <Text>s on phones: see GlyphProbe). A word's width is the sum of its
- *     letters, scaled to the text size.
- *  2. Line breaking: each paragraph is broken into lines greedily, with a
- *     small safety margin, hyphenating long words (Liang's TeX patterns, from
- *     the `hyphen` package) and breaking after em dashes. The page then draws
- *     exactly these lines, each justified by spreading its words (BookPage),
- *     so what you see always matches the pagination on every platform.
- *  3. Pages: lines are packed into pages of `geometry.lines` lines. Every
- *     chapter starts on a new page with a heading block a whole number of
- *     lines tall, so the text below it stays on the same line grid. A
- *     paragraph isn't left with a single line at the bottom of a page or the
- *     top of the next (orphans and widows), like a printed book.
+ * 1. Glyph widths are measured once per font (canvas on web, GlyphProbe on
+ *    native), so word widths are known without layout.
+ * 2. Paragraphs are broken into lines greedily, with Liang hyphenation and
+ *    breaks after em dashes; BookPage draws exactly these lines, justified.
+ * 3. Lines are packed into pages; chapters start on a new page, with orphan
+ *    and widow control.
  *
- * Positions are a passage id + character offset (an Anchor), never a page
- * number: switching modes or text size re-paginates and finds the page that
- * holds the same character.
- *
- * Plain TypeScript (no React Native) so it can be tested in Node.
+ * Positions are anchors (passage id + offset), never page numbers. Plain
+ * TypeScript, so it can be tested in Node.
  */
 
 // Liang's hyphenation patterns for US English (the ones TeX uses).

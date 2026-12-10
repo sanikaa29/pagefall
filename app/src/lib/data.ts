@@ -1,18 +1,10 @@
 /**
- * The books and passages: from Supabase when online, from the bundled sample
- * (assets/feed_sample.json, built by pipeline/make_feed_sample.py) when not.
+ * Books and passages: from Supabase when online, from the bundled sample
+ * (assets/feed_sample.json) when not. Every passage seen sits in one cache
+ * (byId), saved for offline use; useCatalog() re-renders when it grows.
  *
- * Every passage the app has seen sits in one in-memory cache, `byId`:
- *   - at startup it holds the bundled sample (~40 passages per book) plus
- *     passages downloaded earlier (saved on the phone, so shelves and the
- *     last book you read still work offline);
- *   - fetchPassages / fetchFeedIndex / fetchChapter add to it from the cloud.
- * Screens read it with getPassage(), and `useCatalog()` re-renders them when
- * new passages arrive.
- *
- * Ids: a book is known by its Project Gutenberg number (1342 = Pride and
- * Prejudice), and a passage id is "<book>-<position>", e.g. "1342-0007". The
- * database has its own book ids; `cloudBooks` maps between the two.
+ * Ids: a book is its Gutenberg number (1342), a passage is "<book>-<position>"
+ * ("1342-0007"); cloudBooks maps to the database's own book ids.
  */
 import { useSyncExternalStore } from 'react';
 import { KEYS, load, save } from './storage';
@@ -37,7 +29,7 @@ export type Passage = {
   word_count: number;
   text: string; // paragraphs separated by blank lines
   card_text?: string | null; // feed cards only: the best 100-160 word window, ending on a cliffhanger
-  hook_score?: number | null; // 0-10, from the local LLM (Step 5)
+  hook_score?: number | null; // 0-10, from the local LLM
   setup?: string | null; // AI-picked cards: one spoiler-free line of context, shown above the text
   moods?: string[]; // AI-picked cards: 1-3 mood ids (lib/ai.ts MOODS)
 };

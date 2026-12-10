@@ -1,20 +1,8 @@
 /**
- * Your hearts, bookmarks, and a log of recent taste signals.
- *
- * Since Step 5 your taste itself is a *vector* in the cloud
- * (user_profile.taste_vector), moved by a database trigger with every
- * reading event (sync.ts logEvent), with these weights:
- *
- *   read for more than 4 s   +1
- *   quick skip (< 1.5 s)     -0.5
- *   Skip button              -0.5
- *   Save (bookmark)          +2
- *   Heart (I loved this)     +2.5
- *   Continue reading         +3
- *
- * On the phone we only keep the log of those signals ("Loved · Horror
- * +2.5") for the Your taste sheet. Hearts and bookmarks are saved on the
- * phone (storage.ts) and in the cloud as library_items (sync.ts).
+ * Hearts, bookmarks and a log of recent taste signals (for the Your taste
+ * sheet). The taste itself is a vector in the cloud, moved by a database
+ * trigger on every reading event: read 4 s+ +1, quick skip -0.5, skip -0.5,
+ * save +2, heart +2.5, continue +3.
  */
 import { createContext, useCallback, useContext, useEffect, useRef, type ReactNode } from 'react';
 import { KEYS, usePersistedState } from './storage';

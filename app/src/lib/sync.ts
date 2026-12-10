@@ -1,28 +1,12 @@
 /**
- * Keeps the phone's copy (storage.ts) and the cloud copy (Supabase) in step.
+ * Keeps the device copy (storage.ts) and Supabase in step.
  *
- * Phone -> cloud: the outbox
- *   Every change is queued here (and saved on the phone, so it survives the
- *   app closing): reading events, shelf changes (add / remove), and profile
- *   changes (settings, streak). `flush` sends the queue in order when
- *   we're online and removes what got through. Offline, it simply waits and
- *   tries again: every 20 s, when the app comes back to the front, and (web)
- *   when the browser goes back online.
- *
- * Cloud -> phone: `pull`
- *   After a successful flush, we download the reader's shelves, profile and
- *   reading history and merge them into the phone's copy:
- *     - shelves (Saved, Liked, Read): the cloud's list, plus anything still
- *       waiting in the outbox;
- *     - settings: the cloud's values (the most recent change wins);
- *     - pages per day and book progress: everything from both (a union), so
- *       nothing read on either phone is lost.
- *
- * First run for an account: `migrate`
- *   The first time this phone syncs with an account (the very first launch,
- *   or after signing in with email on a new phone), everything already on
- *   the phone is queued for upload first. Events get ids made from their
- *   content, so if that's interrupted and runs again, nothing is doubled.
+ * - Outbox: every change (events, shelf items, profile) is queued on the
+ *   device and flushed in order when online; retried every 20 s and on resume.
+ * - Pull: after a flush, shelves are merged as a union, settings take the
+ *   latest change, and reading history is merged from both sides.
+ * - Migrate: the first sync for an account uploads what's already on the
+ *   device; content-based event ids make retries safe.
  */
 import { AppState, Platform } from 'react-native';
 import { useSyncExternalStore } from 'react';

@@ -1,41 +1,14 @@
 """
-embed_passages.py: turns every passage into a 384-number "meaning vector".
+Embed every passage with gte-small (384-d, run locally) and upload the vectors.
 
-Uses the open-source gte-small model (thenlper/gte-small, MIT licence) with
-sentence-transformers, running locally on this computer (Apple GPU if there is
-one, else CPU). Nothing is sent to any AI service, and it costs nothing.
+Vectors are mean-centred: all old prose shares one direction, which squeezed
+similarities into a narrow band. The mean is saved next to the vibe-search Edge
+Function so queries are centred the same way (redeploy it after a change).
+Vectors are cached in data/embeddings.npy; uploads skip passages that have one.
 
-Why gte-small: Supabase Edge Functions have the same model built in
-(Supabase.ai, "gte-small"), so a search typed in the app at runtime is turned
-into a vector by the same model, and can be compared with these.
-
-Two passages about similar things (a foggy London street, a ghost in the
-attic) get vectors that point in similar directions. The recommender, the mood
-feed and vibe search all compare vectors with cosine similarity.
-
-Centring: every passage of old prose shares a strong "19th-century novel"
-direction, which squeezes all similarities into a narrow band (a search for
-"foggy Victorian mystery" scored Jane Austen dialogue 0.84 and Sherlock
-Holmes 0.83). So we subtract the average passage vector from every vector
-and normalise again: what's left is what makes a passage *different*. The
-average is saved next to the vibe-search Edge Function, which centres the
-query the same way, and make_moods.py centres the mood vectors.
-
-Steps:
-  1. Embed all passages from data/passages.json (mean pooling + normalised
-     to length 1, the same settings Supabase.ai uses) and save them to
-     data/embeddings.npy + data/embedding_ids.json (gitignored, ~34 MB).
-     Already done? It reuses the saved file.
-  2. Centre them, save the average to supabase/functions/vibe-search/
-     embedding_mean.json (redeploy the function after changing it).
-  3. Upload each vector to passages.embedding in Supabase, skipping
-     passages that already have one (so it's safe to stop and re-run;
-     --force re-uploads all, e.g. after switching to centred vectors).
-
-Run (pipeline venv, see README):
     pipeline/.venv/bin/python pipeline/embed_passages.py            # embed + upload
     pipeline/.venv/bin/python pipeline/embed_passages.py --local    # embed only
-    pipeline/.venv/bin/python pipeline/embed_passages.py --force    # re-upload every vector
+    pipeline/.venv/bin/python pipeline/embed_passages.py --force    # re-upload all
 """
 
 from __future__ import annotations
