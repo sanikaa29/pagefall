@@ -28,6 +28,7 @@ export type TasteState = {
 };
 
 type TasteApi = TasteState & {
+  loaded: boolean; // false until the saved state has been read
   signal: (genre: Genre, delta: number, why: string) => void; // add a line to the log
   toggleSave: (passageId: string) => void;
   toggleHeart: (passageId: string) => void;
@@ -43,7 +44,7 @@ const TasteContext = createContext<TasteApi | null>(null);
 
 export function TasteProvider({ children }: { children: ReactNode }) {
   // (Older versions also stored genre scores here; they're simply ignored.)
-  const [state, setState] = usePersistedState<TasteState>(KEYS.taste, empty, (stored) => ({
+  const [state, setState, loaded] = usePersistedState<TasteState>(KEYS.taste, empty, (stored) => ({
     saved: stored.saved ?? [],
     hearted: stored.hearted ?? [],
     log: stored.log ?? [],
@@ -89,7 +90,7 @@ export function TasteProvider({ children }: { children: ReactNode }) {
     setState((s) => ({ ...s, log: [] }));
   }, [setState]);
 
-  return <TasteContext.Provider value={{ ...state, signal, toggleSave, toggleHeart, reset }}>{children}</TasteContext.Provider>;
+  return <TasteContext.Provider value={{ ...state, signal, toggleSave, toggleHeart, reset, loaded }}>{children}</TasteContext.Provider>;
 }
 
 /** Access the taste profile from any component under <TasteProvider>. */

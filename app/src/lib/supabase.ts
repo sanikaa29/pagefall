@@ -19,6 +19,7 @@ import { createClient, type Session } from '@supabase/supabase-js';
 import * as Linking from 'expo-linking';
 import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
+import { friendlySignInError, troubleOf, type Trouble } from './errors';
 
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL?.trim();
 const key = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY?.trim();
@@ -49,6 +50,20 @@ export function useSession(): Session | null {
   return session;
 }
 
+/** Why the last guest sign-in failed: 'limit' (too many new guests from this network) or 'offline'. */
+export let lastSignInTrouble: Trouble = null;
+
+/** Wait (up to `ms`) for the sign-in that startSync begins; true once there's a session. */
+export async function waitForSession(ms = 10000): Promise<boolean> {
+  if (!cloudEnabled) return false;
+  for (const end = Date.now() + ms; Date.now() < end; ) {
+    const { data } = await supabase.auth.getSession();
+    if (data.session) return true;
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  return false;
+}
+
 /**
  * Make sure we're signed in: reuse the saved session, or create an anonymous
  * account. Returns the user id, or null when offline (we try again later).
@@ -58,12 +73,17 @@ export async function ensureSignedIn(): Promise<string | null> {
   const { data } = await supabase.auth.getSession();
   if (data.session) return data.session.user.id;
   const { data: created, error } = await supabase.auth.signInAnonymously();
+  lastSignInTrouble = error ? (troubleOf(error) ?? 'offline') : null;
   if (error) return null;
   return created.user?.id ?? null;
 }
 
 /** Where a magic link should bring the reader back to (this app, or this website). */
-export const redirectUrl = () => Linking.createURL('/');
+export const redirectUrl = () =>
+  Platform.OS === 'web' && typeof window !== 'undefined'
+    ? // The website may live under a sub-path (GitHub Pages: /pagefall/), which createURL leaves out.
+      `${window.location.origin}${process.env.EXPO_BASE_URL ?? ''}/`
+    : Linking.createURL('/');
 
 /**
  * On a phone, the magic link reopens the app with the login tokens in the
@@ -100,8 +120,8 @@ export async function sendMagicLink(email: string): Promise<{ result: LinkResult
     const { error } = await supabase.auth.updateUser({ email }, { emailRedirectTo });
     if (!error) return { result: 'linked' };
     const taken = error.code === 'email_exists' || /already/i.test(error.message);
-    if (!taken) return { result: 'error', message: error.message };
+    if (!taken) return { result: 'error', message: friendlySignInError(error) };
   }
   const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo, shouldCreateUser: true } });
-  return error ? { result: 'error', message: error.message } : { result: 'signin-sent' };
+  return error ? { result: 'error', message: friendlySignInError(error) } : { result: 'signin-sent' };
 }

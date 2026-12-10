@@ -13,7 +13,7 @@
  * The cards come from useFeed (lib/feed.ts), 20 at a time: "All" is a
  * shuffle; For you, genres and moods are ranked by the database.
  */
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, Platform, StyleSheet, Text, View, type ListViewToken } from 'react-native';
@@ -21,15 +21,17 @@ import { EndCard } from '@/components/EndCard';
 import { Header } from '@/components/Header';
 import { MoodSheet } from '@/components/MoodSheet';
 import { PassageCard } from '@/components/PassageCard';
+import { StatusBanner } from '@/components/StatusBanner';
 import { TasteSheet } from '@/components/TasteSheet';
 import { ThemedBackground } from '@/components/ThemedBackground';
-import { isGenre, sourceOf, type EventSource, type FeedFilter } from '@/lib/ai';
+import { isGenre, seedTaste, sourceOf, type EventSource, type FeedFilter } from '@/lib/ai';
 import { getBook, type Passage } from '@/lib/data';
 import { useFeed } from '@/lib/feed';
 import { useFeedLayout } from '@/lib/layout';
 import { useGoalCelebration, useReading } from '@/lib/reading';
-import { useMode } from '@/lib/settings';
+import { useMode, useSettings } from '@/lib/settings';
 import { sharePassage } from '@/lib/share';
+import { useSession } from '@/lib/supabase';
 import { logEvent } from '@/lib/sync';
 import { useTaste } from '@/lib/taste';
 import { FONTS, type Genre } from '@/lib/theme';
@@ -53,7 +55,10 @@ export default function FeedScreen() {
   const router = useRouter();
   const mode = useMode(); // light, dark or night
   const layout = useFeedLayout();
-  const { saved, hearted, signal, toggleSave, toggleHeart } = useTaste();
+  const { saved, hearted, log, loaded: tasteLoaded, signal, toggleSave, toggleHeart } = useTaste();
+  const settings = useSettings();
+  const params = useLocalSearchParams<{ feed?: string }>();
+  const session = useSession();
   const { countPage, openBook, todayPages, goal, streak } = useReading();
 
   const [filter, setFilter] = useState<FeedFilter>('All');
@@ -128,6 +133,45 @@ export default function FeedScreen() {
     if (isGenre(f)) setScreenGenre(f);
   };
   const source = sourceOf(filter);
+
+  // ---- First run --------------------------------------------------------------
+  // New readers pick their genres first. Someone who has already used the app
+  // (hearts, bookmarks or reading on this device) just carries on.
+  const firstRun = settings.loaded && tasteLoaded && !settings.onboarded;
+  const hasHistory = saved.length + hearted.length + log.length > 0;
+  const { update: updateSettings } = settings;
+  const sentToWelcome = useRef(false);
+  useEffect(() => {
+    if (!firstRun || sentToWelcome.current) return;
+    sentToWelcome.current = true;
+    if (hasHistory) updateSettings({ onboarded: true });
+    else router.replace('/welcome');
+  }, [firstRun, hasHistory, router, updateSettings]);
+
+  // Coming from onboarding: open For you (ranked by the taste the genres started).
+  const opened = useRef(false);
+  useEffect(() => {
+    if (opened.current || params.feed !== 'foryou') return;
+    opened.current = true;
+    selectFilter('For you');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params.feed]);
+
+  // The genres couldn't start the taste vector yet (offline): try again once signed in.
+  const { favoriteGenres, tasteSeeded } = settings;
+  useEffect(() => {
+    if (!session || tasteSeeded || favoriteGenres.length === 0) return;
+    let cancelled = false;
+    seedTaste(favoriteGenres).then((ok) => {
+      if (cancelled || !ok) return;
+      updateSettings({ tasteSeeded: true });
+      if (filterRef.current === 'For you') selectFilter('For you');
+    });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session, tasteSeeded, favoriteGenres]);
 
   const onSkip = (p: Passage, index: number) => {
     signal(genreOf(p), -0.5, 'Skipped');
@@ -244,6 +288,7 @@ export default function FeedScreen() {
 
         {/* The list fills the rest of the screen; each card is exactly this tall. */}
         <View style={styles.listArea} onLayout={(e) => setListHeight(e.nativeEvent.layout.height)}>
+          <StatusBanner feedOffline={feed.offline} />
           {listHeight > 0 && (
             <FlatList
               key={listKey}

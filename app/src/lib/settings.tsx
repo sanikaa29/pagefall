@@ -11,6 +11,7 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
 import { KEYS, usePersistedState } from './storage';
+import type { Genre } from './theme';
 import { profileChanged, settingsToProfile } from './sync';
 
 export const TEXT_SIZES = { S: 0.88, M: 1, L: 1.14, XL: 1.3 } as const; // multiplier on the base size
@@ -39,18 +40,33 @@ export type Settings = {
   night: NightSetting;
   dailyGoal: number; // pages per day
   readerMode: ReaderMode;
+  // First-run onboarding (on this device only): the genres picked, and whether
+  // the cloud taste vector has been started from them yet (see seedTaste).
+  onboarded: boolean;
+  favoriteGenres: Genre[];
+  tasteSeeded: boolean;
 };
 
-const defaults = (): Settings => ({ textSize: 'M', font: 'literata', night: 'off', dailyGoal: 5, readerMode: 'auto' });
+const defaults = (): Settings => ({
+  textSize: 'M',
+  font: 'literata',
+  night: 'off',
+  dailyGoal: 5,
+  readerMode: 'auto',
+  onboarded: false,
+  favoriteGenres: [],
+  tasteSeeded: false,
+});
 
 type SettingsApi = Settings & {
   update: (change: Partial<Settings>) => void;
+  loaded: boolean; // false until the saved settings have been read
 };
 
 const SettingsContext = createContext<SettingsApi | null>(null);
 
 export function SettingsProvider({ children }: { children: ReactNode }) {
-  const [settings, setSettings] = usePersistedState<Settings>(KEYS.settings, defaults, (stored) => ({
+  const [settings, setSettings, loaded] = usePersistedState<Settings>(KEYS.settings, defaults, (stored) => ({
     ...defaults(),
     ...stored,
   }));
@@ -65,7 +81,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     ours.current = true;
     setSettings((s) => ({ ...s, ...change }));
   };
-  return <SettingsContext.Provider value={{ ...settings, update }}>{children}</SettingsContext.Provider>;
+  return <SettingsContext.Provider value={{ ...settings, update, loaded }}>{children}</SettingsContext.Provider>;
 }
 
 export function useSettings(): SettingsApi {

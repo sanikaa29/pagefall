@@ -61,6 +61,17 @@ export async function rankFeed(filter: FeedFilter, exclude: string[], limit = 20
   return (data as { id: string }[]).map((r) => r.id);
 }
 
+/**
+ * Start a new reader's taste vector from the genres they picked in onboarding
+ * (only if they have none yet). true = done (or not needed), false = try again
+ * later (offline, or the seed_taste migration hasn't run yet).
+ */
+export async function seedTaste(genres: Genre[]): Promise<boolean> {
+  if (!cloudEnabled || genres.length === 0) return true;
+  const { error } = await supabase.rpc('seed_taste', { p_genres: genres });
+  return !error;
+}
+
 export type SearchResult = { id: string; similarity: number };
 
 /** Passages matching a vibe ("foggy Victorian mystery"), closest first. */
