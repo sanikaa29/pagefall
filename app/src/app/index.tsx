@@ -86,6 +86,12 @@ export default function FeedScreen() {
   // (On the web the list also reports "end reached" each time a page arrives,
   // which on its own would keep asking for more, page after page.)
   const loadNearEnd = useRef<() => void>(() => {});
+  // Web: no scroll anchoring on the feed (new cards must never move the one you're on).
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    const node = (listRef.current as unknown as { getScrollableNode?: () => HTMLElement | null } | null)?.getScrollableNode?.();
+    if (node) node.style.overflowAnchor = 'none';
+  });
   useEffect(() => {
     loadNearEnd.current = () => {
       if ((viewing.current?.index ?? 0) >= items.length - 6) feed.loadMore();
@@ -336,8 +342,16 @@ export default function FeedScreen() {
               onEndReachedThreshold={3}
               viewabilityConfig={VIEWABILITY}
               onScrollBeginDrag={() => setHint(false)}
+              // While the list is empty, the spinner stands in for it (not a footer):
+              // a footer on screen when the first cards arrive is what browsers'
+              // scroll anchoring holds on to, scrolling the feed to its end.
+              ListEmptyComponent={
+                <View style={[styles.loadingCard, { height: listHeight }]}>
+                  <ActivityIndicator color={screenTheme.screenInk} />
+                </View>
+              }
               ListFooterComponent={
-                feed.hasMore ? (
+                items.length === 0 ? undefined : feed.hasMore ? (
                   <View style={[styles.loadingCard, { height: listHeight }]}>
                     <ActivityIndicator color={screenTheme.screenInk} />
                   </View>
