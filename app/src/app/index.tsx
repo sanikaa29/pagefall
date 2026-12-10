@@ -82,6 +82,16 @@ export default function FeedScreen() {
   const viewing = useRef<Viewing | null>(null);
   const pageTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
+  // The next page downloads only when you're within a few cards of the end.
+  // (On the web the list also reports "end reached" each time a page arrives,
+  // which on its own would keep asking for more, page after page.)
+  const loadNearEnd = useRef<() => void>(() => {});
+  useEffect(() => {
+    loadNearEnd.current = () => {
+      if ((viewing.current?.index ?? 0) >= items.length - 6) feed.loadMore();
+    };
+  });
+
   /** Score the passage we're leaving, based on how long it was on screen. */
   const settle = useCallback(() => {
     const v = viewing.current;
@@ -106,6 +116,7 @@ export default function FeedScreen() {
       // waiting for the swipe away) lets the goal ring fill while you read.
       clearTimeout(pageTimer.current);
       pageTimer.current = setTimeout(() => countPage(passage.id), READ_MS);
+      loadNearEnd.current();
     },
     [settle, countPage],
   );
@@ -320,8 +331,8 @@ export default function FeedScreen() {
               maxToRenderPerBatch={3}
               windowSize={5}
               onViewableItemsChanged={onViewableItemsChanged}
-              // The next 20 cards download when you're 3 screens from the end.
-              onEndReached={feed.loadMore}
+              // The next 20 cards download when you're a few cards from the end.
+              onEndReached={() => loadNearEnd.current()}
               onEndReachedThreshold={3}
               viewabilityConfig={VIEWABILITY}
               onScrollBeginDrag={() => setHint(false)}
