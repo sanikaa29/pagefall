@@ -138,6 +138,9 @@ from reading signals (dwell time, quick skips, saves, continues).
    - Card endings: never a sentence under 4 words ("Hi!"); `ai_card_window` falls back to the
      last good sentence before the AI's pick.
    - Result of the full run: 917 setup lines passed first time, 355 regenerated, 198 hidden (of 1,470).
+     Then two deterministic guards in `pick_feed_cards.py`: hand fixes in `data/ai/setup_overrides.json`,
+     and `setup_names.py` hides a line if any capitalized name in it (titles included: "Mr. Collins"
+     needs "Mr. Collins" in the card) isn't in that card's `card_text`: 178 more hidden, 1,094 shown.
      Card examples in `docs/screenshots/step-5/cards/`.
    - `fix_setups.py` rewrites the setup line of every feed card from the card text alone (strict
      prompt: only names/relationships/events in the text, generic descriptions otherwise, <= 15

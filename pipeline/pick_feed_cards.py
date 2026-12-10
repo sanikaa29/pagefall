@@ -39,10 +39,12 @@ from pathlib import Path
 import fix_setups
 from make_feed_sample import ai_card_window, card_se_words, card_window, hook_score, pick_for_book, sentence_units
 from mood_tags import relative_moods
+from setup_names import missing_names
 from score_hooks import load_results
 from upload_to_supabase import ENV_FILE, Supabase, load_env
 
 ROOT = Path(__file__).resolve().parent.parent
+OVERRIDES = ROOT / "data" / "ai" / "setup_overrides.json"  # setup lines fixed by hand
 PASSAGES_JSON = ROOT / "data" / "passages.json"
 OUTPUT = ROOT / "data" / "feed_cards.json"
 
@@ -81,7 +83,22 @@ def pick(passages: list[dict], results: dict[str, dict]) -> dict[str, dict]:
     cards: dict[str, dict] = {}
     tags = relative_moods(results)
     checked = fix_setups.load_results()  # passage_id -> fact-checked setup line (or None: hidden)
-    stats = {"ai": 0, "rule": 0, "spoilers": 0, "cozy_swaps": 0}
+    overrides = {k: v for k, v in json.loads(OVERRIDES.read_text(encoding="utf-8")).items() if not k.startswith("_")} \
+        if OVERRIDES.exists() else {}
+    stats = {"ai": 0, "rule": 0, "spoilers": 0, "cozy_swaps": 0, "overrides": 0, "name_hidden": 0}
+
+    def setup_for(pid: str, card_text: str, fallback: str | None) -> str | None:
+        if pid in overrides:
+            line = overrides[pid]
+            stats["overrides"] += 1
+        else:
+            line = checked[pid]["setup"] if pid in checked else fallback
+        # Every name in the line must be in the card itself, or no line at all.
+        if line and missing_names(line, card_text):
+            stats["name_hidden"] += 1
+            return None
+        return line
+
     for gid, mine in sorted(by_book.items()):
         mine.sort(key=lambda p: p["position"])
         scored = [p for p in mine if p["id"] in results]
@@ -105,11 +122,12 @@ def pick(passages: list[dict], results: dict[str, dict]) -> dict[str, dict]:
 
         for p in chosen:
             r = results[p["id"]]
+            # Ends on the AI's cliffhanger (unless that can't fit a small phone).
+            text = ai_card_window(p["text"], p["position"], ending_index(p["text"], r))
             cards[p["id"]] = {
-                # Ends on the AI's cliffhanger (unless that can't fit a small phone).
-                "card_text": ai_card_window(p["text"], p["position"], ending_index(p["text"], r)),
+                "card_text": text,
                 "hook_score": r["hook_score"],
-                "setup": checked[p["id"]]["setup"] if p["id"] in checked else r["setup"],
+                "setup": setup_for(p["id"], text, r["setup"]),
                 "moods": tags.get(p["id"], []),
             }
         stats["ai"] += len(chosen)
@@ -138,7 +156,9 @@ def pick(passages: list[dict], results: dict[str, dict]) -> dict[str, dict]:
             counts[m] += 1
     print(f"Setup lines: {sum(pid in checked for pid in cards)} fact-checked, "
           f"{sum(pid in checked and checked[pid]['setup'] is None for pid in cards)} hidden, "
-          f"{sum(pid not in checked for pid in cards)} not checked yet")
+          f"{sum(pid not in checked for pid in cards)} not checked yet; {stats['overrides']} fixed by hand; "
+          f"{stats['name_hidden']} more hidden by the name check; "
+          f"{sum(c['setup'] is None for c in cards.values())} cards without a line in all")
     print("Mood tags on cards: " + ", ".join(f"{m} {n}" for m, n in sorted(counts.items(), key=lambda kv: -kv[1]))
           + f"; {sum(not c['moods'] for c in cards.values())} cards with no mood")
     return cards

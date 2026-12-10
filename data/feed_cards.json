@@ -32,7 +32,7 @@
 "11-0011": {
 "card_text": "“I’m sure those are not the right words,” said poor Alice, and her eyes filled with tears again as she went on, “I must be Mabel after all, and I shall have to go and live in that poky little house, and have next to no toys to play with, and oh! ever so many lessons to learn! No, I’ve made up my mind about it; if I’m Mabel, I’ll stay down here! It’ll be no use their putting their heads down and saying ‘Come up again, dear!’ I shall only look up and say ‘Who am I then? Tell me that first, and then, if I like being that person, I’ll come up: if not, I’ll stay down here till I’m somebody else’—but, oh dear!” cried Alice, with a sudden burst of tears, “I do wish they would put their heads down! I am so very tired of being all alone here!”",
 "hook_score": 8.46,
-"setup": "Alice insists on staying in Wonderland until she knows her true identity.",
+"setup": null,
 "moods": [
 "mind-bending",
 "adventurous"
@@ -86,7 +86,7 @@
 "11-0023": {
 "card_text": "There was no label this time with the words “DRINK ME,” but nevertheless she uncorked it and put it to her lips. “I know something interesting is sure to happen,” she said to herself, “whenever I eat or drink anything; so I’ll just see what this bottle does. I do hope it’ll make me grow large again, for really I’m quite tired of being such a tiny little thing!”\n\nIt did so indeed, and much sooner than she had expected: before she had drunk half the bottle, she found her head pressing against the ceiling, and had to stoop to save her neck from being broken.",
 "hook_score": 8.24,
-"setup": "Alice drinks from a bottle without a label, growing tall and straining her neck.",
+"setup": null,
 "moods": [
 "funny",
 "adventurous"
@@ -275,7 +275,7 @@
 "1184-0029": {
 "card_text": "Fernand became deadly pale. “But you are deceived, Edmond,” she continued. “You have no enemy here—there is no one but Fernand, my brother, who will grasp your hand as a devoted friend.”\n\nAnd at these words the young girl fixed her imperious look on the Catalan, who, as if fascinated by it, came slowly towards Edmond, and offered him his hand. His hatred, like a powerless though furious wave, was broken against the strong ascendancy which Mercédès exercised over him. Scarcely, however, had he touched Edmond’s hand when he felt he had done all he could do, and rushed hastily out of the house.\n\n“Oh,” he exclaimed, running furiously and tearing his hair—“Oh, who will deliver me from this man?",
 "hook_score": 8.56,
-"setup": "Fernand, Mercedes' brother, tries to reconcile with Edmond but is repelled by his wife's influence.",
+"setup": null,
 "moods": [
 "thrilling"
 ]
@@ -318,7 +318,7 @@
 "1184-0254": {
 "card_text": "No, I want to live; I shall struggle to the very last; I will yet win back the happiness of which I have been deprived. Before I die I must not forget that I have my executioners to punish, and perhaps, too, who knows, some friends to reward. Yet they will forget me here, and I shall die in my dungeon like Faria.”\n\nAs he said this, he became silent and gazed straight before him like one overwhelmed with a strange and amazing thought. Suddenly he arose, lifted his hand to his brow as if his brain were giddy, paced twice or thrice round the dungeon, and then paused abruptly by the bed.\n\n“Just God!” he muttered, “whence comes this thought? Is it from thee? Since none but the dead pass freely from this dungeon, let me take the place of the dead!”",
 "hook_score": 9.12,
-"setup": "Edmond Dantès vows revenge against his executioners while contemplating escape from his dungeon.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -686,7 +686,7 @@
 "12-0050": {
 "card_text": "The shop seemed to be full of all manner of curious things—but the oddest part of it all was, that whenever she looked hard at any shelf, to make out exactly what it had on it, that particular shelf was always quite empty: though the others round it were crowded as full as they could hold.\n\n“Things flow about so here!” she said at last in a plaintive tone, after she had spent a minute or so in vainly pursuing a large bright thing, that looked sometimes like a doll and sometimes like a work-box, and was always in the shelf next above the one she was looking at. “And this one is the most provoking of all—but I’ll tell you what—” she added, as a sudden thought struck her, “I’ll follow it up to the very top shelf of all. It’ll puzzle it to go through the ceiling, I expect!”",
 "hook_score": 7.43,
-"setup": "Alice chases a shifting object through a shop where shelves mysteriously empty when observed.",
+"setup": null,
 "moods": [
 "mind-bending",
 "funny",
@@ -968,7 +968,7 @@
 "120-0140": {
 "card_text": "Our position was utterly reversed. A moment since we were firing, under cover, at an exposed enemy; now it was we who lay uncovered and could not return a blow.\n\nThe log-house was full of smoke, to which we owed our comparative safety. Cries and confusion, the flashes and reports of pistol-shots, and one loud groan rang in my ears.\n\n“Out, lads, out, and fight ’em in the open! Cutlasses!” cried the captain.\n\nI snatched a cutlass from the pile, and someone, at the same time snatching another, gave me a cut across the knuckles which I hardly felt. I dashed out of the door into the clear sunlight. Someone was close behind, I knew not whom. Right in front, the doctor was pursuing his assailant down the hill, and just as my eyes fell upon him, beat down his guard and sent him sprawling on his back with a great slash across the face.",
 "hook_score": 9.32,
-"setup": "Narrator and crew fight enemies in open after log-house battle.",
+"setup": null,
 "moods": [
 "thrilling",
 "adventurous"
@@ -1004,7 +1004,7 @@
 "120-0178": {
 "card_text": "Now that I had a moment to myself, I lost no time in changing the priming of my pistol, and then, having one ready for service, and to make assurance doubly sure, I proceeded to draw the load of the other and recharge it afresh from the beginning.\n\nMy new employment struck Hands all of a heap; he began to see the dice going against him, and after an obvious hesitation, he also hauled himself heavily into the shrouds, and with the dirk in his teeth, began slowly and painfully to mount. It cost him no end of time and groans to haul his wounded leg behind him, and I had quietly finished my arrangements before he was much more than a third of the way up. Then, with a pistol in either hand, I addressed him.\n\n“One more step, Mr. Hands,” said I, “and I’ll blow your brains out!",
 "hook_score": 9.19,
-"setup": "Jim prepares to shoot Hands as he struggles to climb the mast.",
+"setup": null,
 "moods": [
 "thrilling",
 "dark"
@@ -1288,7 +1288,7 @@
 "1259-0676": {
 "card_text": "“Was not your majesty warned that it was to take place this morning?”\n\n“Then I must die like a common criminal by the hand of the London executioner?”\n\n“The London executioner has disappeared, your majesty, but a man has offered his services instead. The execution will therefore only be delayed long enough for you to arrange your spiritual and temporal affairs.”\n\nA slight moisture on his brow was the only trace of emotion that Charles evinced, as he learned these tidings. But Aramis was livid. His heart ceased beating, he closed his eyes and leaned upon the table. Charles perceived it and took his hand.\n\n“Come, my friend,” said he, “courage.” Then he turned to the officer. “Sir, I am ready. There is but little reason why I should delay you. Firstly, I wish to communicate; secondly, to embrace my children and bid them farewell for the last time. Will this be permitted me?”",
 "hook_score": 8.77,
-"setup": "King Charles faces execution as his friend Aramis reacts with shock and grief.",
+"setup": null,
 "moods": [
 "dark",
 "thrilling"
@@ -1305,13 +1305,13 @@
 "1260-0005": {
 "card_text": "Now, I’ll teach you to rummage my bookshelves: for they are mine; all the house belongs to me, or will do in a few years. Go and stand by the door, out of the way of the mirror and the windows.”\n\nI did so, not at first aware what was his intention; but when I saw him lift and poise the book and stand in act to hurl it, I instinctively started aside with a cry of alarm: not soon enough, however; the volume was flung, it hit me, and I fell, striking my head against the door and cutting it. The cut bled, the pain was sharp: my terror had passed its climax; other feelings succeeded.\n\n“Wicked and cruel boy!” I said. “You are like a murderer—you are like a slave-driver—you are like the Roman emperors!”",
 "hook_score": 8.76,
-"setup": "Jane is attacked by a boy who throws a book, cutting her head.",
+"setup": null,
 "moods": []
 },
 "1260-0006": {
 "card_text": "He ran headlong at me: I felt him grasp my hair and my shoulder: he had closed with a desperate thing. I really saw in him a tyrant, a murderer. I felt a drop or two of blood from my head trickle down my neck, and was sensible of somewhat pungent suffering: these sensations for the time predominated over fear, and I received him in frantic sort. I don’t very well know what I did with my hands, but he called me “Rat! Rat!” and bellowed out aloud. Aid was near him: Eliza and Georgiana had run for Mrs. Reed, who was gone upstairs: she now came upon the scene, followed by Bessie and her maid Abbot. We were parted: I heard the words—\n\n“Dear! dear! What a fury to fly at Master John!”\n\n“Did ever anybody see such a picture of passion!”\n\nThen Mrs. Reed subjoined—\n\n“Take her away to the red-room, and lock her in there.”",
 "hook_score": 8.81,
-"setup": "Jane is attacked by John Reed, leading to her being sent to the red-room.",
+"setup": null,
 "moods": [
 "thrilling"
 ]
@@ -1333,7 +1333,7 @@
 "1260-0046": {
 "card_text": "Have mercy, Aunt Reed!’ And that punishment you made me suffer because your wicked boy struck me—knocked me down for nothing. I will tell anybody who asks me questions, this exact tale. People think you a good woman, but you are bad, hard-hearted. You are deceitful!”\n\nHow dare I, Mrs. Reed? How dare I? Because it is the truth\n\nEre I had finished this reply, my soul began to expand, to exult, with the strangest sense of freedom, of triumph, I ever felt. It seemed as if an invisible bond had burst, and that I had struggled out into unhoped-for liberty. Not without cause was this sentiment: Mrs. Reed looked frightened; her work had slipped from her knee; she was lifting up her hands, rocking herself to and fro, and even twisting her face as if she would cry.",
 "hook_score": 9.14,
-"setup": "Jane accuses Mrs. Reed of cruelty, claiming she is deceitful and hard-hearted.",
+"setup": null,
 "moods": []
 },
 "1260-0049": {
@@ -1347,7 +1347,7 @@
 "1260-0091": {
 "card_text": "Helen Burns asked some slight question about her work of Miss Smith, was chidden for the triviality of the inquiry, returned to her place, and smiled at me as she again went by. What a smile! I remember it now, and I know that it was the effluence of fine intellect, of true courage; it lit up her marked lineaments, her thin face, her sunken grey eye, like a reflection from the aspect of an angel. Yet at that moment Helen Burns wore on her arm “the untidy badge;” scarcely an hour ago I had heard her condemned by Miss Scatcherd to a dinner of bread and water on the morrow because she had blotted an exercise in copying it out. Such is the imperfect nature of man! such spots are there on the disc of the clearest planet; and eyes like Miss Scatcherd’s can only see those minute defects, and are blind to the full brightness of the orb.",
 "hook_score": 9.15,
-"setup": "Helen Burns, punished for a mistake, smiles with quiet strength as she passes Jane.",
+"setup": null,
 "moods": []
 },
 "1260-0098": {
@@ -1361,7 +1361,7 @@
 "1260-0204": {
 "card_text": "“During the moment I was silent, Miss Eyre, I was arranging a point with my destiny. She stood there, by that beech-trunk—a hag like one of those who appeared to Macbeth on the heath of Forres. ‘You like Thornfield?’ she said, lifting her finger; and then she wrote in the air a memento, which ran in lurid hieroglyphics all along the house-front, between the upper and lower row of windows, ‘Like it if you can! Like it if you dare!’\n\n“‘I will like it,’ said I; ‘I dare like it;’ and” (he subjoined moodily) “I will keep my word; I will break obstacles to happiness, to goodness—yes, goodness. I wish to be a better man than I have been, than I am; as Job’s leviathan broke the spear, the dart, and the habergeon, hindrances which others count as iron and brass, I will esteem but straw and rotten wood.”",
 "hook_score": 9.04,
-"setup": "Jane vows to like Thornfield, while Rochester vows to overcome obstacles to goodness.",
+"setup": null,
 "moods": []
 },
 "1260-0205": {
@@ -1373,7 +1373,7 @@
 "1260-0216": {
 "card_text": "He went: I watched the light withdraw. He passed up the gallery very softly, unclosed the staircase door with as little noise as possible, shut it after him, and the last ray vanished. I was left in total darkness. I listened for some noise, but heard nothing. A very long time elapsed. I grew weary: it was cold, in spite of the cloak; and then I did not see the use of staying, as I was not to rouse the house. I was on the point of risking Mr. Rochester’s displeasure by disobeying his orders, when the light once more gleamed dimly on the gallery wall, and I heard his unshod feet tread the matting. “I hope it is he,” thought I, “and not something worse.”",
 "hook_score": 8.82,
-"setup": "Jane Eyre watches Mr. Rochester leave in darkness, fearing something worse.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -1381,7 +1381,7 @@
 "1260-0217": {
 "card_text": "“You have saved my life: I have a pleasure in owing you so immense a debt. I cannot say more. Nothing else that has being would have been tolerable to me in the character of creditor for such an obligation: but you: it is different;—I feel your benefits no burden, Jane.”\n\nHe paused; gazed at me: words almost visible trembled on his lips,—but his voice was checked.\n\n“Good-night again, sir. There is no debt, benefit, burden, obligation, in the case.”\n\n“I knew,” he continued, “you would do me good in some way, at some time;—I saw it in your eyes when I first beheld you: their expression and smile did not”—(again he stopped)—“did not” (he proceeded hastily) “strike delight to my very inmost heart so for nothing. People talk of natural sympathies; I have heard of good genii: there are grains of truth in the wildest fable. My cherished preserver, good-night!”",
 "hook_score": 8.96,
-"setup": "Mr. Rochester thanks Jane for saving his life, but hesitates to express his feelings.",
+"setup": null,
 "moods": [
 "romantic"
 ]
@@ -1436,7 +1436,7 @@
 "1260-0399": {
 "card_text": "“Indeed it was: I had as good a right to die when my time came as he had: but I should bide that time, and not be hurried away in a suttee.”\n\n“Would I forgive him for the selfish idea, and prove my pardon by a reconciling kiss?”\n\n“No: I would rather be excused.”\n\nHere I heard myself apostrophised as a “hard little thing;” and it was added, “any other woman would have been melted to marrow at hearing such stanzas crooned in her praise.”\n\nI assured him I was naturally hard—very flinty, and that he would often find me so; and that, moreover, I was determined to show him divers rugged points in my character before the ensuing four weeks elapsed: he should know fully what sort of a bargain he had made, while there was yet time to rescind it.",
 "hook_score": 9.0,
-"setup": "Jane refuses to reconcile with Rochester, asserting her independence and resolve.",
+"setup": null,
 "moods": [
 "romantic"
 ]
@@ -1444,7 +1444,7 @@
 "1260-0406": {
 "card_text": "“Well, I cannot return to the house,” I thought; “I cannot sit by the fireside, while he is abroad in inclement weather: better tire my limbs than strain my heart; I will go forward and meet him.”\n\nI set out; I walked fast, but not far: ere I had measured a quarter of a mile, I heard the tramp of hoofs; a horseman came on, full gallop; a dog ran by his side. Away with evil presentiment! It was he: here he was, mounted on Mesrour, followed by Pilot. He saw me; for the moon had opened a blue field in the sky, and rode in it watery bright: he took his hat off, and waved it round his head. I now ran to meet him.",
 "hook_score": 8.95,
-"setup": "Jane leaves home to meet Rochester, who arrives on horseback with his dog.",
+"setup": null,
 "moods": [
 "romantic",
 "thrilling"
@@ -1453,7 +1453,7 @@
 "1260-0421": {
 "card_text": "I wonder what other bridegroom ever looked as he did—so bent up to a purpose, so grimly resolute: or who, under such steadfast brows, ever revealed such flaming and flashing eyes.\n\nI know not whether the day was fair or foul; in descending the drive, I gazed neither on sky nor earth: my heart was with my eyes; and both seemed migrated into Mr. Rochester’s frame. I wanted to see the invisible thing on which, as we went along, he appeared to fasten a glance fierce and fell. I wanted to feel the thoughts whose force he seemed breasting and resisting.\n\nAt the churchyard wicket he stopped: he discovered I was quite out of breath. “Am I cruel in my love?” he said.",
 "hook_score": 9.08,
-"setup": "Jane Eyre watches Mr. Rochester's intense gaze and feels his passionate emotions toward her.",
+"setup": null,
 "moods": [
 "romantic"
 ]
@@ -1461,7 +1461,7 @@
 "1260-0424": {
 "card_text": "“Hardly,” was the answer. “I have called it insuperable, and I speak advisedly.”\n\nThe speaker came forward and leaned on the rails. He continued, uttering each word distinctly, calmly, steadily, but not loudly—\n\n“It simply consists in the existence of a previous marriage. Mr. Rochester has a wife now living.”\n\nMy nerves vibrated to those low-spoken words as they had never vibrated to thunder—my blood felt their subtle violence as it had never felt frost or fire; but I was collected, and in no danger of swooning. I looked at Mr. Rochester: I made him look at me. His whole face was colourless rock: his eye was both spark and flint. He disavowed nothing: he seemed as if he would defy all things. Without speaking, without smiling, without seeming to recognise in me a human being, he only twined my waist with his arm and riveted me to his side.\n\n“Who are you?” he asked of the intruder.",
 "hook_score": 9.14,
-"setup": "A stranger reveals Mr. Rochester's living wife, shocking Jane and drawing his intense gaze.",
+"setup": null,
 "moods": [
 "thrilling",
 "romantic",
@@ -1479,7 +1479,7 @@
 "1260-0445": {
 "card_text": "These words cut me: yet what could I do or I say? I ought probably to have done or said nothing; but I was so tortured by a sense of remorse at thus hurting his feelings, I could not control the wish to drop balm where I had wounded.\n\n“I do love you,” I said, “more than ever: but I must not show or indulge the feeling: and this is the last time I must express it.”\n\n“The last time, Jane! What! do you think you can live with me, and see me daily, and yet, if you still love me, be always cold and distant?”",
 "hook_score": 9.04,
-"setup": "Jane confesses her love to Mr. Rochester, but vows to remain distant despite her feelings.",
+"setup": null,
 "moods": [
 "romantic"
 ]
@@ -1487,7 +1487,7 @@
 "1260-0470": {
 "card_text": "If I tear, if I rend the slight prison, my outrage will only let the captive loose. Conqueror I might be of the house; but the inmate would escape to heaven before I could call myself possessor of its clay dwelling-place. And it is you, spirit—with will and energy, and virtue and purity—that I want: not alone your brittle frame. Of yourself you could come with soft flight and nestle against my heart, if you would: seized against your will, you will elude the grasp like an essence—you will vanish ere I inhale your fragrance. Oh! come, Jane, come!”\n\nAs he said this, he released me from his clutch, and only looked at me. The look was far worse to resist than the frantic strain: only an idiot, however, would have succumbed now. I had dared and baffled his fury; I must elude his sorrow: I retired to the door.\n\n“You are going, Jane?”",
 "hook_score": 9.34,
-"setup": "Mr. Rochester pleads with Jane to stay, then releases her as she resists.",
+"setup": null,
 "moods": [
 "thrilling",
 "romantic"
@@ -1504,7 +1504,7 @@
 "1260-0489": {
 "card_text": "My glazed eye wandered over the dim and misty landscape. I saw I had strayed far from the village: it was quite out of sight. The very cultivation surrounding it had disappeared. I had, by cross-ways and by-paths, once more drawn near the tract of moorland; and now, only a few fields, almost as wild and unproductive as the heath from which they were scarcely reclaimed, lay between me and the dusky hill.\n\n“Well, I would rather die yonder than in a street or on a frequented road,” I reflected. “And far better that crows and ravens—if any ravens there be in these regions—should pick my flesh from my bones, than that they should be prisoned in a workhouse coffin and moulder in a pauper’s grave.”",
 "hook_score": 9.2,
-"setup": "Jane Eyre contemplates dying on a moor rather than in a workhouse.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -1518,13 +1518,13 @@
 "1260-0549": {
 "card_text": "Powerful angels, safe in heaven! they smile when sordid souls triumph, and feeble ones weep over their destruction. Poetry destroyed? Genius banished? No! Mediocrity, no: do not let envy prompt you to the thought. No; they not only live, but reign and redeem: and without their divine influence spread everywhere, you would be in hell—the hell of your own meanness.\n\nWhile I was eagerly glancing at the bright pages of “Marmion” (for “Marmion” it was), St. John stooped to examine my drawing. His tall figure sprang erect again with a start: he said nothing. I looked up at him: he shunned my eye. I knew his thoughts well, and could read his heart plainly; at the moment I felt calmer and cooler than he: I had then temporarily the advantage of him, and I conceived an inclination to do him some good, if I could.",
 "hook_score": 9.0,
-"setup": "Jane looks at 'Marmion' as St. John examines her drawing, avoiding eye contact.",
+"setup": null,
 "moods": []
 },
 "1260-0558": {
 "card_text": "I soon forgot storm in music.\n\nI heard a noise: the wind, I thought, shook the door. No; it was St. John Rivers, who, lifting the latch, came in out of the frozen hurricane—the howling darkness—and stood before me: the cloak that covered his tall figure all white as a glacier. I was almost in consternation, so little had I expected any guest from the blocked-up vale that night.\n\n“Any ill news?” I demanded. “Has anything happened?”\n\n“No. How very easily alarmed you are!” he answered, removing his cloak and hanging it up against the door, towards which he again coolly pushed the mat which his entrance had deranged. He stamped the snow from his boots.\n\n“I shall sully the purity of your floor,” said he, “but you must excuse me for once.” Then he approached the fire. “I have had hard work to get here, I assure you,” he observed, as he warmed his hands over the flame.",
 "hook_score": 8.99,
-"setup": "St. John Rivers enters Jane's room during a storm, surprising her with his unexpected arrival.",
+"setup": null,
 "moods": [
 "thrilling"
 ]
@@ -1549,13 +1549,13 @@
 "1342-0090": {
 "card_text": "I have a warm unguarded temper, and I may perhaps have sometimes spoken my opinion of him, and to him, too freely. I can recall nothing worse. But the fact is, that we are very different sort of men, and that he hates me.”\n\n“This is quite shocking! He deserves to be publicly disgraced.”\n\n“Some time or other he will be--but it shall not be by me. Till I can forget his father, I can never defy or expose him.”\n\nElizabeth honoured him for such feelings, and thought him handsomer than ever as he expressed them.\n\n“But what,” said she, after a pause, “can have been his motive? what can have induced him to behave so cruelly?”",
 "hook_score": 8.76,
-"setup": "Elizabeth questions Darcy's harsh treatment of Wickham, while Darcy defends his actions.",
+"setup": null,
 "moods": []
 },
 "1342-0102": {
 "card_text": "She danced next with an officer, and had the refreshment of talking of Wickham, and of hearing that he was universally liked. When those dances were over, she returned to Charlotte Lucas, and was in conversation with her, when she found herself suddenly addressed by Mr. Darcy, who took her so much by surprise in his application for her hand, that, without knowing what she did, she accepted him. He walked away again immediately, and she was left to fret over her own want of presence of mind: Charlotte tried to console her.\n\n“I dare say you will find him very agreeable.”\n\n“Heaven forbid! That would be the greatest misfortune of all! To find a man agreeable whom one is determined to hate!",
 "hook_score": 8.94,
-"setup": "Elizabeth dances with an officer, then is suddenly proposed to by Mr. Darcy.",
+"setup": null,
 "moods": [
 "romantic"
 ]
@@ -1563,13 +1563,13 @@
 "1342-0106": {
 "card_text": "“What think you of books?” said he, smiling.\n\n“Books--oh no!--I am sure we never read the same, or not with the same feelings.”\n\n“I am sorry you think so; but if that be the case, there can at least be no want of subject. We may compare our different opinions.”\n\n“No--I cannot talk of books in a ball-room; my head is always full of something else.”\n\n“The present always occupies you in such scenes--does it?” said he, with a look of doubt.\n\n“Yes, always,” she replied, without knowing what she said; for her thoughts had wandered far from the subject, as soon afterwards appeared by her suddenly exclaiming, “I remember hearing you once say, Mr. Darcy, that you hardly ever forgave;--that your resentment, once created, was unappeasable. You are very cautious, I suppose, as to its being created?”",
 "hook_score": 8.38,
-"setup": "Mr. Darcy and Elizabeth discuss their differing opinions on books and his unforgiving nature.",
+"setup": null,
 "moods": []
 },
 "1342-0129": {
 "card_text": "Elizabeth replied that it was.\n\n“Very well--and this offer of marriage you have refused?”\n\n“I have, sir.”\n\n“Very well. We now come to the point. Your mother insists upon your accepting it. Is it not so, Mrs. Bennet?”\n\n“Yes, or I will never see her again.”\n\n“An unhappy alternative is before you, Elizabeth. From this day you must be a stranger to one of your parents. Your mother will never see you again if you do not marry Mr. Collins, and I will never see you again if you do.”\n\nElizabeth could not but smile at such a conclusion of such a beginning; but Mrs. Bennet, who had persuaded herself that her husband regarded the affair as she wished, was excessively disappointed.",
 "hook_score": 8.49,
-"setup": "Mr. Collins proposes to Elizabeth, threatening to cut her off from her mother.",
+"setup": "Elizabeth's father hears she refused Mr. Collins and sets her a witty ultimatum.",
 "moods": []
 },
 "1342-0146": {
@@ -1583,7 +1583,7 @@
 "1342-0214": {
 "card_text": "“Did Mr. Darcy give you his reasons for this interference?”\n\n“I understood that there were some very strong objections against the lady.”\n\n“And what arts did he use to separate them?”\n\n“He did not talk to me of his own arts,” said Fitzwilliam, smiling. “He only told me what I have now told you.”\n\nElizabeth made no answer, and walked on, her heart swelling with indignation. After watching her a little, Fitzwilliam asked her why she was so thoughtful.\n\n“I am thinking of what you have been telling me,” said she. “Your cousin’s conduct does not suit my feelings. Why was he to be the judge?”\n\n“You are rather disposed to call his interference officious?”\n\n“I do not see what right Mr. Darcy had to decide on the propriety of his friend’s inclination; or why, upon his own judgment alone, he was to determine and direct in what manner that friend was to be happy.",
 "hook_score": 8.91,
-"setup": "Elizabeth confronts Fitzwilliam about Darcy's interference in Bingley's romance.",
+"setup": null,
 "moods": [
 "romantic"
 ]
@@ -1591,19 +1591,19 @@
 "1342-0220": {
 "card_text": "“And this is all the reply which I am to have the honour of expecting! I might, perhaps, wish to be informed why, with so little endeavour at civility, I am thus rejected. But it is of small importance.”\n\n“I might as well inquire,” replied she, “why, with so evident a design of offending and insulting me, you chose to tell me that you liked me against your will, against your reason, and even against your character? Was not this some excuse for incivility, if I was uncivil? But I have other provocations. You know I have. Had not my own feelings decided against you, had they been indifferent, or had they even been favourable, do you think that any consideration would tempt me to accept the man who has been the means of ruining, perhaps for ever, the happiness of a most beloved sister?”",
 "hook_score": 9.01,
-"setup": "Elizabeth confronts Darcy about his insulting proposal and sister's ruined happiness.",
+"setup": null,
 "moods": []
 },
 "1342-0221": {
 "card_text": "“Can you deny that you have done it?” she repeated.\n\nWith assumed tranquillity he then replied, “I have no wish of denying that I did everything in my power to separate my friend from your sister, or that I rejoice in my success. Towards him I have been kinder than towards myself.”\n\nElizabeth disdained the appearance of noticing this civil reflection, but its meaning did not escape, nor was it likely to conciliate her.\n\n“But it is not merely this affair,” she continued, “on which my dislike is founded. Long before it had taken place, my opinion of you was decided. Your character was unfolded in the recital which I received many months ago from Mr. Wickham. On this subject, what can you have to say? In what imaginary act of friendship can you here defend yourself? or under what misrepresentation can you here impose upon others?”",
 "hook_score": 9.04,
-"setup": "Elizabeth confronts Darcy about his role in separating Bingley from Jane.",
+"setup": null,
 "moods": []
 },
 "1342-0222": {
 "card_text": "“You take an eager interest in that gentleman’s concerns,” said Darcy, in a less tranquil tone, and with a heightened colour.\n\n“Who that knows what his misfortunes have been can help feeling an interest in him?”\n\n“His misfortunes!” repeated Darcy, contemptuously,--“yes, his misfortunes have been great indeed.”\n\n“And of your infliction,” cried Elizabeth, with energy; “You have reduced him to his present state of poverty--comparative poverty. You have withheld the advantages which you must know to have been designed for him. You have deprived the best years of his life of that independence which was no less his due than his desert. You have done all this! and yet you can treat the mention of his misfortunes with contempt and ridicule.”\n\n“And this,” cried Darcy, as he walked with quick steps across the room, “is your opinion of me! This is the estimation in which you hold me!",
 "hook_score": 9.35,
-"setup": "Elizabeth accuses Darcy of ruining Mr. Wickham's life, angering him.",
+"setup": null,
 "moods": [
 "thrilling"
 ]
@@ -1611,13 +1611,13 @@
 "1342-0237": {
 "card_text": "His revenge would have been complete indeed. This, madam, is a faithful narrative of every event in which we have been concerned together; and if you do not absolutely reject it as false, you will, I hope, acquit me henceforth of cruelty towards Mr. Wickham. I know not in what manner, under what form of falsehood, he has imposed on you; but his success is not perhaps to be wondered at, ignorant as you previously were of everything concerning either. Detection could not be in your power, and suspicion certainly not in your inclination. You may possibly wonder why all this was not told you last night.",
 "hook_score": 8.32,
-"setup": "Mr. Darcy confesses to writing a narrative to clear his name regarding Wickham.",
+"setup": null,
 "moods": []
 },
 "1342-0243": {
 "card_text": "She grew absolutely ashamed of herself. Of neither Darcy nor Wickham could she think, without feeling that she had been blind, partial, prejudiced, absurd.\n\n“How despicably have I acted!” she cried. “I, who have prided myself on my discernment! I, who have valued myself on my abilities! who have often disdained the generous candour of my sister, and gratified my vanity in useless or blameless distrust. How humiliating is this discovery! Yet, how just a humiliation! Had I been in love, I could not have been more wretchedly blind. But vanity, not love, has been my folly. Pleased with the preference of one, and offended by the neglect of the other, on the very beginning of our acquaintance, I have courted prepossession and ignorance, and driven reason away where either were concerned. Till this moment, I never knew myself.”",
 "hook_score": 9.07,
-"setup": "Elizabeth reflects on her past mistakes and admits her own vanity and blindness.",
+"setup": null,
 "moods": [
 "romantic"
 ]
@@ -1656,7 +1656,7 @@
 "1342-0271": {
 "card_text": "“Indeed!” cried Wickham, with a look which did not escape her. “And pray may I ask--” but checking himself, he added, in a gayer tone, “Is it in address that he improves? Has he deigned to add aught of civility to his ordinary style? for I dare not hope,” he continued, in a lower and more serious tone, “that he is improved in essentials.”\n\n“Oh, no!” said Elizabeth. “In essentials, I believe, he is very much what he ever was.”\n\nWhile she spoke, Wickham looked as if scarcely knowing whether to rejoice over her words or to distrust their meaning. There was a something in her countenance which made him listen with an apprehensive and anxious attention, while she added,--\n\n“When I said that he improved on acquaintance, I did not mean that either his mind or manners were in a state of improvement; but that, from knowing him better, his disposition was better understood.”",
 "hook_score": 8.37,
-"setup": "Wickham teases Elizabeth about Mr. Darcy's supposed improvement, while she clarifies his unchanged nature.",
+"setup": null,
 "moods": []
 },
 "1342-0313": {
@@ -1676,7 +1676,7 @@
 "1342-0317": {
 "card_text": "“No, I thank you,” she replied, endeavouring to recover herself. “There is nothing the matter with me. I am quite well, I am only distressed by some dreadful news which I have just received from Longbourn.”\n\nShe burst into tears as she alluded to it, and for a few minutes could not speak another word. Darcy, in wretched suspense, could only say something indistinctly of his\n\nconcern, and observe her in compassionate silence. At length she spoke again. “I have just had a letter from Jane, with such dreadful news. It cannot be concealed from anyone. My youngest sister has left all her friends--has eloped; has thrown herself into the power of--of Mr. Wickham. They are gone off together from Brighton. You know him too well to doubt the rest. She has no money, no connections, nothing that can tempt him to--she is lost for ever.”",
 "hook_score": 8.86,
-"setup": "Elizabeth bursts into tears at dreadful news, while Darcy watches in silent concern.",
+"setup": null,
 "moods": []
 },
 "1342-0318": {
@@ -1706,7 +1706,7 @@
 "1342-0344": {
 "card_text": "“Do you suppose them to be in London?”\n\n“Yes; where else can they be so well concealed?”\n\n“And Lydia used to want to go to London,” added Kitty.\n\n“She is happy, then,” said her father, drily; “and her residence there will probably be of some duration.”\n\nThen, after a short silence, he continued, “Lizzy, I bear you no ill-will for being justified in your advice to me last May, which, considering the event, shows some greatness of mind.”\n\nThey were interrupted by Miss Bennet, who came to fetch her mother’s tea.\n\n“This is a parade,” cried he, “which does one good; it gives such an elegance to misfortune! Another day I will do the same; I will sit in my library, in my nightcap and powdering gown, and give as much trouble as I can,--or perhaps I may defer it till Kitty runs away.”",
 "hook_score": 8.24,
-"setup": "Mr. Bennet reflects on Lydia's happiness and future while mocking his own misfortunes.",
+"setup": null,
 "moods": [
 "romantic",
 "funny"
@@ -1968,7 +1968,7 @@
 "1399-0002": {
 "card_text": "There happened to him at that instant what does happen to people when they are unexpectedly caught in something very disgraceful. He did not succeed in adapting his face to the position in which he was placed towards his wife by the discovery of his fault. Instead of being hurt, denying, defending himself, begging forgiveness, instead of remaining indifferent even—anything would have been better than what he did do—his face utterly involuntarily (reflex spinal action, reflected Stepan Arkadyevitch, who was fond of physiology)—utterly involuntarily assumed its habitual, good-humored, and therefore idiotic smile.\n\nThis idiotic smile he could not forgive himself. Catching sight of that smile, Dolly shuddered as though at physical pain, broke out with her characteristic heat into a flood of cruel words, and rushed out of the room. Since then she had refused to see her husband.",
 "hook_score": 8.9,
-"setup": "Konstantin's involuntary smile shocks Dolly, leading to her rejection and refusal to see him.",
+"setup": null,
 "moods": []
 },
 "1399-0016": {
@@ -2021,7 +2021,7 @@
 "1399-0105": {
 "card_text": "Again her eyes glowed with hatred.\n\n“And after that he will tell me.... What! can I believe him? Never! No, everything is over, everything that once made my comfort, the reward of my work, and my sufferings.... Would you believe it, I was teaching Grisha just now: once this was a joy to me, now it is a torture. What have I to strive and toil for? Why are the children here? What’s so awful is that all at once my heart’s turned, and instead of love and tenderness, I have nothing but hatred for him; yes, hatred. I could kill him.”",
 "hook_score": 9.0,
-"setup": "Anna hates her husband, feeling her life has lost its meaning.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -2068,7 +2068,7 @@
 "1399-0214": {
 "card_text": "She strained every effort of her mind to say what ought to be said. But instead of that she let her eyes rest on him, full of love, and made no answer.\n\n“It’s come!” he thought in ecstasy. “When I was beginning to despair, and it seemed there would be no end—it’s come! She loves me! She owns it!”\n\n“Then do this for me: never say such things to me, and let us be friends,” she said in words; but her eyes spoke quite differently.\n\n“Friends we shall never be, you know that yourself. Whether we shall be the happiest or the wretchedest of people—that’s in your hands.”\n\nShe would have said something, but he interrupted her.\n\n“I ask one thing only: I ask for the right to hope, to suffer as I do. But if even that cannot be, command me to disappear, and I disappear. You shall not see me if my presence is distasteful to you.”",
 "hook_score": 9.17,
-"setup": "Anna struggles to deny her love for Vronsky, who insists they cannot be friends.",
+"setup": null,
 "moods": [
 "romantic"
 ]
@@ -2127,7 +2127,7 @@
 "1399-0459": {
 "card_text": "They don’t know how at every step he’s humiliated me, and been just as pleased with himself. Haven’t I striven, striven with all my strength, to find something to give meaning to my life? Haven’t I struggled to love him, to love my son when I could not love my husband? But the time came when I knew that I couldn’t cheat myself any longer, that I was alive, that I was not to blame, that God has made me so that I must love and live. And now what does he do? If he’d killed me, if he’d killed him, I could have borne anything, I could have forgiven anything; but, no, he.... How was it I didn’t guess what he would do? He’s doing just what’s characteristic of his mean character. He’ll keep himself in the right, while me, in my ruin, he’ll drive still lower to worse ruin yet....”",
 "hook_score": 9.2,
-"setup": "Anna laments her husband's cruelty and her own despair.",
+"setup": null,
 "moods": [
 "dark",
 "romantic"
@@ -2159,7 +2159,7 @@
 "1399-0649": {
 "card_text": "Her voice was lively, eager, with exceedingly distinct intonations. Alexey Alexandrovitch went into the bedroom, and went up to the bed. She was lying turned with her face towards him. Her cheeks were flushed crimson, her eyes glittered, her little white hands thrust out from the sleeves of her dressing gown were playing with the quilt, twisting it about. It seemed as though she were not only well and blooming, but in the happiest frame of mind. She was talking rapidly, musically, and with exceptionally correct articulation and expressive intonation.\n\n“For Alexey—I am speaking of Alexey Alexandrovitch (what a strange and awful thing that both are Alexey, isn’t it?)—Alexey would not refuse me. I should forget, he would forgive.... But why doesn’t he come? He’s so good he doesn’t know himself how good he is. Ah, my God, what agony! Give me some water, quick! Oh, that will be bad for her, my little girl!",
 "hook_score": 8.92,
-"setup": "Anna is passionately pleading with Alexey Alexandrovitch for his forgiveness and return.",
+"setup": null,
 "moods": []
 },
 "1399-0773": {
@@ -2252,7 +2252,7 @@
 "1400-0141": {
 "card_text": "Thus calling him back as I went out of the door, I heard her say to Joe in a distinct emphatic voice, “The boy has been a good boy here, and that is his reward. Of course, as an honest man, you will expect no other and no more.”\n\nHow Joe got out of the room, I have never been able to determine; but I know that when he did get out he was steadily proceeding upstairs instead of coming down, and was deaf to all remonstrances until I went after him and laid hold of him. In another minute we were outside the gate, and it was locked, and Estella was gone. When we stood in the daylight alone again, Joe backed up against a wall, and said to me, “Astonishing!” And there he remained so long saying, “Astonishing” at intervals, so often, that I began to think his senses were never coming back.",
 "hook_score": 8.43,
-"setup": "Joe is surprised as Estella disappears after a mysterious conversation with Pip.",
+"setup": null,
 "moods": []
 },
 "1400-0158": {
@@ -2272,7 +2272,7 @@
 "1400-0191": {
 "card_text": "“My name,” he said, “is Jaggers, and I am a lawyer in London. I am pretty well known. I have unusual business to transact with you, and I commence by explaining that it is not of my originating. If my advice had been asked, I should not have been here. It was not asked, and you see me here. What I have to do as the confidential agent of another, I do. No less, no more.”\n\nFinding that he could not see us very well from where he sat, he got up, and threw one leg over the back of a chair and leaned upon it; thus having one foot on the seat of the chair, and one foot on the ground.\n\n“Now, Joseph Gargery, I am the bearer of an offer to relieve you of this young fellow your apprentice. You would not object to cancel his indentures at his request and for his good?",
 "hook_score": 8.47,
-"setup": "A lawyer offers to free Joe's apprentice, explaining his role as a confidential agent.",
+"setup": null,
 "moods": []
 },
 "1400-0199": {
@@ -2333,7 +2333,7 @@
 "1400-0326": {
 "card_text": "“Oh! I have a heart to be stabbed in or shot in, I have no doubt,” said Estella, “and of course if it ceased to beat I should cease to be. But you know what I mean. I have no softness there, no—sympathy—sentiment—nonsense.”\n\nWhat was it that was borne in upon my mind when she stood still and looked attentively at me? Anything that I had seen in Miss Havisham? No. In some of her looks and gestures there was that tinge of resemblance to Miss Havisham which may often be noticed to have been acquired by children, from grown person with whom they have been much associated and secluded, and which, when childhood is passed, will produce a remarkable occasional likeness of expression between faces that are otherwise quite different. And yet I could not trace this to Miss Havisham. I looked again, and though she was still looking at me, the suggestion was gone.",
 "hook_score": 8.43,
-"setup": "Estella's coldness unsettles Pip, recalling Miss Havisham's influence.",
+"setup": null,
 "moods": []
 },
 "1400-0327": {
@@ -2368,7 +2368,7 @@
 "1400-0438": {
 "card_text": "“Yes, Pip, dear boy, I’ve made a gentleman on you! It’s me wot has done it! I swore that time, sure as ever I earned a guinea, that guinea should go to you. I swore arterwards, sure as ever I spec’lated and got rich, you should get rich. I lived rough, that you should live smooth; I worked hard, that you should be above work. What odds, dear boy? Do I tell it, fur you to feel a obligation? Not a bit. I tell it, fur you to know as that there hunted dunghill dog wot you kep life in, got his head so high that he could make a gentleman,—and, Pip, you’re him!”",
 "hook_score": 8.96,
-"setup": "Magwitch declares he has made Pip a gentleman through his own hard-earned money.",
+"setup": null,
 "moods": []
 },
 "1400-0468": {
@@ -2380,7 +2380,7 @@
 "1400-0497": {
 "card_text": "“Is it not true,” said I, “that Bentley Drummle is in town here, and pursuing you?”\n\n“It is quite true,” she replied, referring to him with the indifference of utter contempt.\n\n“That you encourage him, and ride out with him, and that he dines with you this very day?”\n\nShe seemed a little surprised that I should know it, but again replied, “Quite true.”\n\n“You cannot love him, Estella!”\n\nHer fingers stopped for the first time, as she retorted rather angrily, “What have I told you? Do you still think, in spite of it, that I do not mean what I say?”\n\n“You would never marry him, Estella?”\n\nShe looked towards Miss Havisham, and considered for a moment with her work in her hands. Then she said, “Why not tell you the truth? I am going to be married to him.”",
 "hook_score": 8.56,
-"setup": "Estella reveals her intention to marry Bentley Drummle despite Pip's objections.",
+"setup": null,
 "moods": []
 },
 "1400-0547": {
@@ -2424,7 +2424,7 @@
 "145-0142": {
 "card_text": "“Nonsense! you must bring dockiments. It comes from authority.”\n\n“Name the authority, and make him name the man of whom I borrowed the money, and then I can disprove the story.”\n\n“It’s pretty good authority, I think—a man who knows most of what goes on in Middlemarch. It’s that fine, religious, charitable uncle o’ yours. Come now!” Here Mr. Featherstone had his peculiar inward shake which signified merriment.\n\n“Mr. Bulstrode?”\n\n“Who else, eh?”\n\n“Then the story has grown into this lie out of some sermonizing words he may have let fall about me. Do they pretend that he named the man who lent me the money?”",
 "hook_score": 8.45,
-"setup": "Mr. Featherstone insists a sermonizing uncle named the man who lent Dorothea money.",
+"setup": null,
 "moods": [
 "funny"
 ]
@@ -2615,7 +2615,7 @@
 "158-0010": {
 "card_text": "“And have you never known the pleasure and triumph of a lucky guess?—I pity you.—I thought you cleverer—for, depend upon it a lucky guess is never merely luck. There is always some talent in it. And as to my poor word ‘success,’ which you quarrel with, I do not know that I am so entirely without any claim to it. You have drawn two pretty pictures; but I think there may be a third—a something between the do-nothing and the do-all. If I had not promoted Mr. Weston’s visits here, and given many little encouragements, and smoothed many little matters, it might not have come to any thing after all. I think you must know Hartfield enough to comprehend that.”",
 "hook_score": 8.38,
-"setup": "Emma reflects on her role in Mr. Weston's visits and her influence at Hartfield.",
+"setup": null,
 "moods": []
 },
 "158-0041": {
@@ -2652,7 +2652,7 @@
 "158-0142": {
 "card_text": "She was vexed. It did appear—there was no concealing it—exactly like the pretence of being in love with her, instead of Harriet; an inconstancy, if real, the most contemptible and abominable! and she had difficulty in behaving with temper. He turned to Mrs. Weston to implore her assistance, “Would not she give him her support?—would not she add her persuasions to his, to induce Miss Woodhouse not to go to Mrs. Goddard’s till it were certain that Miss Smith’s disorder had no infection? He could not be satisfied without a promise—would not she give him her influence in procuring it?”",
 "hook_score": 8.02,
-"setup": "Emma is angry at Harriet's interest in Mr. Elton, who begs Mrs. Weston's help.",
+"setup": null,
 "moods": [
 "romantic"
 ]
@@ -2660,7 +2660,7 @@
 "158-0148": {
 "card_text": "As she thought less of his inebriety, she thought more of his inconstancy and presumption; and with fewer struggles for politeness, replied,\n\n“It is impossible for me to doubt any longer. You have made yourself too clear. Mr. Elton, my astonishment is much beyond any thing I can express. After such behaviour, as I have witnessed during the last month, to Miss Smith—such attentions as I have been in the daily habit of observing—to be addressing me in this manner—this is an unsteadiness of character, indeed, which I had not supposed possible! Believe me, sir, I am far, very far, from gratified in being the object of such professions.”",
 "hook_score": 8.56,
-"setup": "Emma confronts Mr. Elton after he proposes to Miss Smith.",
+"setup": null,
 "moods": []
 },
 "158-0149": {
@@ -2674,7 +2674,7 @@
 "158-0169": {
 "card_text": "“You will excuse my being so much over-powered. If I find him conversable, I shall be glad of his acquaintance; but if he is only a chattering coxcomb, he will not occupy much of my time or thoughts.”\n\n“My idea of him is, that he can adapt his conversation to the taste of every body, and has the power as well as the wish of being universally agreeable. To you, he will talk of farming; to me, of drawing or music; and so on to every body, having that general information on all subjects which will enable him to follow the lead, or take the lead, just as propriety may require, and to speak extremely well on each; that is my idea of him.”\n\n“And mine,” said Mr. Knightley warmly, “is, that if he turn out any thing like it, he will be the most insufferable fellow breathing!",
 "hook_score": 8.07,
-"setup": "Mr. Knightley criticizes Emma's high opinion of a man she intends to court.",
+"setup": null,
 "moods": [
 "romantic"
 ]
@@ -2682,7 +2682,7 @@
 "158-0230": {
 "card_text": "“Oh! yes, gloves and every thing. I do admire your patriotism. You will be adored in Highbury. You were very popular before you came, because you were Mr. Weston’s son—but lay out half a guinea at Ford’s, and your popularity will stand upon your own virtues.”\n\nThey went in; and while the sleek, well-tied parcels of “Men’s Beavers” and “York Tan” were bringing down and displaying on the counter, he said—“But I beg your pardon, Miss Woodhouse, you were speaking to me, you were saying something at the very moment of this burst of my amor patriae. Do not let me lose it. I assure you the utmost stretch of public fame would not make me amends for the loss of any happiness in private life.”",
 "hook_score": 8.01,
-"setup": "Mr. Elton boasts about his patriotism and popularity while Miss Woodhouse interrupts him.",
+"setup": null,
 "moods": [
 "funny"
 ]
@@ -2698,7 +2698,7 @@
 "158-0289": {
 "card_text": "“Oh! no,” said he; “it would be the extreme of imprudence. I could not bear it for Emma!—Emma is not strong. She would catch a dreadful cold. So would poor little Harriet. So you would all. Mrs. Weston, you would be quite laid up; do not let them talk of such a wild thing. Pray do not let them talk of it. That young man (speaking lower) is very thoughtless. Do not tell his father, but that young man is not quite the thing. He has been opening the doors very often this evening, and keeping them open very inconsiderately. He does not think of the draught. I do not mean to set you against him, but indeed he is not quite the thing!”",
 "hook_score": 8.25,
-"setup": "Mr. Knightley warns against a proposal, fearing Emma and Harriet might catch colds.",
+"setup": null,
 "moods": []
 },
 "158-0300": {
@@ -2712,7 +2712,7 @@
 "158-0302": {
 "card_text": "“Not five minutes to spare even for your friends Miss Fairfax and Miss Bates? How unlucky! Miss Bates’s powerful, argumentative mind might have strengthened yours.”\n\n“Yes—I have called there; passing the door, I thought it better. It was a right thing to do. I went in for three minutes, and was detained by Miss Bates’s being absent. She was out; and I felt it impossible not to wait till she came in. She is a woman that one may, that one must laugh at; but that one would not wish to slight. It was better to pay my visit, then”—\n\nHe hesitated, got up, walked to a window.\n\n“In short,” said he, “perhaps, Miss Woodhouse—I think you can hardly be quite without suspicion”—\n\nHe looked at her, as if wanting to read her thoughts. She hardly knew what to say. It seemed like the forerunner of something absolutely serious, which she did not wish.",
 "hook_score": 8.47,
-"setup": "Mr. Elton hesitates, then admits he has visited Miss Bates, surprising Miss Woodhouse.",
+"setup": null,
 "moods": [
 "romantic"
 ]
@@ -2745,7 +2745,7 @@
 "158-0323": {
 "card_text": "Absolutely insufferable! Knightley!—I could not have believed it. Knightley!—never seen him in her life before, and call him Knightley!—and discover that he is a gentleman! A little upstart, vulgar being, with her Mr. E., and her caro sposo, and her resources, and all her airs of pert pretension and underbred finery. Actually to discover that Mr. Knightley is a gentleman! I doubt whether he will return the compliment, and discover her to be a lady. I could not have believed it! And to propose that she and I should unite to form a musical club! One would fancy we were bosom friends! And Mrs. Weston!—Astonished that the person who had brought me up should be a gentlewoman! Worse and worse. I never met with her equal. Much beyond my hopes. Harriet is disgraced by any comparison. Oh! what would Frank Churchill say to her, if he were here? How angry and how diverted he would be!",
 "hook_score": 8.25,
-"setup": "Emma is furious at Mr. Knightley's claim of gentility and his musical club idea.",
+"setup": null,
 "moods": [
 "funny",
 "romantic"
@@ -2784,7 +2784,7 @@
 "158-0410": {
 "card_text": "“Is not this most vexatious, Knightley?” she cried.—“And such weather for exploring!—These delays and disappointments are quite odious. What are we to do?—The year will wear away at this rate, and nothing done. Before this time last year I assure you we had had a delightful exploring party from Maple Grove to Kings Weston.”\n\n“You had better explore to Donwell,” replied Mr. Knightley. “That may be done without horses. Come, and eat my strawberries. They are ripening fast.”\n\nIf Mr. Knightley did not begin seriously, he was obliged to proceed so, for his proposal was caught at with delight; and the “Oh!",
 "hook_score": 7.94,
-"setup": "Emma complains about delays while planning an exploration with Mr. Knightley.",
+"setup": null,
 "moods": [
 "adventurous"
 ]
@@ -2851,7 +2851,7 @@
 "16-0041": {
 "card_text": "“John, there’s the lagoon.”\n\n“Wendy, look at the turtles burying their eggs in the sand.”\n\n“I say, John, I see your flamingo with the broken leg!”\n\n“Look, Michael, there’s your cave!”\n\n“John, what’s that in the brushwood?”\n\n“It’s a wolf with her whelps. Wendy, I do believe that’s your little whelp!”\n\n“There’s my boat, John, with her sides stove in!”\n\n“No, it isn’t. Why, we burned your boat.”\n\n“That’s her, at any rate. I say, John, I see the smoke of the redskin camp!”\n\n“Where? Show me, and I’ll tell you by the way smoke curls whether they are on the war-path.”\n\n“There, just across the Mysterious River.”\n\n“I see now. Yes, they are on the war-path right enough.”\n\nPeter was a little annoyed with them for knowing so much, but if he wanted to lord it over them his triumph was at hand, for have I not told you that anon fear fell upon them?",
 "hook_score": 6.8,
-"setup": "Peter Pan and the Lost Boys excitedly point out dangers and discoveries.",
+"setup": null,
 "moods": [
 "cozy",
 "adventurous",
@@ -2889,7 +2889,7 @@
 "16-0058": {
 "card_text": "We will leave the cake on the shore of the Mermaids’ Lagoon. These boys are always swimming about there, playing with the mermaids. They will find the cake and they will gobble it up, because, having no mother, they don’t know how dangerous ’tis to eat rich damp cake.” He burst into laughter, not hollow laughter now, but honest laughter. “Aha, they will die.”\n\nSmee had listened with growing admiration.\n\n“It’s the wickedest, prettiest policy ever I heard of!” he cried, and in their exultation they danced and sang:\n\n“Avast, belay, when I appear, By fear they’re overtook; Nought’s left upon your bones when you Have shaken claws with Hook.”\n\nThey began the verse, but they never finished it, for another sound broke in and stilled them. There was at first such a tiny sound that a leaf might have fallen on it and smothered it, but as it came nearer it was more distinct.\n\nTick tick tick tick!",
 "hook_score": 9.0,
-"setup": "Peter and Wendy's gang plans to trick Hook with a cake, mocking his fear.",
+"setup": null,
 "moods": [
 "thrilling"
 ]
@@ -2929,7 +2929,7 @@
 "16-0063": {
 "card_text": "“Oh, dastard hand,” Peter said, and he raised the arrow to use it as a dagger.\n\nTootles did not flinch. He bared his breast. “Strike, Peter,” he said firmly, “strike true.”\n\nTwice did Peter raise the arrow, and twice did his hand fall. “I cannot strike,” he said with awe, “there is something stays my hand.”\n\nAll looked at him in wonder, save Nibs, who fortunately looked at Wendy.\n\n“It is she,” he cried, “the Wendy lady, see, her arm!”\n\nWonderful to relate, Wendy had raised her arm. Nibs bent over her and listened reverently. “I think she said, ‘Poor Tootles,’” he whispered.\n\n“She lives,” Peter said briefly.\n\nSlightly cried instantly, “The Wendy lady lives.”\n\nThen Peter knelt beside her and found his button. You remember she had put it on a chain that she wore round her neck.\n\n“See,” he said, “the arrow struck against this. It is the kiss I gave her. It has saved her life.”",
 "hook_score": 8.54,
-"setup": "Peter Pan hesitates to strike Tootles, realizing Wendy's life is saved by his kiss.",
+"setup": null,
 "moods": [
 "thrilling"
 ]
@@ -3093,7 +3093,7 @@
 "161-0040": {
 "card_text": "“Had you any idea of his coming so soon?” said Mrs. Dashwood. “I had none. On the contrary, if I have felt any anxiety at all on the subject, it has been in recollecting that he sometimes showed a want of pleasure and readiness in accepting my invitation, when I talked of his coming to Barton. Does Elinor expect him already?”\n\n“I have never mentioned it to her, but of course she must.”\n\n“I rather think you are mistaken, for when I was talking to her yesterday of getting a new grate for the spare bedchamber, she observed that there was no immediate hurry for it, as it was not likely that the room would be wanted for some time.”\n\n“How strange this is! what can be the meaning of it! But the whole of their behaviour to each other has been unaccountable! How cold, how composed were their last adieus!",
 "hook_score": 8.66,
-"setup": "Mrs. Dashwood wonders why Willoughby hasn't arrived, puzzling over Elinor's calm reaction.",
+"setup": null,
 "moods": [
 "romantic"
 ]
@@ -3115,7 +3115,7 @@
 "161-0081": {
 "card_text": "“To London!—and are you going this morning?”\n\n“Almost this moment.”\n\n“This is very unfortunate. But Mrs. Smith must be obliged;—and her business will not detain you from us long I hope.”\n\nHe coloured as he replied, “You are very kind, but I have no idea of returning into Devonshire immediately. My visits to Mrs. Smith are never repeated within the twelvemonth.”\n\n“And is Mrs. Smith your only friend? Is Allenham the only house in the neighbourhood to which you will be welcome? For shame, Willoughby, can you wait for an invitation here?”\n\nHis colour increased; and with his eyes fixed on the ground he only replied, “You are too good.”",
 "hook_score": 8.55,
-"setup": "Willoughby admits he is not returning to Devonshire soon, surprising Marianne.",
+"setup": null,
 "moods": []
 },
 "161-0084": {
@@ -3155,7 +3155,7 @@
 "161-0141": {
 "card_text": "“I dare say you are, and I am sure I do not at all wonder at it. But if I dared tell you all, you would not be so much surprised. Mrs. Ferrars is certainly nothing to me at present—but the time may come—how soon it will come must depend upon herself—when we may be very intimately connected.”\n\nShe looked down as she said this, amiably bashful, with only one side glance at her companion to observe its effect on her.\n\n“Good heavens!” cried Elinor, “what do you mean? Are you acquainted with Mr. Robert Ferrars? Can you be?” And she did not feel much delighted with the idea of such a sister-in-law.\n\n“No,” replied Lucy, “not to Mr. Robert Ferrars—I never saw him in my life; but,” fixing her eyes upon Elinor, “to his eldest brother.”",
 "hook_score": 8.48,
-"setup": "Lucy hints at a possible future connection with Mr. Ferrars' brother, surprising Elinor.",
+"setup": null,
 "moods": []
 },
 "161-0180": {
@@ -3169,7 +3169,7 @@
 "161-0181": {
 "card_text": "Mrs. Palmer and two elderly ladies of Mrs. Jennings’s intimate acquaintance, whom she had met and invited in the morning, dined with them. The former left them soon after tea to fulfill her evening engagements; and Elinor was obliged to assist in making a whist table for the others. Marianne was of no use on these occasions, as she would never learn the game; but though her time was therefore at her own disposal, the evening was by no means more productive of pleasure to her than to Elinor, for it was spent in all the anxiety of expectation and the pain of disappointment. She sometimes endeavoured for a few minutes to read; but the book was soon thrown aside, and she returned to the more interesting employment of walking backwards and forwards across the room, pausing for a moment whenever she came to the window, in hopes of distinguishing the long-expected rap.",
 "hook_score": 8.84,
-"setup": "Marianne waits anxiously for Edward while Elinor prepares a whist game.",
+"setup": null,
 "moods": [
 "thrilling"
 ]
@@ -3256,7 +3256,7 @@
 "161-0272": {
 "card_text": "Elinor was very angry, but Marianne seemed entirely insensible of the sting; for she calmly replied,\n\n“Not so, indeed; for, seriously speaking, I am very sure that conscience only kept Edward from Harley Street. And I really believe he has the most delicate conscience in the world; the most scrupulous in performing every engagement, however minute, and however it may make against his interest or pleasure. He is the most fearful of giving pain, of wounding expectation, and the most incapable of being selfish, of any body I ever saw. Edward, it is so, and I will say it. What! are you never to hear yourself praised!—Then you must be no friend of mine; for those who will accept of my love and esteem, must submit to my open commendation.”",
 "hook_score": 8.55,
-"setup": "Marianne praises Edward's integrity while Elinor is angry about his relationship with Lucy.",
+"setup": null,
 "moods": [
 "romantic"
 ]
@@ -3272,7 +3272,7 @@
 "161-0291": {
 "card_text": "The first question on her side, which led to farther particulars, was,—\n\n“How long has this been known to you, Elinor? has he written to you?”\n\n“I have known it these four months. When Lucy first came to Barton Park last November, she told me in confidence of her engagement.”\n\nAt these words, Marianne’s eyes expressed the astonishment which her lips could not utter. After a pause of wonder, she exclaimed—\n\n“Four months!—Have you known of this four months?”\n\nElinor confirmed it.\n\n“What! while attending me in all my misery, has this been on your heart? And I have reproached you for being happy!”",
 "hook_score": 8.5,
-"setup": "Elinor reveals she knew of Edward's engagement for four months, surprising Marianne.",
+"setup": null,
 "moods": [
 "romantic"
 ]
@@ -3280,7 +3280,7 @@
 "161-0295": {
 "card_text": "They all looked their assent; it seemed too awful a moment for speech.\n\n“Your sister,” he continued, “has suffered dreadfully. Mrs. Ferrars too—in short it has been a scene of such complicated distress—but I will hope that the storm may be weathered without our being any of us quite overcome. Poor Fanny! she was in hysterics all yesterday. But I would not alarm you too much. Donavan says there is nothing materially to be apprehended; her constitution is a good one, and her resolution equal to any thing. She has borne it all, with the fortitude of an angel! She says she never shall think well of anybody again; and one cannot wonder at it, after being so deceived!—meeting with such ingratitude, where so much kindness had been shown, so much confidence had been placed!",
 "hook_score": 8.57,
-"setup": "Edward informs the Dashwoods of Fanny's emotional distress and Donavan's reassurance.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -3308,7 +3308,7 @@
 "161-0358": {
 "card_text": "“Your sister,” said he, with abruptness, a moment afterwards—“is out of danger. I heard it from the servant. God be praised!—But is it true? is it really true?”\n\nElinor would not speak. He repeated the inquiry with yet greater eagerness.\n\n“For God’s sake tell me, is she out of danger, or is she not?”\n\n“We hope she is.”\n\nHe rose up, and walked across the room.\n\n“Had I known as much half an hour ago;—but since I am here,” speaking with a forced vivacity as he returned to his seat,—“what does it signify? For once, Miss Dashwood—it will be the last time, perhaps—let us be cheerful together. I am in a fine mood for gaiety. Tell me honestly” a deeper glow overspreading his cheeks, “do you think me most a knave or a fool?”",
 "hook_score": 8.5,
-"setup": "Edward arrives, excitedly asks about Marianne's condition, then teases Elinor about his character.",
+"setup": null,
 "moods": []
 },
 "16389-0000": {
@@ -3428,7 +3428,7 @@
 "16389-0131": {
 "card_text": "Mrs. Wilkins, however, drew her firmly to and through the door, and once again Rose wondered at Lotty, at her balance, her sweet and equable temper—she who in England had been such a thing of gusts. From the moment they got into Italy it was Lotty who seemed the elder. She certainly was very happy; blissful, in fact. Did happiness so completely protect one? Did it make one so untouchable, so wise? Rose was happy herself, but not anything like so happy. Evidently not, for not only did she want to fight Mrs. Fisher but she wanted something else, something more than this lovely place, something to complete it; she wanted Frederick. For the first time in her life she was surrounded by perfect beauty, and her one thought was to show it to him, to share it with him. She wanted Frederick. She yearned for Frederick. Ah, if only, only Frederick . . .",
 "hook_score": 7.86,
-"setup": "Rose envies Lotty's happiness and longs to share her Italian beauty with Frederick.",
+"setup": null,
 "moods": [
 "romantic"
 ]
@@ -3628,7 +3628,7 @@
 "164-0045": {
 "card_text": "I scarcely heard it. My strength was exhausted; my fingers stiffened; my hand afforded me support no longer; my mouth, convulsively opening, filled with salt water. Cold crept over me. I raised my head for the last time, then I sank.\n\nAt this moment a hard body struck me. I clung to it: then I felt that I was being drawn up, that I was brought to the surface of the water, that my chest collapsed:—I fainted.\n\nIt is certain that I soon came to, thanks to the vigorous rubbings that I received. I half opened my eyes.\n\n“Conseil!” I murmured.\n\n“Does master call me?” asked Conseil.\n\nJust then, by the waning light of the moon which was sinking down to the horizon, I saw a face which was not Conseil’s and which I immediately recognised.",
 "hook_score": 8.99,
-"setup": "Nemo is pulled from the water and regains consciousness to see a familiar face.",
+"setup": null,
 "moods": [
 "thrilling",
 "adventurous"
@@ -3745,7 +3745,7 @@
 "164-0226": {
 "card_text": "In the midst of the waters a man appeared, a diver, carrying at his belt a leathern purse. It was not a body abandoned to the waves; it was a living man, swimming with a strong hand, disappearing occasionally to take breath at the surface.\n\nI turned towards Captain Nemo, and in an agitated voice exclaimed:\n\n“A man shipwrecked! He must be saved at any price!”\n\n“A man! A shipwrecked sailor!” I cried\n\nThe Captain did not answer me, but came and leaned against the panel.\n\nThe man had approached, and, with his face flattened against the glass, was looking at us.\n\nTo my great amazement, Captain Nemo signed to him.",
 "hook_score": 8.52,
-"setup": "A shipwrecked sailor approaches the Nautilus, and Captain Nemo signals him.",
+"setup": null,
 "moods": [
 "adventurous"
 ]
@@ -3768,7 +3768,7 @@
 "164-0258": {
 "card_text": "I looked at the manometer. It told me that the Nautilus was floating on the surface of the ocean. Besides, I heard steps on the platform. I went to the panel. It was open; but, instead of broad daylight, as I expected, I was surrounded by profound darkness. Where were we? Was I mistaken? Was it still night? No; not a star was shining and night has not that utter darkness.\n\nThe Nautilus was floating near a mountain\n\nI knew not what to think, when a voice near me said:\n\n“Is that you, Professor?”\n\n“Ah! Captain,” I answered, “where are we?”\n\n“Underground, sir.”\n\n“Underground!” I exclaimed. “And the Nautilus floating still?”\n\n“It always floats.”\n\n“But I do not understand.”\n\n“Wait a few minutes, our lantern will be lit, and, if you like light places, you will be satisfied.”",
 "hook_score": 8.51,
-"setup": "The Nautilus floats underground as Professor Aronnax questions Captain Nemo's location.",
+"setup": null,
 "moods": [
 "mind-bending",
 "adventurous"
@@ -3844,7 +3844,7 @@
 "1661-0028": {
 "card_text": "“Not yet.”\n\n“But you have hopes?”\n\n“I have hopes.”\n\n“Then, come. I am all impatience to be gone.”\n\n“We must have a cab.”\n\n“No, my brougham is waiting.”\n\n“Then that will simplify matters.” We descended and started off once more for Briony Lodge.\n\n“Irene Adler is married,” remarked Holmes.\n\n“Married! When?”\n\n“Yesterday.”\n\n“But to whom?”\n\n“To an English lawyer named Norton.”\n\n“But she could not love him.”\n\n“I am in hopes that she does.”\n\n“And why in hopes?”\n\n“Because it would spare your Majesty all fear of future annoyance. If the lady loves her husband, she does not love your Majesty. If she does not love your Majesty, there is no reason why she should interfere with your Majesty’s plan.”\n\n“It is true. And yet—! Well! I wish she had been of my own station! What a queen she would have made!”",
 "hook_score": 8.54,
-"setup": "Holmes and Watson discuss Irene Adler's marriage to Norton and its implications for their plans.",
+"setup": null,
 "moods": []
 },
 "1661-0029": {
@@ -3864,7 +3864,7 @@
 "1661-0085": {
 "card_text": "“What! where?” shouted Mr. Windibank, turning white to his lips and glancing about him like a rat in a trap.\n\n“Oh, it won’t do—really it won’t,” said Holmes suavely. “There is no possible getting out of it, Mr. Windibank. It is quite too transparent, and it was a very bad compliment when you said that it was impossible for me to solve so simple a question. That’s right! Sit down and let us talk it over.”\n\nOur visitor collapsed into a chair, with a ghastly face and a glitter of moisture on his brow. “It—it’s not actionable,” he stammered.\n\n“I am very much afraid that it is not. But between ourselves, Windibank, it was as cruel and selfish and heartless a trick in a petty way as ever came before me. Now, let me just run over the course of events, and you will contradict me if I go wrong.”",
 "hook_score": 8.59,
-"setup": "Sherlock Holmes confronts Mr. Windibank about a clever trick he has played.",
+"setup": null,
 "moods": [
 "thrilling"
 ]
@@ -3884,7 +3884,7 @@
 "1661-0112": {
 "card_text": "But here are three separate tracks of the same feet.” He drew out a lens and lay down upon his waterproof to have a better view, talking all the time rather to himself than to us. “These are young McCarthy’s feet. Twice he was walking, and once he ran swiftly, so that the soles are deeply marked and the heels hardly visible. That bears out his story. He ran when he saw his father on the ground. Then here are the father’s feet as he paced up and down. What is this, then? It is the butt-end of the gun as the son stood listening. And this? Ha, ha! What have we here? Tiptoes! tiptoes! Square, too, quite unusual boots! They come, they go, they come again—of course that was for the cloak. Now where did they come from?”",
 "hook_score": 8.62,
-"setup": "Sherlock Holmes examines footprints to deduce the presence of a hidden person.",
+"setup": null,
 "moods": [
 "thrilling"
 ]
@@ -3945,7 +3945,7 @@
 "1661-0177": {
 "card_text": "“Who is on duty?” asked Holmes.\n\n“Inspector Bradstreet, sir.”\n\n“Ah, Bradstreet, how are you?” A tall, stout official had come down the stone-flagged passage, in a peaked cap and frogged jacket. “I wish to have a quiet word with you, Bradstreet.”\n\n“Certainly, Mr. Holmes. Step into my room here.”\n\nIt was a small, office-like room, with a huge ledger upon the table, and a telephone projecting from the wall. The inspector sat down at his desk.\n\n“What can I do for you, Mr. Holmes?”\n\n“I called about that beggarman, Boone—the one who was charged with being concerned in the disappearance of Mr. Neville St. Clair, of Lee.”",
 "hook_score": 8.5,
-"setup": "Sherlock Holmes asks Inspector Bradstreet about the case of Boone and Neville St. Clair.",
+"setup": null,
 "moods": []
 },
 "1661-0178": {
@@ -3957,13 +3957,13 @@
 "1661-0179": {
 "card_text": "“Let me introduce you,” he shouted, “to Mr. Neville St. Clair, of Lee, in the county of Kent.”\n\nNever in my life have I seen such a sight. The man’s face peeled off under the sponge like the bark from a tree. Gone was the coarse brown tint! Gone, too, was the horrid scar which had seamed it across, and the twisted lip which had given the repulsive sneer to the face! A twitch brought away the tangled red hair, and there, sitting up in his bed, was a pale, sad-faced, refined-looking man, black-haired and smooth-skinned, rubbing his eyes and staring about him with sleepy bewilderment. Then suddenly realising the exposure, he broke into a scream and threw himself down with his face to the pillow.",
 "hook_score": 8.75,
-"setup": "Sherlock Holmes introduces Neville St. Clair, revealing his transformed appearance.",
+"setup": null,
 "moods": []
 },
 "1661-0206": {
 "card_text": "It seems to me, Ryder, that there is the making of a very pretty villain in you. You knew that this man Horner, the plumber, had been concerned in some such matter before, and that suspicion would rest the more readily upon him. What did you do, then? You made some small job in my lady’s room—you and your confederate Cusack—and you managed that he should be the man sent for. Then, when he had left, you rifled the jewel-case, raised the alarm, and had this unfortunate man arrested. You then—”\n\nRyder threw himself down suddenly upon the rug and clutched at my companion’s knees. “For God’s sake, have mercy!” he shrieked. “Think of my father! Of my mother! It would break their hearts. I never went wrong before! I never will again. I swear it. I’ll swear it on a Bible. Oh, don’t bring it into court! For Christ’s sake, don’t!”",
 "hook_score": 8.7,
-"setup": "Ryder confesses to framing Horner for theft after a tense confrontation with Sherlock Holmes.",
+"setup": null,
 "moods": [
 "thrilling"
 ]
@@ -3980,7 +3980,7 @@
 "1661-0225": {
 "card_text": "“Why, what do you mean?”\n\nFor answer Holmes pushed back the frill of black lace which fringed the hand that lay upon our visitor’s knee. Five little livid spots, the marks of four fingers and a thumb, were printed upon the white wrist.\n\n“You have been cruelly used,” said Holmes.\n\nThe lady coloured deeply and covered over her injured wrist. “He is a hard man,” she said, “and perhaps he hardly knows his own strength.”\n\nThere was a long silence, during which Holmes leaned his chin upon his hands and stared into the crackling fire.\n\n“This is a very deep business,” he said at last. “There are a thousand details which I should desire to know before I decide upon our course of action. Yet we have not a moment to lose. If we were to come to Stoke Moran to-day, would it be possible for us to see over these rooms without the knowledge of your stepfather?”",
 "hook_score": 8.68,
-"setup": "A lady shows her injured wrist to Sherlock Holmes and speaks of a harsh stepfather.",
+"setup": null,
 "moods": [
 "thrilling"
 ]
@@ -3988,7 +3988,7 @@
 "1661-0243": {
 "card_text": "I could, however, see that his face was deadly pale and filled with horror and loathing. He had ceased to strike and was gazing up at the ventilator when suddenly there broke from the silence of the night the most horrible cry to which I have ever listened. It swelled up louder and louder, a hoarse yell of pain and fear and anger all mingled in the one dreadful shriek. They say that away down in the village, and even in the distant parsonage, that cry raised the sleepers from their beds. It struck cold to our hearts, and I stood gazing at Holmes, and he at me, until the last echoes of it had died away into the silence from which it rose.\n\n“What can it mean?” I gasped.\n\n“It means that it is all over,” Holmes answered. “And perhaps, after all, it is for the best. Take your pistol, and we will enter Dr. Roylott’s room.”",
 "hook_score": 9.08,
-"setup": "Holmes and Watson hear a terrifying cry, then decide to enter Dr. Roylott's room.",
+"setup": null,
 "moods": [
 "dark",
 "thrilling"
@@ -3997,7 +3997,7 @@
 "1661-0244": {
 "card_text": "Beside this table, on the wooden chair, sat Dr. Grimesby Roylott clad in a long grey dressing-gown, his bare ankles protruding beneath, and his feet thrust into red heelless Turkish slippers. Across his lap lay the short stock with the long lash which we had noticed during the day. His chin was cocked upward and his eyes were fixed in a dreadful, rigid stare at the corner of the ceiling. Round his brow he had a peculiar yellow band, with brownish speckles, which seemed to be bound tightly round his head. As we entered he made neither sound nor motion.\n\n“The band! the speckled band!” whispered Holmes.\n\nI took a step forward. In an instant his strange headgear began to move, and there reared itself from among his hair the squat diamond-shaped head and puffed neck of a loathsome serpent.",
 "hook_score": 9.37,
-"setup": "Dr. Roylott stares at the ceiling as a serpent emerges from his headband.",
+"setup": null,
 "moods": [
 "thrilling",
 "dark"
@@ -4022,7 +4022,7 @@
 "1661-0309": {
 "card_text": "“Here?”\n\n“Yes; I rather think he is coming to consult me professionally. I think that I recognise the symptoms. Ha! did I not tell you?” As he spoke, the man, puffing and blowing, rushed at our door and pulled at our bell until the whole house resounded with the clanging.\n\nA few moments later he was in our room, still puffing, still gesticulating, but with so fixed a look of grief and despair in his eyes that our smiles were turned in an instant to horror and pity. For a while he could not get his words out, but swayed his body and plucked at his hair like one who has been driven to the extreme limits of his reason. Then, suddenly springing to his feet, he beat his head against the wall with such force that we both rushed upon him and tore him away to the centre of the room.",
 "hook_score": 8.55,
-"setup": "A man bursts into Sherlock Holmes' room, frantic and distraught, seeking help.",
+"setup": null,
 "moods": [
 "thrilling"
 ]
@@ -4295,13 +4295,13 @@
 "174-0003": {
 "card_text": "I know that perfectly well. Indeed, I should be sorry to look like him. You shrug your shoulders? I am telling you the truth. There is a fatality about all physical and intellectual distinction, the sort of fatality that seems to dog through history the faltering steps of kings. It is better not to be different from one’s fellows. The ugly and the stupid have the best of it in this world. They can sit at their ease and gape at the play. If they know nothing of victory, they are at least spared the knowledge of defeat. They live as we all should live—undisturbed, indifferent, and without disquiet. They neither bring ruin upon others, nor ever receive it from alien hands. Your rank and wealth, Harry; my brains, such as they are—my art, whatever it may be worth; Dorian Gray’s good looks—we shall all suffer for what the gods have given us, suffer terribly.”",
 "hook_score": 8.34,
-"setup": "Lord Henry warns Dorian Gray about the dangers of physical beauty and intellectual distinction.",
+"setup": null,
 "moods": []
 },
 "174-0022": {
 "card_text": "Music had stirred him like that. Music had troubled him many times. But music was not articulate. It was not a new world, but rather another chaos, that it created in us. Words! Mere words! How terrible they were! How clear, and vivid, and cruel! One could not escape from them. And yet what a subtle magic there was in them! They seemed to be able to give a plastic form to formless things, and to have a music of their own as sweet as that of viol or of lute. Mere words! Was there anything so real as words?\n\nYes; there had been things in his boyhood that he had not understood. He understood them now. Life suddenly became fiery-coloured to him. It seemed to him that he had been walking in fire.",
 "hook_score": 8.62,
-"setup": "Dorian Gray reflects on words' power to reveal truths and transform his life view.",
+"setup": null,
 "moods": [
 "mind-bending"
 ]
@@ -4422,7 +4422,7 @@
 "174-0137": {
 "card_text": "“Stop, Basil! I won’t hear it!” cried Dorian, leaping to his feet. “You must not tell me about things. What is done is done. What is past is past.”\n\n“You call yesterday the past?”\n\n“What has the actual lapse of time got to do with it? It is only shallow people who require years to get rid of an emotion. A man who is master of himself can end a sorrow as easily as he can invent a pleasure. I don’t want to be at the mercy of my emotions. I want to use them, to enjoy them, and to dominate them.”",
 "hook_score": 8.97,
-"setup": "Dorian Gray confronts Basil Hallward about his past actions and emotional control.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -4442,7 +4442,7 @@
 "174-0143": {
 "card_text": "“Dorian!”\n\n“Don’t speak!”\n\n“But what is the matter? Of course I won’t look at it if you don’t want me to,” he said, rather coldly, turning on his heel and going over towards the window. “But, really, it seems rather absurd that I shouldn’t see my own work, especially as I am going to exhibit it in Paris in the autumn. I shall probably have to give it another coat of varnish before that, so I must see it some day, and why not to-day?”\n\n“To exhibit it! You want to exhibit it?” exclaimed Dorian Gray, a strange sense of terror creeping over him. Was the world going to be shown his secret? Were people to gape at the mystery of his life? That was impossible. Something—he did not know what—had to be done at once.",
 "hook_score": 8.53,
-"setup": "Dorian Gray confronts Basil Hallward about exhibiting his portrait.",
+"setup": null,
 "moods": [
 "thrilling"
 ]
@@ -4581,7 +4581,7 @@
 "204-0053": {
 "card_text": "“Gentlemen,” he said, “you did not find the strange body of Becker in the garden. You did not find any strange body in the garden. In face of Dr. Simon’s rationalism, I still affirm that Becker was only partly present. Look here!” (pointing to the black bulk of the mysterious corpse) “you never saw that man in your lives. Did you ever see this man?”\n\nHe rapidly rolled away the bald, yellow head of the unknown, and put in its place the white-maned head beside it. And there, complete, unified, unmistakable, lay Julius K. Brayne.\n\n“The murderer,” went on Brown quietly, “hacked off his enemy’s head and flung the sword far over the wall. But he was too clever to fling the sword only. He flung the head over the wall also. Then he had only to clap on another head to the corpse, and (as he insisted on a private inquest) you all imagined a totally new man.”",
 "hook_score": 8.87,
-"setup": "Father Brown reveals a corpse's head was switched to frame a murdered man.",
+"setup": null,
 "moods": [
 "mind-bending",
 "thrilling"
@@ -4618,7 +4618,7 @@
 "204-0136": {
 "card_text": "He paused a moment and listened to the wailing of the wind in the turrets. Then he said, “The late Earl of Glengyle was a thief. He lived a second and darker life as a desperate housebreaker. He did not have any candlesticks because he only used these candles cut short in the little lantern he carried. The snuff he employed as the fiercest French criminals have used pepper: to fling it suddenly in dense masses in the face of a captor or pursuer. But the final proof is in the curious coincidence of the diamonds and the small steel wheels. Surely that makes everything plain to you? Diamonds and small steel wheels are the only two instruments with which you can cut out a pane of glass.”",
 "hook_score": 8.59,
-"setup": "Father Brown reveals the Earl's hidden life as a glass-cutter using diamonds and steel wheels.",
+"setup": null,
 "moods": [
 "mind-bending"
 ]
@@ -4626,7 +4626,7 @@
 "204-0139": {
 "card_text": "“I mean,” answered the little priest, and his voice seemed to rise slightly in the roar of the gale. “I mean that the great devil of the universe may be sitting on the top tower of this castle at this moment, as big as a hundred elephants, and roaring like the Apocalypse. There is black magic somewhere at the bottom of this.”\n\n“Black magic,” repeated Flambeau in a low voice, for he was too enlightened a man not to know of such things; “but what can these other things mean?”\n\n“Oh, something damnable, I suppose,” replied Brown impatiently. “How should I know? How can I guess all their mazes down below? Perhaps you can make a torture out of snuff and bamboo. Perhaps lunatics lust after wax and steel filings. Perhaps there is a maddening drug made of lead pencils! Our shortest cut to the mystery is up the hill to the grave.”",
 "hook_score": 9.21,
-"setup": "Father Brown warns Flambeau of dark forces in a castle's tower and grave.",
+"setup": null,
 "moods": [
 "dark",
 "mind-bending"
@@ -4964,7 +4964,7 @@
 "209-0117": {
 "card_text": "I could only grasp her more quickly yet, for even while she spoke the hideous plain presence stood undimmed and undaunted. It had already lasted a minute, and it lasted while I continued, seizing my colleague, quite thrusting her at it and presenting her to it, to insist with my pointing hand. “You don’t see her exactly as we see?—you mean to say you don’t now—now? She’s as big as a blazing fire! Only look, dearest woman, look—!” She looked, even as I did, and gave me, with her deep groan of negation, repulsion, compassion—the mixture with her pity of her relief at her exemption—a sense, touching to me even then, that she would have backed me up if she could.",
 "hook_score": 8.56,
-"setup": "Narrator insists ghost is visible to both, while woman reacts with repulsion and pity.",
+"setup": null,
 "moods": [
 "dark",
 "mind-bending"
@@ -5341,7 +5341,7 @@
 "219-0068": {
 "card_text": "“Some fifty miles below the Inner Station we came upon a hut of reeds, an inclined and melancholy pole, with the unrecognizable tatters of what had been a flag of some sort flying from it, and a neatly stacked wood-pile. This was unexpected. We came to the bank, and on the stack of firewood found a flat piece of board with some faded pencil-writing on it. When deciphered it said: ‘Wood for you. Hurry up. Approach cautiously.’ There was a signature, but it was illegible—not Kurtz—a much longer word. ‘Hurry up.’ Where? Up the river? ‘Approach cautiously.’ We had not done so. But the warning could not have been meant for the place where it could be only found after approach. Something was wrong above. But what—and how much? That was the question.",
 "hook_score": 8.56,
-"setup": "Men find a warning note urging caution and haste near a deserted hut.",
+"setup": null,
 "moods": [
 "adventurous"
 ]
@@ -5777,7 +5777,7 @@
 "244-0021": {
 "card_text": "I was still annoyed at his bumptious style of conversation. I thought it best to change the topic.\n\n“I wonder what that fellow is looking for?” I asked, pointing to a stalwart, plainly-dressed individual who was walking slowly down the other side of the street, looking anxiously at the numbers. He had a large blue envelope in his hand, and was evidently the bearer of a message.\n\n“You mean the retired sergeant of Marines,” said Sherlock Holmes.\n\n“Brag and bounce!” thought I to myself. “He knows that I cannot verify his guess.”\n\nThe thought had hardly passed through my mind when the man whom we were watching caught sight of the number on our door, and ran rapidly across the roadway.",
 "hook_score": 8.56,
-"setup": "Narrator and Holmes watch a man with a blue envelope search for a door.",
+"setup": null,
 "moods": [
 "thrilling"
 ]
@@ -5851,7 +5851,7 @@
 "244-0058": {
 "card_text": "“Yes; there is a point which I wish to ascertain. It is merely a matter of time. Hullo! we are going to hear some news now with a vengeance! Here is Gregson coming down the road with beatitude written upon every feature of his face. Bound for us, I know. Yes, he is stopping. There he is!”\n\nThere was a violent peal at the bell, and in a few seconds the fair-haired detective came up the stairs, three steps at a time, and burst into our sitting-room.\n\n“My dear fellow,” he cried, wringing Holmes’ unresponsive hand, “congratulate me! I have made the whole thing as clear as day.”\n\nA shade of anxiety seemed to me to cross my companion’s expressive face.\n\n“Do you mean that you are on the right track?” he asked.\n\n“The right track! Why, sir, we have the man under lock and key.”\n\n“And his name is?”",
 "hook_score": 8.55,
-"setup": "Holmes and Watson await Gregson's arrival, who claims to have captured the suspect.",
+"setup": null,
 "moods": []
 },
 "244-0061": {
@@ -5882,7 +5882,7 @@
 "244-0070": {
 "card_text": "“Precisely so,” answered Holmes. “Now would you mind going down and fetching that poor little devil of a terrier which has been bad so long, and which the landlady wanted you to put out of its pain yesterday.”\n\nI went downstairs and carried the dog upstairs in my arms. Its laboured breathing and glazing eye showed that it was not far from its end. Indeed, its snow-white muzzle proclaimed that it had already exceeded the usual term of canine existence. I placed it upon a cushion on the rug.\n\n“I will now cut one of these pills in two,” said Holmes, and drawing his penknife he suited the action to the word. “One half we return into the box for future purposes. The other half I will place in this wine glass, in which is a teaspoonful of water. You perceive that our friend, the Doctor, is right, and that it readily dissolves.”",
 "hook_score": 8.93,
-"setup": "Holmes tells Watson to fetch a dying dog and mix a pill in water.",
+"setup": null,
 "moods": [
 "thrilling"
 ]
@@ -6020,7 +6020,7 @@
 "2554-0092": {
 "card_text": "He felt utterly broken: darkness and confusion were in his soul. He rested his elbows on his knees and leaned his head on his hands.\n\n“Good God!” he cried, “can it be, can it be, that I shall really take an axe, that I shall strike her on the head, split her skull open... that I shall tread in the sticky warm blood, break the lock, steal and tremble; hide, all spattered in the blood... with the axe.... Good God, can it be?”\n\nHe was shaking like a leaf as he said this.\n\n“But why am I going on like this?” he continued, sitting up again, as it were in profound amazement. “I knew that I could never bring myself to it, so what have I been torturing myself for till now?",
 "hook_score": 8.62,
-"setup": "Raskolnikov is trembling, questioning his violent plan to murder a pawnbroker.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -6028,7 +6028,7 @@
 "2554-0093": {
 "card_text": "He rose to his feet, looked round in wonder as though surprised at finding himself in this place, and went towards the bridge. He was pale, his eyes glowed, he was exhausted in every limb, but he seemed suddenly to breathe more easily. He felt he had cast off that fearful burden that had so long been weighing upon him, and all at once there was a sense of relief and peace in his soul. “Lord,” he prayed, “show me my path--I renounce that accursed... dream of mine.”\n\nCrossing the bridge, he gazed quietly and calmly at the Neva, at the glowing red sun setting in the glowing sky. In spite of his weakness he was not conscious of fatigue. It was as though an abscess that had been forming for a month past in his heart had suddenly broken.",
 "hook_score": 8.74,
-"setup": "Raskolnikov, exhausted and relieved, renounces his crime as he gazes at the Neva.",
+"setup": null,
 "moods": []
 },
 "2554-0115": {
@@ -6057,7 +6057,7 @@
 "2554-0134": {
 "card_text": "“What! Past two o’clock!”\n\nHe sat down on the sofa--and instantly recollected everything! All at once, in one flash, he recollected everything.\n\nFor the first moment he thought he was going mad. A dreadful chill came over him; but the chill was from the fever that had begun long before in his sleep. Now he was suddenly taken with violent shivering, so that his teeth chattered and all his limbs were shaking. He opened the door and began listening--everything in the house was asleep. With amazement he gazed at himself and everything in the room around him, wondering how he could have come in the night before without fastening the door, and have flung himself on the sofa without undressing, without even taking his hat off. It had fallen off and was lying on the floor near his pillow.",
 "hook_score": 8.95,
-"setup": "Raskolnikov awakens confused, shivering, and disoriented in his room.",
+"setup": null,
 "moods": [
 "dark",
 "mind-bending"
@@ -6066,7 +6066,7 @@
 "2554-0136": {
 "card_text": "Not more than five minutes had passed when he jumped up a second time, and at once pounced in a frenzy on his clothes again.\n\n“How could I go to sleep again with nothing done? Yes, yes; I have not taken the loop off the armhole! I forgot it, forgot a thing like that! Such a piece of evidence!”\n\nHe pulled off the noose, hurriedly cut it to pieces and threw the bits among his linen under the pillow.\n\n“Pieces of torn linen couldn’t rouse suspicion, whatever happened; I think not, I think not, any way!” he repeated, standing in the middle of the room, and with painful concentration he fell to gazing about him again, at the floor and everywhere, trying to make sure he had not forgotten anything. The conviction that all his faculties, even memory, and the simplest power of reflection were failing him, began to be an insufferable torture.\n\n“Surely it isn’t beginning already!",
 "hook_score": 9.01,
-"setup": "Raskolnikov frantically checks his clothes for evidence, convinced he has forgotten something crucial.",
+"setup": null,
 "moods": [
 "dark",
 "mind-bending"
@@ -6075,7 +6075,7 @@
 "2554-0137": {
 "card_text": "In a flash he had turned the pocket inside out and, yes!--there were traces, stains on the lining of the pocket!\n\n“So my reason has not quite deserted me, so I still have some sense and memory, since I guessed it of myself,” he thought triumphantly, with a deep sigh of relief; “it’s simply the weakness of fever, a moment’s delirium,” and he tore the whole lining out of the left pocket of his trousers. At that instant the sunlight fell on his left boot; on the sock which poked out from the boot, he fancied there were traces! He flung off his boots; “traces indeed! The tip of the sock was soaked with blood;” he must have unwarily stepped into that pool.... “But what am I to do with this now? Where am I to put the sock and rags and pocket?”",
 "hook_score": 9.08,
-"setup": "Raskolnikov examines bloodstains on his sock and pocket lining, convinced he has evidence of murder.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -6083,7 +6083,7 @@
 "2554-0141": {
 "card_text": "But his laughter was quickly followed by despair.\n\n“No, it’s too much for me...” he thought. His legs shook. “From fear,” he muttered. His head swam and ached with fever. “It’s a trick! They want to decoy me there and confound me over everything,” he mused, as he went out on to the stairs--“the worst of it is I’m almost light-headed... I may blurt out something stupid...”\n\nOn the stairs he remembered that he was leaving all the things just as they were in the hole in the wall, “and very likely, it’s on purpose to search when I’m out,” he thought, and stopped short. But he was possessed by such despair, such cynicism of misery, if one may so call it, that with a wave of his hand he went on. “Only to get it over!”",
 "hook_score": 8.64,
-"setup": "Raskolnikov, a young man, feels despair and fear as he ascends the stairs.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -6105,7 +6105,7 @@
 "2554-0158": {
 "card_text": "There was a chain, too, merely wrapped in newspaper and something else in newspaper, that looked like a decoration.... He put them all in the different pockets of his overcoat, and the remaining pocket of his trousers, trying to conceal them as much as possible. He took the purse, too. Then he went out of his room, leaving the door open. He walked quickly and resolutely, and though he felt shattered, he had his senses about him. He was afraid of pursuit, he was afraid that in another half-hour, another quarter of an hour perhaps, instructions would be issued for his pursuit, and so at all costs, he must hide all traces before then. He must clear everything up while he still had some strength, some reasoning power left him.... Where was he to go?",
 "hook_score": 8.58,
-"setup": "Raskolnikov hides stolen goods and a purse, fearing pursuit and needing to escape.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -6113,7 +6113,7 @@
 "2554-0162": {
 "card_text": "He walked, looking about him angrily and distractedly. All his ideas now seemed to be circling round some single point, and he felt that there really was such a point, and that now, now, he was left facing that point--and for the first time, indeed, during the last two months.\n\n“Damn it all!” he thought suddenly, in a fit of ungovernable fury. “If it has begun, then it has begun. Hang the new life! Good Lord, how stupid it is!... And what lies I told to-day! How despicably I fawned upon that wretched Ilya Petrovitch! But that is all folly! What do I care for them all, and my fawning upon them! It is not that at all!",
 "hook_score": 8.59,
-"setup": "Raskolnikov confronts his inner turmoil as he grapples with his recent actions and their consequences.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -6129,7 +6129,7 @@
 "2554-0237": {
 "card_text": "A strange desire you have to shower benefits on a man who... curses them, who feels them a burden in fact! Why did you seek me out at the beginning of my illness? Maybe I was very glad to die. Didn’t I tell you plainly enough to-day that you were torturing me, that I was... sick of you! You seem to want to torture people! I assure you that all that is seriously hindering my recovery, because it’s continually irritating me. You saw Zossimov went away just now to avoid irritating me. You leave me alone too, for goodness’ sake! What right have you, indeed, to keep me by force? Don’t you see that I am in possession of all my faculties now? How, how can I persuade you not to persecute me with your kindness? I may be ungrateful, I may be mean, only let me be, for God’s sake, let me be! Let me be, let me be!”",
 "hook_score": 9.16,
-"setup": "Raskolnikov accuses himself of being tormented by unwanted kindness.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -6161,7 +6161,7 @@
 "2554-0292": {
 "card_text": "“And... the worst of it was he was so coarse, so dirty, he had the manners of a pothouse; and... and even admitting that he knew he had some of the essentials of a gentleman... what was there in that to be proud of? Everyone ought to be a gentleman and more than that... and all the same (he remembered) he, too, had done little things... not exactly dishonest, and yet.... And what thoughts he sometimes had; hm... and to set all that beside Avdotya Romanovna! Confound it! So be it! Well, he’d make a point then of being dirty, greasy, pothouse in his manners and he wouldn’t care!",
 "hook_score": 8.93,
-"setup": "Raskolnikov vows to be deliberately coarse and dirty as a form of self-affirmation.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -6223,7 +6223,7 @@
 "2554-0464": {
 "card_text": "“It’s a lesson,” he thought, turning cold. “This is beyond the cat playing with a mouse, like yesterday. He can’t be showing off his power with no motive... prompting me; he is far too clever for that... he must have another object. What is it? It’s all nonsense, my friend, you are pretending, to scare me! You’ve no proofs and the man I saw had no real existence. You simply want to make me lose my head, to work me up beforehand and so to crush me. But you are wrong, you won’t do it! But why give me such a hint? Is he reckoning on my shattered nerves? No, my friend, you are wrong, you won’t do it even though you have some trap for me... let us see what you have in store for me.”\n\nAnd he braced himself to face a terrible and unknown ordeal. At times he longed to fall on Porfiry and strangle him.",
 "hook_score": 8.61,
-"setup": "Raskolnikov braced for an unknown ordeal, longing to strangle Porfiry.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -6256,7 +6256,7 @@
 "2701-0085": {
 "card_text": "However, a warm savory steam from the kitchen served to belie the apparently cheerless prospect before us. But when that smoking chowder came in, the mystery was delightfully explained. Oh, sweet friends! hearken to me. It was made of small juicy clams, scarcely bigger than hazel nuts, mixed with pounded ship biscuit, and salted pork cut up into little flakes; the whole enriched with butter, and plentifully seasoned with pepper and salt. Our appetites being sharpened by the frosty voyage, and in particular, Queequeg seeing his favourite fishing food before him, and the chowder being surpassingly excellent, we despatched it with great expedition: when leaning back a moment and bethinking me of Mrs. Hussey’s clam and cod announcement, I thought I would try a little experiment. Stepping to the kitchen door, I uttered the word “cod” with great emphasis, and resumed my seat.",
 "hook_score": 6.3,
-"setup": "Sailors eat clam chowder, Queequeg excited by clams.",
+"setup": null,
 "moods": [
 "cozy",
 "funny"
@@ -6360,7 +6360,7 @@
 "2701-0217": {
 "card_text": "“Drink and pass!” he cried, handing the heavy charged flagon to the nearest seaman. “The crew alone now drink. Round with it, round! Short draughts—long swallows, men; ’tis hot as Satan’s hoof. So, so; it goes round excellently. It spiralizes in ye; forks out at the serpent-snapping eye. Well done; almost drained. That way it went, this way it comes. Hand it me—here’s a hollow! Men, ye seem the years; so brimming life is gulped and gone. Steward, refill!\n\n“Attend now, my braves. I have mustered ye all round this capstan; and ye mates, flank me with your lances; and ye harpooneers, stand there with your irons; and ye, stout mariners, ring me in, that I may in some sort revive a noble custom of my fisherman fathers before me. O men, you will yet see that—Ha! boy, come back? bad pennies come not sooner.",
 "hook_score": 9.16,
-"setup": "Captain Ahab orders the crew to drink rum and prepares for the hunt.",
+"setup": null,
 "moods": [
 "thrilling",
 "adventurous"
@@ -6524,7 +6524,7 @@
 "2852-0030": {
 "card_text": "“With a wood round it?”\n\n“Exactly. I fancy the yew alley, though not marked under that name, must stretch along this line, with the moor, as you perceive, upon the right of it. This small clump of buildings here is the hamlet of Grimpen, where our friend Dr. Mortimer has his headquarters. Within a radius of five miles there are, as you see, only a very few scattered dwellings. Here is Lafter Hall, which was mentioned in the narrative. There is a house indicated here which may be the residence of the naturalist—Stapleton, if I remember right, was his name. Here are two moorland farmhouses, High Tor and Foulmire. Then fourteen miles away the great convict prison of Princetown. Between and around these scattered points extends the desolate, lifeless moor. This, then, is the stage upon which tragedy has been played, and upon which we may help to play it again.”",
 "hook_score": 8.47,
-"setup": "Dr. Mortimer explains the layout of the moor and surrounding locations to Sherlock Holmes.",
+"setup": null,
 "moods": [
 "mind-bending",
 "adventurous"
@@ -7051,7 +7051,7 @@
 "345-0199": {
 "card_text": "If Arthur only knew! My dear, my dear, your ears must tingle as you sleep, as mine do waking. Oh, the blissful rest of last night! How I slept, with that dear, good Dr. Seward watching me. And to-night I shall not fear to sleep, since he is close at hand and within call. Thank everybody for being so good to me! Thank God! Good-night, Arthur.\n\nDr. Seward’s Diary.\n\n10 September.--I was conscious of the Professor’s hand on my head, and started awake all in a second. That is one of the things that we learn in an asylum, at any rate.\n\n“And how is our patient?”\n\n“Well, when I left her, or rather when she left me,” I answered.\n\n“Come, let us see,” he said. And together we went into the room.\n\nThe blind was down, and I went over to raise it gently, whilst Van Helsing stepped, with his soft, cat-like tread, over to the bed.",
 "hook_score": 6.63,
-"setup": "Dr. Seward writes in his diary about a patient's strange experiences with Dr. Van Helsing.",
+"setup": null,
 "moods": [
 "cozy",
 "romantic"
@@ -7101,7 +7101,7 @@
 "345-0272": {
 "card_text": "And all for what? She is dead; so! Is it not?”\n\n“Well, for the life of me, Professor,” I said, “I can’t see anything to laugh at in all that. Why, your explanation makes it a harder puzzle than before. But even if the burial service was comic, what about poor Art and his trouble? Why, his heart was simply breaking.”\n\n“Just so. Said he not that the transfusion of his blood to her veins had made her truly his bride?”\n\n“Yes, and it was a sweet and comforting idea for him.”\n\n“Quite so. But there was a difficulty, friend John. If so that, then what about the others?",
 "hook_score": 8.87,
-"setup": "Professor Van Helsing and John discuss the tragic death of a woman and Art's grief.",
+"setup": null,
 "moods": [
 "dark",
 "funny"
@@ -7272,7 +7272,7 @@
 "35-0037": {
 "card_text": "“But with this change in condition comes inevitably adaptations to the change. What, unless biological science is a mass of errors, is the cause of human intelligence and vigour? Hardship and freedom: conditions under which the active, strong, and subtle survive and the weaker go to the wall; conditions that put a premium upon the loyal alliance of capable men, upon self-restraint, patience, and decision. And the institution of the family, and the emotions that arise therein, the fierce jealousy, the tenderness for offspring, parental self-devotion, all found their justification and support in the imminent dangers of the young. Now, where are these imminent dangers?",
 "hook_score": 6.58,
-"setup": "The Time Machine's narrator explains how hardship shapes human intelligence and survival.",
+"setup": null,
 "moods": [
 "cozy"
 ]
@@ -7373,7 +7373,7 @@
 "35-0067": {
 "card_text": "“Necessarily my memory is vague. Great shapes like big machines rose out of the dimness, and cast grotesque black shadows, in which dim spectral Morlocks sheltered from the glare. The place, by the bye, was very stuffy and oppressive, and the faint halitus of freshly-shed blood was in the air. Some way down the central vista was a little table of white metal, laid with what seemed a meal. The Morlocks at any rate were carnivorous! Even at the time, I remember wondering what large animal could have survived to furnish the red joint I saw. It was all very indistinct: the heavy smell, the big unmeaning shapes, the obscene figures lurking in the shadows, and only waiting for the darkness to come at me again! Then the match burnt down, and stung my fingers, and fell, a wriggling red spot in the blackness.",
 "hook_score": 8.91,
-"setup": "The Time Traveler describes a dark, oppressive encounter with Morlocks and a mysterious meal.",
+"setup": null,
 "moods": [
 "dark",
 "adventurous",
@@ -7419,7 +7419,7 @@
 "35-0084": {
 "card_text": "Then I saw that the gallery ran down at last into a thick darkness. I hesitated, and then, as I looked round me, I saw that the dust was less abundant and its surface less even. Further away towards the dimness, it appeared to be broken by a number of small narrow footprints. My sense of the immediate presence of the Morlocks revived at that. I felt that I was wasting my time in this academic examination of machinery. I called to mind that it was already far advanced in the afternoon, and that I had still no weapon, no refuge, and no means of making a fire. And then down in the remote blackness of the gallery I heard a peculiar pattering, and the same odd noises I had heard down the well.",
 "hook_score": 8.54,
-"setup": "The Time Traveler hears pattering in the dark, sensing Morlocks nearby.",
+"setup": null,
 "moods": [
 "dark",
 "adventurous",
@@ -7429,7 +7429,7 @@
 "35-0085": {
 "card_text": "“Well, mace in one hand and Weena in the other, I went out of that gallery and into another and still larger one, which at the first glance reminded me of a military chapel hung with tattered flags. The brown and charred rags that hung from the sides of it, I presently recognised as the decaying vestiges of books. They had long since dropped to pieces, and every semblance of print had left them. But here and there were warped boards and cracked metallic clasps that told the tale well enough. Had I been a literary man I might, perhaps, have moralised upon the futility of all ambition. But as it was, the thing that struck me with keenest force was the enormous waste of labour to which this sombre wilderness of rotting paper testified. At the time I will confess that I thought chiefly of the Philosophical Transactions and my own seventeen papers upon physical optics.",
 "hook_score": 8.98,
-"setup": "The Time Traveler examines decaying books in an ancient, ruined library.",
+"setup": null,
 "moods": [
 "mind-bending",
 "adventurous",
@@ -7456,7 +7456,7 @@
 "35-0094": {
 "card_text": "In a moment I knew what had happened. I had slept, and my fire had gone out, and the bitterness of death came over my soul. The forest seemed full of the smell of burning wood. I was caught by the neck, by the hair, by the arms, and pulled down. It was indescribably horrible in the darkness to feel all these soft creatures heaped upon me. I felt as if I was in a monstrous spider’s web. I was overpowered, and went down. I felt little teeth nipping at my neck. I rolled over, and as I did so my hand came against my iron lever. It gave me strength. I struggled up, shaking the human rats from me, and, holding the bar short, I thrust where I judged their faces might be. I could feel the succulent giving of flesh and bone under my blows, and for a moment I was free.",
 "hook_score": 8.96,
-"setup": "The Time Traveler fights attackers in the dark using his iron lever.",
+"setup": null,
 "moods": [
 "dark",
 "thrilling"
@@ -7573,7 +7573,7 @@
 "36-0049": {
 "card_text": "It picked its road as it went striding along, and the brazen hood that surmounted it moved to and fro with the inevitable suggestion of a head looking about. Behind the main body was a huge mass of white metal like a gigantic fisherman’s basket, and puffs of green smoke squirted out from the joints of the limbs as the monster swept by me. And in an instant it was gone.\n\nSo much I saw then, all vaguely for the flickering of the lightning, in blinding highlights and dense black shadows.\n\nAs it passed it set up an exultant deafening howl that drowned the thunder—“Aloo! Aloo!”—and in another minute it was with its companion, half a mile away, stooping over something in the field. I have no doubt this Thing in the field was the third of the ten cylinders they had fired at us from Mars.",
 "hook_score": 9.35,
-"setup": "A Martian monster howls as it carries a cylinder through a field.",
+"setup": null,
 "moods": [
 "dark",
 "thrilling",
@@ -7583,7 +7583,7 @@
 "36-0057": {
 "card_text": "In a few minutes there was, so far as the soldier could see, not a living thing left upon the common, and every bush and tree upon it that was not already a blackened skeleton was burning. The hussars had been on the road beyond the curvature of the ground, and he saw nothing of them. He heard the Maxims rattle for a time and then become still. The giant saved Woking station and its cluster of houses until the last; then in a moment the Heat-Ray was brought to bear, and the town became a heap of fiery ruins. Then the Thing shut off the Heat-Ray, and turning its back upon the artilleryman, began to waddle away towards the smouldering pine woods that sheltered the second cylinder. As it did so a second glittering Titan built itself up out of the pit.",
 "hook_score": 9.46,
-"setup": "A soldier watches a Martian heat-ray destroy Woking as a second cylinder emerges.",
+"setup": null,
 "moods": [
 "dark",
 "thrilling",
@@ -7743,7 +7743,7 @@
 "36-0172": {
 "card_text": "And when, by an effort, I had set aside that picture of a prostrate body, I faced the problem of the Martians and the fate of my wife. For the former I had no data; I could imagine a hundred things, and so, unhappily, I could for the latter. And suddenly that night became terrible. I found myself sitting up in bed, staring at the dark. I found myself praying that the Heat-Ray might have suddenly and painlessly struck her out of being. Since the night of my return from Leatherhead I had not prayed. I had uttered prayers, fetish prayers, had prayed as heathens mutter charms when I was in extremity; but now I prayed indeed, pleading steadfastly and sanely, face to face with the darkness of God.",
 "hook_score": 9.05,
-"setup": "A man prays for his wife's safety as Martian invasion threatens Earth.",
+"setup": null,
 "moods": [
 "dark",
 "mind-bending"
@@ -7784,7 +7784,7 @@
 "43-0018": {
 "card_text": "And then by a return on his former subject, he conceived a spark of hope. “This Master Hyde, if he were studied,” thought he, “must have secrets of his own; black secrets, by the look of him; secrets compared to which poor Jekyll’s worst would be like sunshine. Things cannot continue as they are. It turns me cold to think of this creature stealing like a thief to Harry’s bedside; poor Harry, what a wakening! And the danger of it; for if this Hyde suspects the existence of the will, he may grow impatient to inherit. Ah, I must put my shoulder to the wheel—if Jekyll will but let me,” he added, “if Jekyll will only let me.”",
 "hook_score": 8.66,
-"setup": "Mr. Utterson contemplates stopping Mr. Hyde from inheriting Harry's fortune.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -7817,7 +7817,7 @@
 "43-0035": {
 "card_text": "There at least he was not denied admittance; but when he came in, he was shocked at the change which had taken place in the doctor’s appearance. He had his death-warrant written legibly upon his face. The rosy man had grown pale; his flesh had fallen away; he was visibly balder and older; and yet it was not so much these tokens of a swift physical decay that arrested the lawyer’s notice, as a look in the eye and quality of manner that seemed to testify to some deep-seated terror of the mind. It was unlikely that the doctor should fear death; and yet that was what Utterson was tempted to suspect. “Yes,” he thought; “he is a doctor, he must know his own state and that his days are counted; and the knowledge is more than he can bear.”",
 "hook_score": 8.92,
-"setup": "Utterson notices Dr. Jekyll's alarming physical and mental changes.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -7847,7 +7847,7 @@
 "43-0041": {
 "card_text": "“You are very good,” sighed the other. “I should like to very much; but no, no, no, it is quite impossible; I dare not. But indeed, Utterson, I am very glad to see you; this is really a great pleasure; I would ask you and Mr. Enfield up, but the place is really not fit.”\n\n“Why, then,” said the lawyer, good-naturedly, “the best thing we can do is to stay down here and speak with you from where we are.”\n\n“That is just what I was about to venture to propose,” returned the doctor with a smile. But the words were hardly uttered, before the smile was struck out of his face and succeeded by an expression of such abject terror and despair, as froze the very blood of the two gentlemen below.",
 "hook_score": 9.1,
-"setup": "Dr. Jekyll expresses relief at seeing Utterson but suddenly shows terror.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -7896,7 +7896,7 @@
 "43-0058": {
 "card_text": "I was a good deal surprised by this; for we were by no means in the habit of correspondence; I had seen the man, dined with him, indeed, the night before; and I could imagine nothing in our intercourse that should justify formality of registration. The contents increased my wonder; for this is how the letter ran:\n\n“10th December, 18—.\n\n“Dear Lanyon,—You are one of my oldest friends; and although we may have differed at times on scientific questions, I cannot remember, at least on my side, any break in our affection. There was never a day when, if you had said to me, ‘Jekyll, my life, my honour, my reason, depend upon you,’ I would not have sacrificed my left hand to help you. Lanyon, my life, my honour, my reason, are all at your mercy; if you fail me to-night, I am lost.",
 "hook_score": 8.58,
-"setup": "Dr. Jekyll writes to his friend Dr. Lanyon, begging for help in a desperate situation.",
+"setup": null,
 "moods": []
 },
 "43-0059": {
@@ -7927,7 +7927,7 @@
 "43-0066": {
 "card_text": "“And now,” said he, “to settle what remains. Will you be wise? will you be guided? will you suffer me to take this glass in my hand and to go forth from your house without further parley? or has the greed of curiosity too much command of you? Think before you answer, for it shall be done as you decide. As you decide, you shall be left as you were before, and neither richer nor wiser, unless the sense of service rendered to a man in mortal distress may be counted as a kind of riches of the soul. Or, if you shall so prefer to choose, a new province of knowledge and new avenues to fame and power shall be laid open to you, here, in this room, upon the instant; and your sight shall be blasted by a prodigy to stagger the unbelief of Satan.”",
 "hook_score": 9.0,
-"setup": "Mr. Hyde demands the narrator choose between safety or forbidden knowledge.",
+"setup": null,
 "moods": [
 "dark",
 "mind-bending"
@@ -7971,7 +7971,7 @@
 "43-0075": {
 "card_text": "Had I approached my discovery in a more noble spirit, had I risked the experiment while under the empire of generous or pious aspirations, all must have been otherwise, and from these agonies of death and birth, I had come forth an angel instead of a fiend. The drug had no discriminating action; it was neither diabolical nor divine; it but shook the doors of the prisonhouse of my disposition; and like the captives of Philippi, that which stood within ran forth. At that time my virtue slumbered; my evil, kept awake by ambition, was alert and swift to seize the occasion; and the thing that was projected was Edward Hyde. Hence, although I had now two characters as well as two appearances, one was wholly evil, and the other was still the old Henry Jekyll, that incongruous compound of whose reformation and improvement I had already learned to despair. The movement was thus wholly toward the worse.",
 "hook_score": 9.21,
-"setup": "Dr. Jekyll reflects on how his drug unleashes his inner evil as Edward Hyde.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -7979,7 +7979,7 @@
 "43-0079": {
 "card_text": "I smiled to myself, and in my psychological way, began lazily to inquire into the elements of this illusion, occasionally, even as I did so, dropping back into a comfortable morning doze. I was still so engaged when, in one of my more wakeful moments, my eyes fell upon my hand. Now the hand of Henry Jekyll (as you have often remarked) was professional in shape and size; it was large, firm, white and comely. But the hand which I now saw, clearly enough, in the yellow light of a mid-London morning, lying half shut on the bedclothes, was lean, corded, knuckly, of a dusky pallor and thickly shaded with a swart growth of hair. It was the hand of Edward Hyde.",
 "hook_score": 8.81,
-"setup": "Dr. Jekyll examines his hand, realizing it has transformed into Edward Hyde's.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -8391,7 +8391,7 @@
 "54-0061": {
 "card_text": "Upon a handsome center-table stood a large silver oil-can, richly engraved with scenes from the past adventures of the Tin Woodman, Dorothy, the Cowardly Lion and the Scarecrow: the lines of the engraving being traced upon the silver in yellow gold. On the walls hung several portraits, that of the Scarecrow seeming to be the most prominent and carefully executed, while a the large painting of the famous Wizard of Oz, in act of presenting the Tin Woodman with a heart, covered almost one entire end of the room.\n\nWhile the visitors gazed at these things in silent admiration they suddenly heard a loud voice in the next room exclaim:\n\n“Well! well! well! What a great surprise!”\n\nAnd then the door burst open and Nick Chopper rushed into their midst and caught the Scarecrow in a close and loving embrace that creased him into many folds and wrinkles.",
 "hook_score": 6.39,
-"setup": "Nick Chopper embraces the Scarecrow after surprising visitors in a room filled with Oz-related artwork.",
+"setup": null,
 "moods": [
 "cozy",
 "adventurous"
@@ -9253,13 +9253,13 @@
 "62-0050": {
 "card_text": "Slowly she swung from her course, circling back toward us in an erratic and pitiful manner. Instantly the warriors ceased firing, for it was quite apparent that the vessel was entirely helpless, and, far from being in a position to inflict harm upon us, she could not even control herself sufficiently to escape.\n\nAs she neared the city the warriors rushed out upon the plain to meet her, but it was evident that she still was too high for them to hope to reach her decks. From my vantage point in the window I could see the bodies of her crew strewn about, although I could not make out what manner of creatures they might be. Not a sign of life was manifest upon her as she drifted slowly with the light breeze in a southeasterly direction.",
 "hook_score": 8.53,
-"setup": "A helpless Martian vessel drifts toward the city as warriors prepare to intercept it.",
+"setup": null,
 "moods": []
 },
 "62-0075": {
 "card_text": "“I do not know your customs, Dejah Thoris, but in my own Virginia a gentleman does not lie to save himself; I am not of Dor; I have never seen the mysterious Iss; the lost sea of Korus is still lost, so far as I am concerned. Do you believe me?”\n\nAnd then it struck me suddenly that I was very anxious that she should believe me. It was not that I feared the results which would follow a general belief that I had returned from the Barsoomian heaven or hell, or whatever it was. Why was it, then! Why should I care what she thought? I looked down at her; her beautiful face upturned, and her wonderful eyes opening up the very depth of her soul; and as my eyes met hers I knew why, and—I shuddered.",
 "hook_score": 8.53,
-"setup": "A man pleads with Dejah Thoris he is not from Mars.",
+"setup": null,
 "moods": [
 "romantic"
 ]
@@ -9561,7 +9561,7 @@
 "64317-0106": {
 "card_text": "I stayed late that night. Gatsby asked me to wait until he was free, and I lingered in the garden until the inevitable swimming party had run up, chilled and exalted, from the black beach, until the lights were extinguished in the guestrooms overhead. When he came down the steps at last the tanned skin was drawn unusually tight on his face, and his eyes were bright and tired.\n\n“She didn’t like it,” he said immediately.\n\n“Of course she did.”\n\n“She didn’t like it,” he insisted. “She didn’t have a good time.”\n\nHe was silent, and I guessed at his unutterable depression.\n\n“I feel far away from her,” he said.",
 "hook_score": 8.71,
-"setup": "Gatsby confides in Nick about his unhappy reunion with Daisy.",
+"setup": null,
 "moods": [
 "romantic"
 ]
@@ -9569,7 +9569,7 @@
 "64317-0107": {
 "card_text": "“The dance?” He dismissed all the dances he had given with a snap of his fingers. “Old sport, the dance is unimportant.”\n\nHe wanted nothing less of Daisy than that she should go to Tom and say: “I never loved you.” After she had obliterated four years with that sentence they could decide upon the more practical measures to be taken. One of them was that, after she was free, they were to go back to Louisville and be married from her house—just as if it were five years ago.\n\n“And she doesn’t understand,” he said. “She used to be able to understand. We’d sit for hours—”\n\nHe broke off and began to walk up and down a desolate path of fruit rinds and discarded favours and crushed flowers.\n\n“I wouldn’t ask too much of her,” I ventured. “You can’t repeat the past.”\n\n“Can’t repeat the past?” he cried incredulously. “Why of course you can!”",
 "hook_score": 8.79,
-"setup": "Gatsby insists Daisy reject Tom, planning to rekindle their past relationship.",
+"setup": null,
 "moods": [
 "romantic"
 ]
@@ -9644,7 +9644,7 @@
 "64317-0127": {
 "card_text": "“You’re revolting,” said Daisy. She turned to me, and her voice, dropping an octave lower, filled the room with thrilling scorn: “Do you know why we left Chicago? I’m surprised that they didn’t treat you to the story of that little spree.”\n\nGatsby walked over and stood beside her.\n\n“Daisy, that’s all over now,” he said earnestly. “It doesn’t matter any more. Just tell him the truth—that you never loved him—and it’s all wiped out forever.”\n\nShe looked at him blindly. “Why—how could I love him—possibly?”\n\n“You never loved him.”\n\nShe hesitated. Her eyes fell on Jordan and me with a sort of appeal, as though she realized at last what she was doing—and as though she had never, all along, intended doing anything at all. But it was done now. It was too late.",
 "hook_score": 8.59,
-"setup": "Gatsby pleads with Daisy to confess her true feelings, but she resists, unsure of herself.",
+"setup": "Gatsby urges Daisy to say she never loved the other man; she hesitates.",
 "moods": [
 "romantic"
 ]
@@ -9733,7 +9733,7 @@
 "6761-0078": {
 "card_text": "“Suppose,” said he to himself, “this brutal German, instead of being stupefied with wine, should come home inflamed with brandy, to the use of which he is sometimes addicted, far from feeling any inclination to sleep, he will labour under the most fretful anxiety of watching; every irascible particle in his disposition will be exasperated; he will be offended with every object that may present itself to his view; and, if there is the least ingredient of jealousy in his temper, it will manifest itself in riot and rage. What if his frenzy should prompt him to search his wife’s chamber for gallants? this would certainly be the first place to which he would direct his inquiry; or, granting this supposition chimerical, I may be seized with an irresistible inclination to cough, before he is oppressed with sleep; he may be waked by the noise I shall make in disengaging myself from this embarrassed situation; and, finally, I may find it impracticable to retire unseen or unheard, after everything else shall have succeeded to my wish.”",
 "hook_score": 8.73,
-"setup": "Ferdinand imagines a German's possible reactions to his presence in his wife's chamber.",
+"setup": null,
 "moods": [
 "funny"
 ]
@@ -9807,7 +9807,7 @@
 "6761-0263": {
 "card_text": "HE REPAIRS TO BRISTOL SPRING, WHERE HE REIGNS PARAMOUNT DURING THE WHOLE SEASON.\n\nWe shall therefore leave her in this comfortable situation, and return to our adventurer, whose appearance at Bristol was considered as a happy omen by the proprietor of the hot well, and all the people who live by the resort of company to that celebrated spring. Nor were they deceived in their prognostic. Fathom, as usual, formed the nucleus or kernel of the beau monde; and the season soon became so crowded, that many people of fashion were obliged to quit the place for want of lodging. Ferdinand was the soul that animated the whole society. He not only invented parties of pleasure, but also, by his personal talents, rendered them more agreeable. In a word, he regulated their diversions, and the master of the ceremonies never would allow the ball to be begun till the Count was seated.",
 "hook_score": 5.26,
-"setup": "Ferdinand Count Fathom becomes the center of attention at Bristol Spring's social season.",
+"setup": null,
 "moods": [
 "cozy"
 ]
@@ -9886,7 +9886,7 @@
 "6761-0449": {
 "card_text": "These reflections, which, perhaps, the misery of his fellow-creatures would never have inspired, had he himself remained without the verge of misfortune, were now produced from the sensation of his own calamities; and, for the first time, his cheeks were bedewed with the drops of penitence and sorrow. “Contraries,” saith Plato, “are productive of each other.” Reformation is oftentimes generated from unsuccessful vice; and our adventurer was, at this juncture, very well disposed to turn over a new leaf in consequence of those salutary suggestions; though he was far from being cured beyond the possibility of a relapse. On the contrary, all the faculties of his soul were so well adapted, and had been so long habituated to deceit, that, in order to extricate himself from the evils that environed him, he would not, in all probability, have scrupled to practise it upon his own father, had a convenient opportunity occurred.",
 "hook_score": 8.88,
-"setup": "Ferdinand Count Fathom contemplates reform but fears relapsing into deceit.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -9894,7 +9894,7 @@
 "6761-0457": {
 "card_text": "This was a note that effectually roused him from the lethargy of his sorrow; and the desire of taking vengeance on the oppressor, who had ruined his fortune, and made his nearest relations miserable, so entirely engrossed his thoughts, as to leave no room for other considerations. During their journey to Austria, Major Farrel, (that was the name of his fellow-traveller,) informed him of many circumstances touching his father’s house, to which himself was an utter stranger.\n\n“The conduct of your mother,” said he, “in marrying Count Trebasi, was not at all agreeable either to the friends of the Count de Melvil, or to her own relations, who knew her second husband to be a man of a violent temper, and rapacious disposition, which the nature of his education and employment had served rather to inflame than allay; for you well know he was a partisan during the whole course of the late war.",
 "hook_score": 8.65,
-"setup": "Ferdinand seeks revenge on an oppressor who ruined his fortune and harmed his family.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -9983,7 +9983,7 @@
 "72-0028": {
 "card_text": "No patrol boat lay ready with its familiar challenge. Silent and empty lay the great city—empty and silent the surrounding air.\n\nWhat had happened?\n\nCarthoris examined the dial of his compass. The pointer was set upon Ptarth. Could the creature of his genius have thus betrayed him? He would not believe it.\n\nQuickly he unlocked the cover, turning it back upon its hinge. A single glance showed him the truth, or at least a part of it—the steel projection that communicated the movement of the pointer upon the dial to the heart of the mechanism beneath had been severed.\n\nWho could have done the thing—and why?",
 "hook_score": 8.55,
-"setup": "Carthoris discovers his compass is tampered with, leaving him disoriented in an empty Martian city.",
+"setup": null,
 "moods": [
 "adventurous"
 ]
@@ -10035,7 +10035,7 @@
 "72-0059": {
 "card_text": "Carthoris would have leaped after her to protect her, but with a gesture she motioned him back. He heard her calling to the banths in a low, singsong voice that was half purr.\n\nInstantly the great heads went up and all the wicked eyes were riveted upon the figure of the girl. Then, stealthily, they commenced moving toward her. She had stopped now and was standing waiting them.\n\nOne, closer to her than the others, hesitated. She spoke to him imperiously, as a master might speak to a refractory hound.\n\nThe great carnivore let its head droop, and with tail between its legs came slinking to the girl’s feet, and after it came the others until she was entirely surrounded by the savage man-eaters.\n\nTurning she led them to where Carthoris stood. They growled a little as they neared the man, but a few sharp words of command put them in their places.",
 "hook_score": 8.99,
-"setup": "Thuvia commands banths to surround Carthoris, who stands nearby.",
+"setup": null,
 "moods": [
 "thrilling",
 "adventurous"
@@ -10066,13 +10066,13 @@
 "72-0079": {
 "card_text": "And yet nowhere about her, in antechamber or corridor, was there sign of any other being than herself and the recumbent figure of Tario, the jeddak, who watched her through half-closed eyes from the gorgeous trappings of his regal couch.\n\nFor a time after the departure of Jav and Carthoris the man eyed her intently. Then he spoke.\n\n“Come nearer,” he said, and, as she approached: “Whose creature are you? Who has dared materialize his imaginings of woman? It is contrary to the customs and the royal edicts of Lothar. Tell me, woman, from whose brain have you sprung? Jav’s? No, do not deny it. I know that it could be no other than that envious realist. He seeks to tempt me. He would see me fall beneath the spell of your charms, and then he, your master, would direct my destiny and—my end. I see it all! I see it all!”",
 "hook_score": 8.56,
-"setup": "Tario, the jeddak, confronts Thuvia, accusing her of being Jav's creation.",
+"setup": null,
 "moods": []
 },
 "72-0080": {
 "card_text": "When she had finished Tario was sitting upon the edge of his couch, his feet upon the floor. He was leaning forward with eyes no longer half closed, but wide with a startled expression in them.\n\nHe did not seem to note the lèse majesté of her words and manner. There was evidently something more startling and compelling about her speech than that.\n\nSlowly he came to his feet.\n\n“By the fangs of Komal!” he muttered. “But you are real! A real woman! No dream! No vain and foolish figment of the mind!”\n\nHe took a step toward her, with hands outstretched.\n\n“Come!” he whispered. “Come, woman! For countless ages have I dreamed that some day you would come. And now that you are here I can scarce believe the testimony of my eyes. Even now, knowing that you are real, I still half dread that you may be a lie.”",
 "hook_score": 8.76,
-"setup": "Tario is stunned by Thuvia's sudden appearance and expresses disbelief that she is real.",
+"setup": null,
 "moods": [
 "thrilling",
 "romantic"
@@ -10193,7 +10193,7 @@
 "74-0005": {
 "card_text": "A stranger was before him—a boy a shade larger than himself. A new-comer of any age or either sex was an impressive curiosity in the poor little shabby village of St. Petersburg. This boy was well dressed, too—well dressed on a week-day. This was simply astounding. His cap was a dainty thing, his close-buttoned blue cloth roundabout was new and natty, and so were his pantaloons. He had shoes on—and it was only Friday. He even wore a necktie, a bright bit of ribbon. He had a citified air about him that ate into Tom’s vitals. The more Tom stared at the splendid marvel, the higher he turned up his nose at his finery and the shabbier and shabbier his own outfit seemed to him to grow. Neither boy spoke. If one moved, the other moved—but only sidewise, in a circle; they kept face to face and eye to eye all the time. Finally Tom said:\n\n“I can lick you!”",
 "hook_score": 8.81,
-"setup": "Tom Sawyer encounters a well-dressed stranger boy in St. Petersburg, challenging him to a fight.",
+"setup": null,
 "moods": [
 "funny"
 ]
@@ -10228,7 +10228,7 @@
 "74-0060": {
 "card_text": "“Everybody?”\n\n“Why, yes, everybody that’s in love with each other. Do you remember what I wrote on the slate?”\n\n“Ye—yes.”\n\n“What was it?”\n\n“I sha’n’t tell you.”\n\n“Shall I tell you?”\n\n“Ye—yes—but some other time.”\n\n“No, now.”\n\n“No, not now—to-morrow.”\n\n“Oh, no, now. Please, Becky—I’ll whisper it, I’ll whisper it ever so easy.”\n\nBecky hesitating, Tom took silence for consent, and passed his arm about her waist and whispered the tale ever so softly, with his mouth close to her ear. And then he added:\n\n“Now you whisper it to me—just the same.”\n\nShe resisted, for a while, and then said:\n\n“You turn your face away so you can’t see, and then I will. But you mustn’t ever tell anybody—will you, Tom? Now you won’t, will you?”\n\n“No, indeed, indeed I won’t. Now, Becky.”\n\nHe turned his face away. She bent timidly around till her breath stirred his curls and whispered, “I—love—you!”",
 "hook_score": 9.16,
-"setup": "Tom Sawyer whispers his secret love to Becky Thatcher, who hesitates before whispering her own.",
+"setup": null,
 "moods": [
 "romantic"
 ]
@@ -10300,7 +10300,7 @@
 "74-0078": {
 "card_text": "After another reflective silence, Tom said:\n\n“Hucky, you sure you can keep mum?”\n\n“Tom, we got to keep mum. You know that. That Injun devil wouldn’t make any more of drownding us than a couple of cats, if we was to squeak ’bout this and they didn’t hang him. Now, look-a-here, Tom, less take and swear to one another—that’s what we got to do—swear to keep mum.”\n\n“I’m agreed. It’s the best thing. Would you just hold hands and swear that we—”\n\n“Oh no, that wouldn’t do for this. That’s good enough for little rubbishy common things—specially with gals, cuz they go back on you anyway, and blab if they get in a huff—but there orter be writing ’bout a big thing like this.",
 "hook_score": 8.52,
-"setup": "Tom and Huck swear to keep a secret about drowning an Indian.",
+"setup": null,
 "moods": []
 },
 "74-0080": {
@@ -10331,7 +10331,7 @@
 "74-0100": {
 "card_text": "They shoved off, presently, Tom in command, Huck at the after oar and Joe at the forward. Tom stood amidships, gloomy-browed, and with folded arms, and gave his orders in a low, stern whisper:\n\n“Luff, and bring her to the wind!”\n\n“Aye-aye, sir!”\n\n“Steady, steady-y-y-y!”\n\n“Steady it is, sir!”\n\n“Let her go off a point!”\n\n“Point it is, sir!”\n\nAs the boys steadily and monotonously drove the raft toward mid-stream it was no doubt understood that these orders were given only for “style,” and were not intended to mean anything in particular.\n\n“What sail’s she carrying?”\n\n“Courses, tops’ls, and flying-jib, sir.”\n\n“Send the r’yals up! Lay out aloft, there, half a dozen of ye—foretopmaststuns’l! Lively, now!”\n\n“Aye-aye, sir!”\n\n“Shake out that maintogalans’l! Sheets and braces! now my hearties!”\n\n“Aye-aye, sir!”\n\n“Hellum-a-lee—hard a port! Stand by to meet her when she comes!",
 "hook_score": 8.75,
-"setup": "Tom Sawyer orders Huck and Joe to steer the raft with mock nautical commands.",
+"setup": null,
 "moods": [
 "adventurous",
 "thrilling"
@@ -10340,7 +10340,7 @@
 "74-0102": {
 "card_text": "“Ain’t it gay?” said Joe.\n\n“It’s nuts!” said Tom. “What would the boys say if they could see us?”\n\n“Say? Well, they’d just die to be here—hey, Hucky!”\n\n“I reckon so,” said Huckleberry; “anyways, I’m suited. I don’t want nothing better’n this. I don’t ever get enough to eat, gen’ally—and here they can’t come and pick at a feller and bullyrag him so.”\n\n“It’s just the life for me,” said Tom. “You don’t have to get up, mornings, and you don’t have to go to school, and wash, and all that blame foolishness. You see a pirate don’t have to do anything, Joe, when he’s ashore, but a hermit he has to be praying considerable, and then he don’t have any fun, anyway, all by himself that way.”",
 "hook_score": 6.1,
-"setup": "Tom, Joe, and Huck enjoy a carefree life avoiding responsibilities and pretending to be pirates.",
+"setup": null,
 "moods": [
 "cozy",
 "adventurous"
@@ -10383,7 +10383,7 @@
 "74-0170": {
 "card_text": "A groan escaped from poor Potter, and he put his face in his hands and rocked his body softly to and fro, while a painful silence reigned in the courtroom. Many men were moved, and many women’s compassion testified itself in tears. Counsel for the defence rose and said:\n\n“Your honor, in our remarks at the opening of this trial, we foreshadowed our purpose to prove that our client did this fearful deed while under the influence of a blind and irresponsible delirium produced by drink. We have changed our mind. We shall not offer that plea.” [Then to the clerk:] “Call Thomas Sawyer!”",
 "hook_score": 8.59,
-"setup": "Tom Sawyer's defense attorney abandons the drunken delirium plea, calling Thomas Sawyer to the stand.",
+"setup": null,
 "moods": [
 "thrilling"
 ]
@@ -10423,7 +10423,7 @@
 "76-0026": {
 "card_text": "“The widow. She told me.”\n\n“The widow, hey?—and who told the widow she could put in her shovel about a thing that ain’t none of her business?”\n\n“Nobody never told her.”\n\n“Well, I’ll learn her how to meddle. And looky here—you drop that school, you hear? I’ll learn people to bring up a boy to put on airs over his own father and let on to be better’n what he is. You lemme catch you fooling around that school again, you hear? Your mother couldn’t read, and she couldn’t write, nuther, before she died. None of the family couldn’t before they died. I can’t; and here you’re a-swelling yourself up like this. I ain’t the man to stand it—you hear? Say, lemme hear you read.”",
 "hook_score": 8.56,
-"setup": "Huck's father confronts him about schooling and family pride.",
+"setup": null,
 "moods": []
 },
 "76-0039": {
@@ -10438,7 +10438,7 @@
 "76-0041": {
 "card_text": "“Git up! What you ’bout?”\n\nI opened my eyes and looked around, trying to make out where I was. It was after sun-up, and I had been sound asleep. Pap was standing over me looking sour and sick, too. He says:\n\n“What you doin’ with this gun?”\n\nI judged he didn’t know nothing about what he had been doing, so I says:\n\n“Somebody tried to get in, so I was laying for him.”\n\n“Why didn’t you roust me out?”\n\n“Well, I tried to, but I couldn’t; I couldn’t budge you.”\n\n“Well, all right. Don’t stand there palavering all day, but out with you and see if there’s a fish on the lines for breakfast.",
 "hook_score": 8.53,
-"setup": "Huck wakes to find Pap standing over him, accusing him of having a gun.",
+"setup": null,
 "moods": [
 "thrilling"
 ]
@@ -10446,13 +10446,13 @@
 "76-0060": {
 "card_text": "He bounced up and stared at me wild. Then he drops down on his knees, and puts his hands together and says:\n\n“Doan’ hurt me—don’t! I hain’t ever done no harm to a ghos’. I alwuz liked dead people, en done all I could for ’em. You go en git in de river agin, whah you b’longs, en doan’ do nuffn to Ole Jim, ’at ’uz awluz yo’ fren’.”\n\nWell, I warn’t long making him understand I warn’t dead. I was ever so glad to see Jim. I warn’t lonesome now. I told him I warn’t afraid of him telling the people where I was. I talked along, but he only set there and looked at me; never said nothing. Then I says:\n\n“It’s good daylight. Le’s get breakfast. Make up your camp fire good.”\n\n“What’s de use er makin’ up de camp fire to cook strawbries en sich truck? But you got a gun, hain’t you?",
 "hook_score": 8.93,
-"setup": "Huck confronts a frightened Jim, who pleads for his life and offers protection.",
+"setup": null,
 "moods": []
 },
 "76-0097": {
 "card_text": "Jim he grumbled a little, but give in. He said we mustn’t talk any more than we could help, and then talk mighty low. The lightning showed us the wreck again just in time, and we fetched the stabboard derrick, and made fast there.\n\nThe deck was high out here. We went sneaking down the slope of it to labboard, in the dark, towards the texas, feeling our way slow with our feet, and spreading our hands out to fend off the guys, for it was so dark we couldn’t see no sign of them. Pretty soon we struck the forward end of the skylight, and clumb on to it; and the next step fetched us in front of the captain’s door, which was open, and by Jimminy, away down through the texas-hall we see a light! and all in the same second we seem to hear low voices in yonder!",
 "hook_score": 8.9,
-"setup": "Huck and Jim sneak through the dark to find the captain's door open.",
+"setup": null,
 "moods": [
 "adventurous",
 "thrilling"
@@ -10469,7 +10469,7 @@
 "76-0099": {
 "card_text": "“Here—come in here.”\n\nAnd in he come, and Bill after him. But before they got in I was up in the upper berth, cornered, and sorry I come. Then they stood there, with their hands on the ledge of the berth, and talked. I couldn’t see them, but I could tell where they was by the whisky they’d been having. I was glad I didn’t drink whisky; but it wouldn’t made much difference anyway, because most of the time they couldn’t a treed me because I didn’t breathe. I was too scared. And, besides, a body couldn’t breathe and hear such talk. They talked low and earnest. Bill wanted to kill Turner.",
 "hook_score": 8.58,
-"setup": "Huck is cornered in a bunk by two men who plan to kill Turner.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -10477,7 +10477,7 @@
 "76-0101": {
 "card_text": "So they started, and I lit out, all in a cold sweat, and scrambled forward. It was dark as pitch there; but I said, in a kind of a coarse whisper, “Jim!” and he answered up, right at my elbow, with a sort of a moan, and I says:\n\n“Quick, Jim, it ain’t no time for fooling around and moaning; there’s a gang of murderers in yonder, and if we don’t hunt up their boat and set her drifting down the river so these fellows can’t get away from the wreck there’s one of ’em going to be in a bad fix. But if we find their boat we can put all of ’em in a bad fix—for the Sheriff ’ll get ’em. Quick—hurry! I’ll hunt the labboard side, you hunt the stabboard. You start at the raft, and—”\n\n“Oh, my lordy, lordy! Raf’? Dey ain’ no raf’ no mo’; she done broke loose en gone I—en here we is!”",
 "hook_score": 9.35,
-"setup": "Huck and Jim scramble through the dark, desperate to find a boat.",
+"setup": null,
 "moods": [
 "thrilling",
 "adventurous",
@@ -10487,7 +10487,7 @@
 "76-0102": {
 "card_text": "We’d got to find that boat now—had to have it for ourselves. So we went a-quaking and shaking down the stabboard side, and slow work it was, too—seemed a week before we got to the stern. No sign of a boat. Jim said he didn’t believe he could go any further—so scared he hadn’t hardly any strength left, he said. But I said, come on, if we get left on this wreck we are in a fix, sure. So on we prowled again. We struck for the stern of the texas, and found it, and then scrabbled along forwards on the skylight, hanging on from shutter to shutter, for the edge of the skylight was in the water. When we got pretty close to the cross-hall door, there was the skiff, sure enough! I could just barely see her. I felt ever so thankful. In another second I would a been aboard of her, but just then the door opened.",
 "hook_score": 8.79,
-"setup": "Huck and Jim search a wreck for a boat, finding it near the cross-hall door.",
+"setup": null,
 "moods": [
 "thrilling",
 "adventurous"
@@ -10496,7 +10496,7 @@
 "76-0103": {
 "card_text": "When we was three or four hundred yards down-stream we see the lantern show like a little spark at the texas door for a second, and we knowed by that that the rascals had missed their boat, and was beginning to understand that they was in just as much trouble now as Jim Turner was.\n\nThen Jim manned the oars, and we took out after our raft. Now was the first time that I begun to worry about the men—I reckon I hadn’t had time to before. I begun to think how dreadful it was, even for murderers, to be in such a fix. I says to myself, there ain’t no telling but I might come to be a murderer myself yet, and then how would I like it?",
 "hook_score": 8.87,
-"setup": "Huck and Jim see escaped murderers miss their boat and realize they're in trouble.",
+"setup": null,
 "moods": [
 "thrilling",
 "adventurous"
@@ -10520,7 +10520,7 @@
 "76-0124": {
 "card_text": "But now it did; and it stayed with me, and scorched me more and more. I tried to make out to myself that I warn’t to blame, because I didn’t run Jim off from his rightful owner; but it warn’t no use, conscience up and says, every time, “But you knowed he was running for his freedom, and you could a paddled ashore and told somebody.” That was so—I couldn’t get around that noway. That was where it pinched. Conscience says to me, “What had poor Miss Watson done to you that you could see her nigger go off right under your eyes and never say one single word? What did that poor old woman do to you that you could treat her so mean? Why, she tried to learn you your book, she tried to learn you your manners, she tried to be good to you every way she knowed how. That’s what she done.”",
 "hook_score": 8.92,
-"setup": "Huck struggles with his conscience after helping Jim escape slavery.",
+"setup": null,
 "moods": [
 "adventurous",
 "dark"
@@ -10529,7 +10529,7 @@
 "76-0127": {
 "card_text": "“He’s white.”\n\n“I reckon we’ll go and see for ourselves.”\n\n“I wish you would,” says I, “because it’s pap that’s there, and maybe you’d help me tow the raft ashore where the light is. He’s sick—and so is mam and Mary Ann.”\n\n“Oh, the devil! we’re in a hurry, boy. But I s’pose we’ve got to. Come, buckle to your paddle, and let’s get along.”\n\nI buckled to my paddle and they laid to their oars. When we had made a stroke or two, I says:\n\n“Pap’ll be mighty much obleeged to you, I can tell you. Everybody goes away when I want them to help me tow the raft ashore, and I can’t do it by myself.”",
 "hook_score": 8.56,
-"setup": "Huck asks strangers to help tow his raft ashore while his family is sick.",
+"setup": null,
 "moods": [
 "thrilling"
 ]
@@ -10537,7 +10537,7 @@
 "76-0128": {
 "card_text": "“Well, that’s infernal mean. Odd, too. Say, boy, what’s the matter with your father?”\n\n“It’s the—a—the—well, it ain’t anything much.”\n\nThey stopped pulling. It warn’t but a mighty little ways to the raft now. One says:\n\n“Boy, that’s a lie. What is the matter with your pap? Answer up square now, and it’ll be the better for you.”\n\n“I will, sir, I will, honest—but don’t leave us, please. It’s the—the—gentlemen, if you’ll only pull ahead, and let me heave you the headline, you won’t have to come a-near the raft—please do.”\n\n“Set her back, John, set her back!” says one. They backed water. “Keep away, boy—keep to looard. Confound it, I just expect the wind has blowed it to us. Your pap’s got the small-pox, and you know it precious well.",
 "hook_score": 8.54,
-"setup": "Huck lies about his father's illness as men pull a raft away from him.",
+"setup": null,
 "moods": []
 },
 "76-0130": {
@@ -10549,7 +10549,7 @@
 "76-0131": {
 "card_text": "Towards daybreak we tied up, and Jim was mighty particular about hiding the raft good. Then he worked all day fixing things in bundles, and getting all ready to quit rafting.\n\nThat night about ten we hove in sight of the lights of a town away down in a left-hand bend.\n\nI went off in the canoe to ask about it. Pretty soon I found a man out in the river with a skiff, setting a trot-line. I ranged up and says:\n\n“Mister, is that town Cairo?”\n\n“Cairo? no. You must be a blame’ fool.”\n\n“What town is it, mister?”\n\n“If you want to know, go and find out. If you stay here botherin’ around me for about a half a minute longer you’ll get something you won’t want.”",
 "hook_score": 8.53,
-"setup": "Huck and Jim hide the raft, head toward a town, a man confuses their questions.",
+"setup": null,
 "moods": [
 "adventurous",
 "thrilling"
@@ -10598,7 +10598,7 @@
 "76-0282": {
 "card_text": "As we went by our house I wished I hadn’t sent Mary Jane out of town; because now if I could tip her the wink she’d light out and save me, and blow on our dead-beats.\n\nWell, we swarmed along down the river road, just carrying on like wildcats; and to make it more scary the sky was darking up, and the lightning beginning to wink and flitter, and the wind to shiver amongst the leaves. This was the most awful trouble and most dangersome I ever was in; and I was kinder stunned; everything was going so different from what I had allowed for; stead of being fixed so I could take my own time if I wanted to, and see all the fun, and have Mary Jane at my back to save me and set me free when the close-fit come, here was nothing in the world betwixt me and sudden death but just them tattoo-marks.",
 "hook_score": 8.99,
-"setup": "Huck is in danger, fearing his escape is blocked by tattooed men.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -10623,13 +10623,13 @@
 "76-0289": {
 "card_text": "“If you ever deny it again I’ll drown you. It’s well for you to set there and blubber like a baby—it’s fitten for you, after the way you’ve acted. I never see such an old ostrich for wanting to gobble everything—and I a-trusting you all the time, like you was my own father. You ought to been ashamed of yourself to stand by and hear it saddled on to a lot of poor niggers, and you never say a word for ’em. It makes me feel ridiculous to think I was soft enough to believe that rubbage. Cuss you, I can see now why you was so anxious to make up the deffisit—you wanted to get what money I’d got out of the Nonesuch and one thing or another, and scoop it all!”",
 "hook_score": 8.57,
-"setup": "Pap threatens Huck after learning of his involvement in a fraud involving the Nonesuch.",
+"setup": null,
 "moods": []
 },
 "76-0298": {
 "card_text": "But I didn’t mind, because I didn’t want to see nobody just yet—I only wanted to get the lay of the land. According to my plan, I was going to turn up there from the village, not from below. So I just took a look, and shoved along, straight for town. Well, the very first man I see when I got there was the duke. He was sticking up a bill for the Royal Nonesuch—three-night performance—like that other time. They had the cheek, them frauds! I was right on him before I could shirk. He looked astonished, and says:\n\n“Hel-lo! Where’d you come from?” Then he says, kind of glad and eager, “Where’s the raft?—got her in a good place?”\n\nI says:\n\n“Why, that’s just what I was going to ask your grace.”\n\nThen he didn’t look so joyful, and says:\n\n“What was your idea for asking me?” he says.",
 "hook_score": 8.53,
-"setup": "Huck encounters the duke advertising a fraudulent show and questions his plan.",
+"setup": null,
 "moods": [
 "adventurous"
 ]
@@ -10645,7 +10645,7 @@
 "76-0311": {
 "card_text": "“Honest injun, I ain’t,” I says.\n\n“Well—I—I—well, that ought to settle it, of course; but I can’t somehow seem to understand it no way. Looky here, warn’t you ever murdered at all?”\n\n“No. I warn’t ever murdered at all—I played it on them. You come in here and feel of me if you don’t believe me.”\n\nSo he done it; and it satisfied him; and he was that glad to see me again he didn’t know what to do. And he wanted to know all about it right off, because it was a grand adventure, and mysterious, and so it hit him where he lived. But I said, leave it alone till by-and-by; and told his driver to wait, and we drove off a little piece, and I told him the kind of a fix I was in, and what did he reckon we better do?",
 "hook_score": 8.7,
-"setup": "Huck lies about surviving a murder, surprising a friend who touches him to confirm.",
+"setup": null,
 "moods": [
 "adventurous",
 "mind-bending"
@@ -10654,7 +10654,7 @@
 "76-0312": {
 "card_text": "I says:\n\n“All right; but wait a minute. There’s one more thing—a thing that nobody don’t know but me. And that is, there’s a nigger here that I’m a-trying to steal out of slavery, and his name is Jim—old Miss Watson’s Jim.”\n\nHe says:\n\n“What! Why, Jim is—”\n\nHe stopped and went to studying. I says:\n\n“I know what you’ll say. You’ll say it’s dirty, low-down business; but what if it is? I’m low down; and I’m a-going to steal him, and I want you keep mum and not let on. Will you?”\n\nHis eye lit up, and he says:\n\n“I’ll help you steal him!”\n\nWell, I let go all holts then, like I was shot. It was the most astonishing speech I ever heard—and I’m bound to say Tom Sawyer fell considerable in my estimation. Only I couldn’t believe it. Tom Sawyer a nigger stealer!",
 "hook_score": 8.57,
-"setup": "Huck and Tom debate stealing Jim, a runaway slave, from Miss Watson's house.",
+"setup": null,
 "moods": [
 "thrilling"
 ]
@@ -10662,7 +10662,7 @@
 "768-0007": {
 "card_text": "On that bleak hill top the earth was hard with a black frost, and the air made me shiver through every limb. Being unable to remove the chain, I jumped over, and, running up the flagged causeway bordered with straggling gooseberry-bushes, knocked vainly for admittance, till my knuckles tingled and the dogs howled.\n\n“Wretched inmates!” I ejaculated, mentally, “you deserve perpetual isolation from your species for your churlish inhospitality. At least, I would not keep my doors barred in the day-time. I don’t care—I will get in!” So resolved, I grasped the latch and shook it vehemently. Vinegar-faced Joseph projected his head from a round window of the barn.\n\n“What are ye for?” he shouted.",
 "hook_score": 8.98,
-"setup": "A visitor struggles to enter Wuthering Heights, confronting Joseph's hostility and the cold, isolated setting.",
+"setup": null,
 "moods": [
 "thrilling"
 ]
@@ -10705,7 +10705,7 @@
 "768-0086": {
 "card_text": "She stamped her foot, wavered a moment, and then, irresistibly impelled by the naughty spirit within her, slapped me on the cheek: a stinging blow that filled both eyes with water.\n\n“Catherine, love! Catherine!” interposed Linton, greatly shocked at the double fault of falsehood and violence which his idol had committed.\n\n“Leave the room, Ellen!” she repeated, trembling all over.\n\nLittle Hareton, who followed me everywhere, and was sitting near me on the floor, at seeing my tears commenced crying himself, and sobbed out complaints against “wicked aunt Cathy,” which drew her fury on to his unlucky head: she seized his shoulders, and shook him till the poor child waxed livid, and Edgar thoughtlessly laid hold of her hands to deliver him. In an instant one was wrung free, and the astonished young man felt it applied over his own ear in a way that could not be mistaken for jest.",
 "hook_score": 8.91,
-"setup": "Catherine slaps Heathcliff, shocking Linton and provoking a violent reaction from Hareton.",
+"setup": null,
 "moods": [
 "thrilling",
 "romantic"
@@ -10784,7 +10784,7 @@
 "768-0158": {
 "card_text": "“Ah! you are come, are you, Edgar Linton?” she said, with angry animation. “You are one of those things that are ever found when least wanted, and when you are wanted, never! I suppose we shall have plenty of lamentations now—I see we shall—but they can’t keep me from my narrow home out yonder: my resting-place, where I’m bound before spring is over! There it is: not among the Lintons, mind, under the chapel-roof, but in the open air, with a head-stone; and you may please yourself whether you go to them or come to me!”\n\n“Catherine, what have you done?” commenced the master. “Am I nothing to you any more? Do you love that wretch Heath—”\n\n“Hush!” cried Mrs. Linton. “Hush, this moment! You mention that name and I end the matter instantly by a spring from the window!",
 "hook_score": 8.59,
-"setup": "Catherine confronts Edgar Linton, threatening to jump from the window if he mentions Heathcliff.",
+"setup": null,
 "moods": [
 "romantic",
 "dark"
@@ -10807,7 +10807,7 @@
 "768-0188": {
 "card_text": "“Take care, Ellen!” answered Isabella, her eyes sparkling irefully; there was no misdoubting by their expression the full success of her partner’s endeavours to make himself detested. “Don’t put faith in a single word he speaks. He’s a lying fiend! a monster, and not a human being! I’ve been told I might leave him before; and I’ve made the attempt, but I dare not repeat it! Only, Ellen, promise you’ll not mention a syllable of his infamous conversation to my brother or Catherine. Whatever he may pretend, he wishes to provoke Edgar to desperation: he says he has married me on purpose to obtain power over him; and he sha’n’t obtain it—I’ll die first! I just hope, I pray, that he may forget his diabolical prudence and kill me! The single pleasure I can imagine is to die, or to see him dead!”",
 "hook_score": 8.97,
-"setup": "Isabella vows to die rather than let Heathcliff gain power over Edgar.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -10841,7 +10841,7 @@
 "768-0213": {
 "card_text": "No, indeed, indeed, I wouldn’t!” And here Isabella began to cry; but, immediately dashing the water from her lashes, she recommenced. “You asked, what has driven me to flight at last? I was compelled to attempt it, because I had succeeded in rousing his rage a pitch above his malignity. Pulling out the nerves with red hot pincers requires more coolness than knocking on the head. He was worked up to forget the fiendish prudence he boasted of, and proceeded to murderous violence. I experienced pleasure in being able to exasperate him: the sense of pleasure woke my instinct of self-preservation, so I fairly broke free; and if ever I come into his hands again he is welcome to a signal revenge.",
 "hook_score": 8.67,
-"setup": "Isabella cries and confesses she fled after provoking Heathcliff's violent rage.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -10935,7 +10935,7 @@
 "84-0074": {
 "card_text": "My journey was very melancholy. At first I wished to hurry on, for I longed to console and sympathise with my loved and sorrowing friends; but when I drew near my native town, I slackened my progress. I could hardly sustain the multitude of feelings that crowded into my mind. I passed through scenes familiar to my youth, but which I had not seen for nearly six years. How altered every thing might be during that time! One sudden and desolating change had taken place; but a thousand little circumstances might have by degrees worked other alterations, which, although they were done more tranquilly, might not be the less decisive. Fear overcame me; I dared no advance, dreading a thousand nameless evils that made me tremble, although I was unable to define them.",
 "hook_score": 8.65,
-"setup": "Victor Frankenstein returns home, overwhelmed by fear and uncertainty about his family's fate.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -10943,7 +10943,7 @@
 "84-0077": {
 "card_text": "As I said these words, I perceived in the gloom a figure which stole from behind a clump of trees near me; I stood fixed, gazing intently: I could not be mistaken. A flash of lightning illuminated the object, and discovered its shape plainly to me; its gigantic stature, and the deformity of its aspect more hideous than belongs to humanity, instantly informed me that it was the wretch, the filthy dæmon, to whom I had given life. What did he there? Could he be (I shuddered at the conception) the murderer of my brother? No sooner did that idea cross my imagination, than I became convinced of its truth; my teeth chattered, and I was forced to lean against a tree for support. The figure passed me quickly, and I lost it in the gloom. Nothing in human shape could have destroyed the fair child. He was the murderer!",
 "hook_score": 8.69,
-"setup": "Victor Frankenstein sees a monstrous figure, realizing it is the murderer of his brother.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -10959,7 +10959,7 @@
 "84-0092": {
 "card_text": "She paused, weeping, and then continued, “I thought with horror, my sweet lady, that you should believe your Justine, whom your blessed aunt had so highly honoured, and whom you loved, was a creature capable of a crime which none but the devil himself could have perpetrated. Dear William! dearest blessed child! I soon shall see you again in heaven, where we shall all be happy; and that consoles me, going as I am to suffer ignominy and death.”\n\n“Oh, Justine! Forgive me for having for one moment distrusted you. Why did you confess? But do not mourn, dear girl. Do not fear. I will proclaim, I will prove your innocence. I will melt the stony hearts of your enemies by my tears and prayers. You shall not die! You, my playfellow, my companion, my sister, perish on the scaffold! No! No! I never could survive so horrible a misfortune.”",
 "hook_score": 9.09,
-"setup": "Victor mourns Justine, vowing to clear her name and save her from execution.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -11025,7 +11025,7 @@
 "84-0149": {
 "card_text": "Soon after my arrival in the hovel I discovered some papers in the pocket of the dress which I had taken from your laboratory. At first I had neglected them, but now that I was able to decipher the characters in which they were written, I began to study them with diligence. It was your journal of the four months that preceded my creation. You minutely described in these papers every step you took in the progress of your work; this history was mingled with accounts of domestic occurrences. You doubtless recollect these papers. Here they are. Everything is related in them which bears reference to my accursed origin; the whole detail of that series of disgusting circumstances which produced it is set in view; the minutest description of my odious and loathsome person is given, in language which painted your own horrors and rendered mine indelible. I sickened as I read. ‘Hateful day when I received life!’",
 "hook_score": 9.13,
-"setup": "The creature reads Victor's journal, detailing his creation and its horrifying details.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -11066,7 +11066,7 @@
 "84-0167": {
 "card_text": "“You must create a female for me with whom I can live in the interchange of those sympathies necessary for my being. This you alone can do, and I demand it of you as a right which you must not refuse to concede.”\n\nThe latter part of his tale had kindled anew in me the anger that had died away while he narrated his peaceful life among the cottagers, and as he said this I could no longer suppress the rage that burned within me.\n\n“I do refuse it,” I replied; “and no torture shall ever extort a consent from me. You may render me the most miserable of men, but you shall never make me base in my own eyes. Shall I create another like yourself, whose joint wickedness might desolate the world. Begone! I have answered you; you may torture me, but I will never consent.”",
 "hook_score": 9.2,
-"setup": "Victor Frankenstein demands a female companion, angering the narrator who refuses.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -11074,7 +11074,7 @@
 "84-0168": {
 "card_text": "You would not call it murder if you could precipitate me into one of those ice-rifts and destroy my frame, the work of your own hands. Shall I respect man when he condemns me? Let him live with me in the interchange of kindness, and instead of injury I would bestow every benefit upon him with tears of gratitude at his acceptance. But that cannot be; the human senses are insurmountable barriers to our union. Yet mine shall not be the submission of abject slavery. I will revenge my injuries; if I cannot inspire love, I will cause fear, and chiefly towards you my arch-enemy, because my creator, do I swear inextinguishable hatred. Have a care; I will work at your destruction, nor finish until I desolate your heart, so that you shall curse the hour of your birth.”",
 "hook_score": 9.35,
-"setup": "The Creature vows revenge against Victor Frankenstein for his rejection and suffering.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -11115,7 +11115,7 @@
 "84-0198": {
 "card_text": "Man! You may hate, but beware! Your hours will pass in dread and misery, and soon the bolt will fall which must ravish from you your happiness for ever. Are you to be happy while I grovel in the intensity of my wretchedness? You can blast my other passions, but revenge remains—revenge, henceforth dearer than light or food! I may die, but first you, my tyrant and tormentor, shall curse the sun that gazes on your misery. Beware, for I am fearless and therefore powerful. I will watch with the wiliness of a snake, that I may sting with its venom. Man, you shall repent of the injuries you inflict.”\n\n“Devil, cease; and do not poison the air with these sounds of malice. I have declared my resolution to you, and I am no coward to bend beneath words. Leave me; I am inexorable.”\n\n“It is well. I go; but remember, I shall be with you on your wedding-night.”",
 "hook_score": 9.33,
-"setup": "The creature threatens vengeance against Victor for his abandonment and suffering.",
+"setup": null,
 "moods": [
 "dark",
 "thrilling"
@@ -11140,7 +11140,7 @@
 "84-0225": {
 "card_text": "Such was my sentence, and on that night would the dæmon employ every art to destroy me and tear me from the glimpse of happiness which promised partly to console my sufferings. On that night he had determined to consummate his crimes by my death. Well, be it so; a deadly struggle would then assuredly take place, in which if he were victorious I should be at peace and his power over me be at an end. If he were vanquished, I should be a free man. Alas! What freedom? Such as the peasant enjoys when his family have been massacred before his eyes, his cottage burnt, his lands laid waste, and he is turned adrift, homeless, penniless, and alone, but free. Such would be my liberty except that in my Elizabeth I possessed a treasure, alas, balanced by those horrors of remorse and guilt which would pursue me until death.",
 "hook_score": 9.16,
-"setup": "Victor faces his creature, weighing death or freedom against guilt and loss.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -11166,7 +11166,7 @@
 "8492-0043": {
 "card_text": "“Go,” I cried to Louis, “you have ceased to be a menace. You will never marry Constance now, and if you marry any one else in your exile, I will visit you as I did my doctor last night. Mr. Wilde takes charge of you to-morrow.” Then I turned and darted into South Fifth Avenue, and with a cry of terror Louis dropped his belt and sabre and followed me like the wind. I heard him close behind me at the corner of Bleecker Street, and I dashed into the doorway under Hawberk’s sign. He cried, “Halt, or I fire!” but when he saw that I flew up the stairs leaving Hawberk’s shop below, he left me, and I heard him hammering and shouting at their door as though it were possible to arouse the dead.",
 "hook_score": 8.72,
-"setup": "Narrator flees, Louis drops belt and sabre, pursued by Hawberk shouting at his own door.",
+"setup": null,
 "moods": [
 "dark",
 "thrilling"
@@ -11299,7 +11299,7 @@
 "8492-0160": {
 "card_text": "Trent asked: “Who has seen the signals of the Army of the Loire?”\n\n“We are waiting for them,” was the reply.\n\nHe looked toward the north. Suddenly the huge silhouette of the Arc de Triomphe sprang into black relief against the flash of a cannon. The boom of the gun rolled along the quay and the old bridge vibrated.\n\nAgain over by the Point du Jour a flash and heavy explosion shook the bridge, and then the whole eastern bastion of the fortifications blazed and crackled, sending a red flame into the sky.\n\n“Has any one seen the signals yet?” he asked again.\n\n“We are waiting,” was the reply.\n\n“Yes, waiting,” murmured a man behind him, “waiting, sick, starved, freezing, but waiting. Is it a sortie? They go gladly. Is it to starve? They starve. They have no time to think of surrender. Are they heroes,—these Parisians?",
 "hook_score": 9.19,
-"setup": "Trent questions the delay as artillery fire erupts around Paris.",
+"setup": null,
 "moods": [
 "thrilling",
 "dark"
@@ -11342,7 +11342,7 @@
 "8492-0175": {
 "card_text": "“American,” he said, moving toward the door, but the child barred his way.\n\n“I am a Bretonne. My father is up there with the cannon of the marine. He will shoot you if you are a spy.”\n\nThey faced each other for a moment. Then sighing, he bent over and kissed the child. “Pray for France, little one,” he murmured, and she repeated with a pale smile: “For France and you, beau Monsieur.”\n\nHe ran across the street and through the gateway. Once outside, he edged into line and shouldered his way along the road. A corporal passed, looked at him, repassed, and finally called an officer. “You belong to the 60th,” growled the corporal looking at the number on his képi.\n\n“We have no use for Franc-tireurs,” added the officer, catching sight of his black trousers.\n\n“I wish to volunteer in place of a comrade,” said Trent, and the officer shrugged his shoulders and passed on.",
 "hook_score": 8.51,
-"setup": "A Frenchman is challenged by a child who claims his father is a soldier.",
+"setup": null,
 "moods": []
 },
 "8492-0184": {
@@ -11670,7 +11670,7 @@
 "98-0062": {
 "card_text": "Beneath that arch of unmoved and eternal lights; some, so remote from this little earth that the learned tell us it is doubtful whether their rays have even yet discovered it, as a point in space where anything is suffered or done: the shadows of the night were broad and black. All through the cold and restless interval, until dawn, they once more whispered in the ears of Mr. Jarvis Lorry--sitting opposite the buried man who had been dug out, and wondering what subtle powers were for ever lost to him, and what were capable of restoration--the old inquiry:\n\n“I hope you care to be recalled to life?”",
 "hook_score": 8.57,
-"setup": "Mr. Lorry sits with a buried man, wondering if he should be revived.",
+"setup": null,
 "moods": [
 "dark"
 ]
@@ -11742,7 +11742,7 @@
 "98-0193": {
 "card_text": "He was so unlike what he had ever shown himself to be, and it was so sad to think how much he had thrown away, and how much he every day kept down and perverted, that Lucie Manette wept mournfully for him as he stood looking back at her.\n\n“Be comforted!” he said, “I am not worth such feeling, Miss Manette. An hour or two hence, and the low companions and low habits that I scorn but yield to, will render me less worth such tears as those, than any wretch who creeps along the streets. Be comforted! But, within myself, I shall always be, towards you, what I am now, though outwardly I shall be what you have heretofore seen me. The last supplication but one I make to you, is, that you will believe this of me.”",
 "hook_score": 8.58,
-"setup": "Darnay pleads with Lucie to believe his changed heart despite his prison fate.",
+"setup": null,
 "moods": [
 "romantic"
 ]
