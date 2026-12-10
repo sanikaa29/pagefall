@@ -11,6 +11,7 @@
  *
  * Thresholds (WCAG 2.x): 4.5:1 for normal text, 3:1 for icons.
  */
+import { PAPER, coverColors } from '../src/lib/paper.ts';
 import { THEMES, type Pattern } from '../src/lib/themes.ts';
 
 type RGB = [number, number, number];
@@ -65,8 +66,17 @@ for (const [genre, variants] of Object.entries(THEMES)) {
     check(`${name}: button text`, t.onAccent, [hex(t.accent)], 4.5);
     check(`${name}: header/chips`, t.screenInk, screen, 4.5);
     check(`${name}: heart icon`, t.heart, card, 3);
+    const cover = coverColors(t.accent, t.onAccent);
+    check(`${name}: book cover title`, cover.ink, [hex(cover.top), hex(cover.bottom)], 4.5);
   }
 }
 
-console.log(failures ? `\n${failures} check(s) failed` : '\nAll themes pass WCAG AA.');
+// The reader's paper (the same for every genre).
+for (const [scheme, p] of Object.entries(PAPER)) {
+  const page = p.page.map(hex);
+  check(`Paper ${scheme}: book text`, p.ink, page, 4.5);
+  check(`Paper ${scheme}: page numbers, heads`, p.mute, page, 4.5);
+}
+
+console.log(failures ? `\n${failures} check(s) failed` : '\nAll themes, covers and paper pass WCAG AA.');
 process.exit(failures ? 1 : 0);

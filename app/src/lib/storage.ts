@@ -25,6 +25,7 @@ export const KEYS = {
   reading: 'pf-reading', // pages read per day, progress per book, Read shelf
   passages: 'pf-passages', // passages downloaded from the cloud (for offline reading)
   books: 'pf-books', // the cloud's book list (database ids, passage counts)
+  positions: 'pf-positions', // where you are in each book (passage id + character offset)
   outbox: 'pf-outbox', // changes waiting to be sent to the cloud
   syncedUser: 'pf-synced-user', // the account this phone's data was last merged into
 } as const;
@@ -62,10 +63,17 @@ export function applyRemote<T>(key: StorageKey, merge: Merge<T>): void {
   subs?.forEach((fn) => fn(merge));
 }
 
+/** For stores outside React (e.g. positions.ts): hear cloud merges and sign-out wipes. */
+export function listenRemote<T>(key: StorageKey, fn: (merge: Merge<T>) => void): void {
+  const subs = listeners.get(key) ?? new Set();
+  listeners.set(key, subs);
+  subs.add(fn as Listener);
+}
+
 /** Forget everything on this phone (used when signing out). */
 export async function clearLocal(): Promise<void> {
   await AsyncStorage.multiRemove(Object.values(KEYS));
-  for (const key of [KEYS.taste, KEYS.settings, KEYS.reading]) applyRemote(key, null);
+  for (const key of [KEYS.taste, KEYS.settings, KEYS.reading, KEYS.positions]) applyRemote(key, null);
 }
 
 /**

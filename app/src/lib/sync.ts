@@ -28,6 +28,7 @@ import { AppState, Platform } from 'react-native';
 import { useSyncExternalStore } from 'react';
 import { bookIdOf, fetchPassages, loadBooks } from './data';
 import { dayKey, KEEP_DAYS } from './days';
+import { mergePositions, type Positions } from './positions';
 import type { ReadingState } from './reading';
 import type { Settings } from './settings';
 import { applyRemote, clearLocal, KEYS, load, save } from './storage';
@@ -46,6 +47,8 @@ type ProfilePatch = Partial<{
   font: Settings['font'];
   night_mode: Settings['night'];
   daily_goal: number;
+  reader_mode: Settings['readerMode'];
+  reading_positions: Positions;
   streak_count: number;
   last_read_date: string | null;
 }>;
@@ -163,7 +166,15 @@ export const settingsToProfile = (s: Settings): ProfilePatch => ({
   font: s.font,
   night_mode: s.night,
   daily_goal: s.dailyGoal,
+  reader_mode: s.readerMode,
 });
+
+/**
+ * Columns added by a later migration (20261209120000_reader_modes.sql). Until
+ * it has run, the server refuses a change that has them, so they're left out
+ * and the rest of the change still goes through.
+ */
+const NEWER_COLUMNS = ['reader_mode', 'reading_positions'] as const;
 
 // ---- Sending ----------------------------------------------------------------
 
@@ -183,6 +194,11 @@ async function send(op: Op, userId: string): Promise<boolean> {
   } else {
     const row = { ...op.patch, user_id: userId, updated_at: new Date().toISOString() };
     result = await supabase.from('user_profile').upsert(row, { onConflict: 'user_id' });
+    if (result.error && NEWER_COLUMNS.some((col) => col in row && result.error!.message.includes(col))) {
+      const older: Record<string, unknown> = { ...row };
+      for (const col of NEWER_COLUMNS) delete older[col];
+      result = await supabase.from('user_profile').upsert(older, { onConflict: 'user_id' });
+    }
   }
   if (!result.error) return true;
   if (offline(result.status)) return false;
@@ -313,7 +329,9 @@ async function pull(): Promise<void> {
       font: p.font,
       night: p.night_mode,
       dailyGoal: p.daily_goal,
+      readerMode: p.reader_mode ?? s.readerMode ?? 'auto',
     }));
+    if (p.reading_positions) mergePositions(p.reading_positions);
   }
 
   const days: Record<string, string[]> = {};
