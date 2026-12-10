@@ -1,17 +1,10 @@
 /**
- * The feed screen: genre chips on top, then a vertical, snapping list with
- * one passage per screen, over a background themed by the passage's genre.
+ * The feed: genre chips, then a snapping list with one card per screen over a
+ * background themed by the card's genre.
  *
- * It also measures "dwell time", how long each passage stays on screen. Over
- * 4 s counts as reading (+1), under 1.5 s as a quick skip (-0.5). A card on
- * screen for 4 s also counts as a page toward the daily goal. Everything you
- * do is logged to the cloud's reading_events (view with its dwell time, skip,
- * heart, save, continue), tagged with the feed it happened in (For you,
- * All, a genre, a mood) for the Metrics. In the database, each event moves
- * your taste vector, which ranks the next For you page.
- *
- * The cards come from useFeed (lib/feed.ts), 20 at a time: "All" is a
- * shuffle; For you, genres and moods are ranked by the database.
+ * Dwell time is logged with every card (over 4 s = read, under 1.5 s = quick
+ * skip), along with skips, hearts, saves and continues, tagged with the feed
+ * they happened in. Each event moves the taste vector in the database.
  */
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';

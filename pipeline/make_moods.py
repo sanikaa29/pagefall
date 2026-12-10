@@ -1,21 +1,9 @@
 """
-make_moods.py: one vector per mood, for the mood picker.
+Build one vector per mood for the mood picker and write the moods table.
 
-Each mood (Cozy, Dark, Thrilling...) gets a short description written to
-sound like the passages we want. We embed it with gte-small, the same model as
-the passages, so "a mood" becomes a point in the same space and match_feed can
-rank cards by how close they are to it.
+Each mood vector is 40% an embedded description and 60% the average of the
+passages tagged with that mood, centred like the passage vectors.
 
-A description alone is a rough guide (it's written like a summary, not like
-19th-century prose), so once the LLM has tagged passages with moods
-(score_hooks.py), the vector is blended: 40% the description, 60% the average
-of the passages tagged with that mood. Re-run after scoring to refresh them.
-Like the passages, everything is centred (the average passage vector
-subtracted, see embed_passages.py) so moods live in the same space.
-
-Writes the moods table in Supabase.
-
-Run:
     pipeline/.venv/bin/python pipeline/make_moods.py
 """
 

@@ -1,9 +1,9 @@
-# Step 5 (AI layer) scripts: embed_passages.py, score_hooks.py, make_moods.py,
+# AI scripts: embed_passages.py, score_hooks.py, make_moods.py,
 # pick_feed_cards.py. Install into the pipeline venv:
 #   python3 -m venv pipeline/.venv
 #   pipeline/.venv/bin/pip install -r pipeline/requirements-ai.txt
 # Works on Python 3.14 (tested: torch 2.15, sentence-transformers 6.3).
 # score_hooks.py also needs Ollama (https://ollama.com) with: ollama pull qwen3:8b
--r ../requirements.txt
+-r requirements.txt
 sentence-transformers>=6.3
 numpy>=2.0

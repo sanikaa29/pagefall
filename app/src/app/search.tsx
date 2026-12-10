@@ -27,7 +27,7 @@ const EXAMPLES = ['foggy Victorian mystery', 'a storm at sea', 'a ghost in an ol
 
 /** The first ~40 words of a passage, for the result row. */
 const snippet = (text: string) => {
-  const words = text.replace(/\s+/g, ' ').trim().split(' ');
+  const words = text.replace(/--/g, '—').replace(/\s+/g, ' ').trim().split(' ');
   return words.slice(0, 40).join(' ') + (words.length > 40 ? '…' : '');
 };
 

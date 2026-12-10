@@ -1,29 +1,13 @@
 """
-fetch_books.py: Step 1 of the Pagefall data pipeline.
+Download ~50 public-domain English books (7 per genre) from Project Gutenberg.
 
-Picks about 50 popular, English, public-domain books from Project Gutenberg
-(through the free Gutendex API), 7 per genre, and downloads their plain text.
+Books come from the Gutendex API (most-downloaded first), or a backup list of
+Gutenberg IDs when Gutendex is overloaded. A book is kept only if it is prose,
+at least 20,000 words, public domain in the US, and every author died 70+
+years ago (so it is free in the UK and EU too).
 
-How a book gets chosen for a genre:
-  1. Ask Gutendex for books whose Gutenberg *subjects* or *bookshelves* match
-     the genre's topic (e.g. "Horror tales", "Category: Adventure"). Results
-     come back most-downloaded first, so we get the popular ones.
-  2. Keep a book only if it is English, public domain, prose (not poetry or
-     plays), not a duplicate edition, and full-length (at least 20,000 words).
-     "Public domain" means both: Gutenberg marks it public domain in the USA,
-     AND every author died more than 70 years ago, so it is also free in
-     "life + 70 years" countries such as the UK and EU.
-  3. If Gutendex's search times out (it is a free community service and is
-     often overloaded), fill the genre from a short backup list of well-known
-     Gutenberg IDs instead. Their metadata comes straight from Project
-     Gutenberg's own catalog record for each book (gutenberg.org/cache/epub/<id>/pg<id>.rdf)
-     and they go through the same checks.
+Writes data/raw/<id>.txt and data/books.json.
 
-Outputs:
-    data/raw/<gutenberg_id>.txt   one plain-text file per book
-    data/books.json               metadata: id, title, author, genre, URLs, subjects
-
-Run:
     python pipeline/fetch_books.py
 """
 

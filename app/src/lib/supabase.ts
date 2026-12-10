@@ -1,17 +1,9 @@
 /**
- * The Supabase client, and signing in.
+ * The Supabase client and sign-in. The publishable key in app/.env is public
+ * by design; Row Level Security protects each reader's rows.
  *
- * The URL and the publishable key come from app/.env (EXPO_PUBLIC_* variables
- * are built into the app). The publishable key is meant to be public: Row
- * Level Security in the database decides what each signed-in reader may see.
- *
- * Everyone is signed in from the first launch:
- *   - first, anonymously: a real account with no email, so the library can be
- *     saved in the cloud straight away;
- *   - later, optionally, with an email magic link ("Save your library"),
- *     which keeps the same account and makes it reachable from a new phone.
- *
- * The login session is kept in AsyncStorage, so it survives app restarts.
+ * Everyone starts as an anonymous user; adding an email (magic link) keeps the
+ * same account and makes it reachable from another device.
  */
 import 'react-native-url-polyfill/auto'; // supabase-js needs the URL class, which React Native lacks
 import AsyncStorage from '@react-native-async-storage/async-storage';

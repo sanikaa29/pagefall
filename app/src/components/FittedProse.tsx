@@ -1,25 +1,10 @@
 /**
- * A card's passage text, sized to its box: it always ends on a full sentence
- * and never needs a "…".
+ * A card's text, fitted to its box and always ending on a full sentence.
  *
- * The pipeline's card_text (100-160 words) fits a big phone. On a small phone,
- * or with a larger text size, it may not. So we measure the text against its
- * box and, if it's too tall:
- *
- *   1. Shrink the font a little if the card would show fewer than TARGET_WORDS
- *      (too thin to hook anyone), never below the minimum for the reader's
- *      Text size (prose.min). First a guess from the overflow; then, if the
- *      finished card (step 2) is still under TARGET_WORDS, smaller again by
- *      however much those missing words need (area grows with size²).
- *   2. Still too tall? Drop whole sentences, as few as possible:
- *        - Normally from the start, to keep the cliffhanger ending.
- *        - For a book's opening passage from the end, to keep its (often
- *          famous) first line.
- *      We search for the smallest number of sentences to drop: a first guess
- *      from the measured overflow, then narrowing down between "dropped too
- *      few" (overflows) and "dropped enough" (fits), one measurement per try.
- *      The card must end on a finished sentence, so when trimming from the
- *      end we never stop after "…he said:".
+ * If the text is too tall: first shrink the font (never below the reader's
+ * minimum for their text size) so the card keeps ~90 words, then drop as few
+ * whole sentences as needed, from the start (keeping the cliffhanger) or,
+ * for a book's opening passage, from the end (keeping the first line).
  */
 import { useMemo, useState } from 'react';
 import { StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';

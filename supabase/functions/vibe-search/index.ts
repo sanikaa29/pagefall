@@ -1,27 +1,14 @@
 /**
- * vibe-search: turns a search like "foggy Victorian mystery" into the
- * closest passages.
+ * vibe-search: embeds a query ("foggy Victorian mystery") with the built-in
+ * gte-small model, wrapped as "A scene from a classic novel: …" and centred
+ * like the passages (embedding_mean.json), then calls search_passages() as
+ * the signed-in reader.
  *
- * 1. Embeds the query with gte-small, the model built into Supabase Edge
- *    Functions (Supabase.ai). It's the same model the pipeline used for every
- *    passage (pipeline/embed_passages.py), with the same settings (mean
- *    pooling, normalised), so the query lands in the same space as the books.
- *    Two tweaks that make short queries work much better (tested in the
- *    pipeline): the query is wrapped as "A scene from a classic novel: …",
- *    and it's centred like the passages (minus the average passage vector,
- *    embedding_mean.json, written by embed_passages.py).
- * 2. Calls search_passages() in the database (HNSW index, nearest passages,
- *    no endings, at most 2 per book), as the signed-in reader.
+ * POST { "query": string, "limit"?: number, "genres"?: string[] }
+ *   -> { "results": [{ "id": "2852-0071", "similarity": 0.83 }] }
  *
- * Free: Edge Functions and the built-in model are part of Supabase's free
- * plan (500,000 calls a month); no AI service, no API key.
- *
- * Request:  POST { "query": "foggy Victorian mystery", "limit": 12, "genres": ["Mystery"] }
- * Response: { "results": [{ "id": "2852-0071", "similarity": 0.83 }, ...] }
- *
- * Deploy: npx supabase functions deploy vibe-search --no-verify-jwt
- * (the function checks the caller's session itself, which works with both
- * old and new Supabase keys).
+ * Deploy: npx supabase functions deploy vibe-search --remote=<ref> --yes
+ * (verify_jwt is off; the function checks the session itself).
  */
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import mean from './embedding_mean.json' with { type: 'json' };

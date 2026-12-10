@@ -1,19 +1,7 @@
 /**
- * A book's cover, designed in code: no downloaded images. The genre's theme
- * gives the colours (paper.ts coverColors: its accent, deepened, with the
- * contrast-checked button text colour for the type), and each genre has its
- * own emblem made only of SVG shapes:
- *
- *   Mystery    a magnifying glass over a keyhole
- *   Horror     a full moon over a crooked house and bare branches, with bats
- *   Romance    two interlaced rings and a heart
- *   Adventure  a compass rose over waves
- *   Sci-fi     a ringed planet, a moon and stars
- *   Fantasy    a castle on a hill under a crescent moon
- *   Classic    a laurel wreath around a diamond
- *
- * Layout: a double frame, "GENRE · YEAR" at the top, the emblem, then the
- * title (sized to its length) and the author.
+ * A book cover drawn in code: the genre's colours (paper.ts coverColors), a
+ * double frame, "GENRE · YEAR", a genre emblem made of SVG shapes, then the
+ * title and author.
  */
 import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, Text, View } from 'react-native';

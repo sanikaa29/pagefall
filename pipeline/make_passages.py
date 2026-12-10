@@ -1,21 +1,10 @@
 """
-make_passages.py: Step 2 of the Pagefall data pipeline.
+Split each book into ~250-word passages.
 
-Turns each raw Gutenberg book into a list of ~250-word passages ("reels").
+Strips the Gutenberg header and footer, unwraps hard line breaks, skips front
+and end matter, and packs paragraphs into passages without crossing chapters
+or cutting sentences. Writes data/passages.json.
 
-For every book in data/books.json it:
-  1. strips the Project Gutenberg license header and footer,
-  2. splits the text into paragraphs (unwrapping Gutenberg's hard line breaks),
-  3. skips front matter (title page, table of contents, preface, ...) by
-     finding the first real chapter heading that is followed by prose,
-  4. cuts end matter ("THE END", footnotes, transcriber's notes),
-  5. packs paragraphs into ~250-word passages without crossing chapters and
-     never cutting a sentence in half.
-
-Output: data/passages.json, a list of
-    {id, book_id, title, author, genre, position, chapter_hint, word_count, text}
-
-Run:
     python pipeline/make_passages.py
 """
 

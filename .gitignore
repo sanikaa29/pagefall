@@ -32,11 +32,17 @@ data/embedding_ids.json
 supabase/.temp/
 supabase/.branches/
 
+# --- Logs ---
+*.log
+
 # --- OS / editor ---
 .DS_Store
+Thumbs.db
 .vscode/
 .idea/
-data/ai/*.log
+*.swp
 
-# Notes for Claude Code (kept locally, not published)
+# --- AI assistant files (kept locally) ---
 CLAUDE.md
+AGENTS.md
+.claude/

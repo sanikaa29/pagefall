@@ -1,19 +1,9 @@
 /**
- * The phone's copy of everything (the local cache).
- *
- * Every record (taste, settings, reading progress, cached passages, the sync
- * outbox) is saved here with `load` / `save`, in AsyncStorage (localStorage
- * on the web). The app always reads and writes this copy first, so it works
- * the same offline.
- *
- * The cloud copy lives in Supabase; sync.ts keeps the two in step:
- *   phone -> cloud  each change is also queued in an outbox and sent when online
- *   cloud -> phone  `applyRemote` merges what the cloud has into a record, and
- *                   the screen showing it updates
- *
- * `usePersistedState` is a useState that loads its value once at startup,
- * saves it after every change and accepts those cloud merges; the providers
- * in taste.tsx, settings.tsx and reading.tsx are built on it.
+ * The device copy of everything, in AsyncStorage (localStorage on the web).
+ * The app always reads and writes here first, so it works offline; sync.ts
+ * sends changes to the cloud and merges cloud data back with applyRemote.
+ * usePersistedState is a useState that loads once, saves on change and
+ * accepts those merges.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useRef, useState } from 'react';

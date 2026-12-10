@@ -2,20 +2,54 @@
 
 <h1 align="center">Pagefall</h1>
 
-<p align="center"><b>Scroll stories like Reels: swipe through passages from classic books, and when one hooks you, keep reading the whole book.</b></p>
+<p align="center"><b>Scroll classic books like Reels. When a passage hooks you, keep reading the whole book.</b></p>
 
-<p align="center"><a href="https://sanikaa29.github.io/pagefall/"><b>Open the live app →</b></a></p>
+<p align="center"><a href="https://sanikaa29.github.io/pagefall/"><b>Try the live app →</b></a></p>
 
-Every swipe shows a 100–160-word passage from a different public-domain book, cut to end on a
-cliffhanger. Tap **Continue reading** and the full book opens at that exact spot, in a reader that
-feels like a real book (scroll, single page or two-page spread). The more you read, the better the
-**For you** feed gets: a taste vector learns from how long you stay, what you skip, save, heart and
-continue. You can also pick a mood ("cozy", "dark", "mind-bending") or search by vibe ("a foggy
-Victorian mystery").
+<p align="center">
+  <img src="docs/images/feed-card.jpg" width="200" alt="A feed card">
+  <img src="docs/images/mood-picker.jpg" width="200" alt="The mood picker">
+  <img src="docs/images/vibe-search.jpg" width="200" alt="Vibe search">
+  <img src="docs/images/onboarding.jpg" width="200" alt="Picking genres on first run">
+</p>
 
-49 books, 22,223 passages and 1,470 hand-picked-by-AI feed cards, all from
-[Project Gutenberg](https://www.gutenberg.org). Everything in the stack is free: open models run
-locally, the backend is Supabase's free tier and the site is GitHub Pages.
+## Why I built this
+
+I built Pagefall because I kept reaching for short-video apps when I meant to read. The swipe
+itself isn't the problem: it's a great way to sample things. So I wondered what would happen if
+the thing you swiped through were the best moments of great books, each one ending on a
+cliffhanger, with the whole book one tap away.
+
+It was also a chance to build a real recommender end to end with only free, open tools: local
+embeddings, a local LLM for judging what makes a passage gripping, and Postgres doing the vector
+search.
+
+## Features
+
+- **A swipe feed of cliffhangers.** 1,470 passages from 49 public-domain classics, each cut to end
+  on the line that makes you want more, with a one-line setup for context.
+- **For you, moods and vibe search.** A taste vector learns from what you read, skip, save and
+  love. You can also pick a mood ("cozy", "dark", "mind-bending") or search for a vibe like "a
+  storm at sea".
+- **A reader that feels like a book.** Continue reading opens the full book at that exact spot:
+  a cover, chapter openings, page numbers and page turns, as a scroll, a single page or a two-page
+  spread.
+- **A bookshelf, streaks and goals.** Saved, liked, read and completed books on a wooden shelf, a
+  daily page goal and a streak.
+- **Works offline, syncs everywhere.** Everything is kept on the device first and synced to your
+  account. You start as a guest and can add an email later.
+- **Comfortable to read.** Light, dark and a warm night mode, text sizes, and a dyslexia-friendly
+  font, all checked for WCAG AA contrast.
+
+<p align="center">
+  <img src="docs/images/reader-spread.jpg" width="820" alt="The two-page reader on desktop">
+</p>
+<p align="center">
+  <img src="docs/images/reader-cover.jpg" width="200" alt="A book cover drawn in code">
+  <img src="docs/images/reader-night.jpg" width="200" alt="Night mode in the reader">
+  <img src="docs/images/dark-card.jpg" width="200" alt="A card in dark mode">
+  <img src="docs/images/bookshelf.jpg" width="200" alt="The bookshelf">
+</p>
 
 ## Architecture
 
@@ -117,6 +151,19 @@ git clone https://github.com/sanikaa29/pagefall.git
 cd pagefall/app && npm install && npx expo start   # press w for the web
 ```
 
-This runs on a bundled sample of cards. To use your own backend, run `supabase/migrations/` in a
-free Supabase project, fill in `app/.env` and `pipeline/.env` from the `.example` files, then run
-the scripts in `pipeline/`.
+This runs on a bundled sample of cards. To use your own backend, set up a free Supabase project
+([supabase/README.md](supabase/README.md)), fill in `app/.env` and `pipeline/.env` from the
+`.example` files, and run the data pipeline ([pipeline/README.md](pipeline/README.md)).
+
+## About me
+
+I'm **Sanika Ajgaonkar**. I built Pagefall from the data pipeline to the app, and I'd love to hear
+what you think.
+
+- LinkedIn: [your LinkedIn](https://www.linkedin.com/in/your-profile)
+- Portfolio: [your portfolio](https://your-portfolio.example)
+
+## License
+
+The code is [MIT](LICENSE). The book texts are public domain, from
+[Project Gutenberg](https://www.gutenberg.org).

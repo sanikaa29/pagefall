@@ -1,28 +1,11 @@
 /**
- * One full-screen "page" in the feed, styled with its genre's theme:
+ * One full-screen feed card in its genre's theme: colour band, genre and
+ * reading time, the AI setup line, the passage, an icon rail (heart, save,
+ * share) and Skip / Continue reading. Double-tap the text to heart it.
  *
- *   ┌──────────────────────────────┐
- *   │▔▔▔▔▔▔▔▔ colour band ▔▔▔▔▔▔▔▔▔│
- *   │ Horror · about 1 min read     │
- *   │ A setup line from the AI…     │  (or the chapter, on older cards)
- *   │ passage text…            ♥    │  ← icon column: Heart, Save, Share
- *   │                          ⌑    │
- *   │                          ↗    │
- *   │ Dracula · Bram Stoker         │
- *   │ [ Skip ] [ Continue reading ] │
- *   └──────────────────────────────┘
- *
- * Double-tapping anywhere on the text hearts the passage with a pop animation.
- *
- * A scrollable text box inside a vertically swiping feed would fight the
- * swipe, so the card shows `card_text` (a 100-160 word "cliffhanger" window
- * picked by the pipeline), and FittedProse trims whole sentences if even that
- * doesn't fit. The reader shows the full passage.
- *
- * Step 5: AI-picked cards have a `setup` line (one spoiler-free sentence of
- * context from the local LLM, e.g. "A young lawyer arrives at a count's
- * castle in the Carpathians.") shown in place of the chapter line, and their
- * card_text ends on the sentence the LLM chose as the cliffhanger.
+ * Cards show card_text (a 100-160 word window ending on a cliffhanger) and
+ * FittedProse trims whole sentences if it doesn't fit, so the card never
+ * scrolls inside the swiping feed.
  */
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRef, useState } from 'react';

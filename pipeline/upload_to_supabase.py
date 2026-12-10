@@ -1,23 +1,12 @@
 """
-upload_to_supabase.py: loads the catalogue (books + passages) into Supabase.
+Upload books and passages to Supabase with the service_role key (pipeline/.env).
 
-Reads data/books.json and data/passages.json (run fetch_books.py and
-make_passages.py first), picks the feed cards and their card_text with the same
-rules as make_feed_sample.py, and upserts everything through Supabase's REST
-API using the service_role key from pipeline/.env.
+Upserts on natural keys, so it is safe to re-run; columns it doesn't send
+(embedding) are left alone. Feed cards come from data/feed_cards.json when it
+exists.
 
-Safe to re-run: rows are upserted on their natural keys (books on
-gutenberg_id, passages on id), so running it twice changes nothing, and a
-re-run after changing the pipeline updates rows in place. Columns this script
-doesn't send (embedding, from embed_passages.py) are left untouched.
-
-Step 5: once pick_feed_cards.py has written data/feed_cards.json, the feed
-cards, their card_text, hook_score, setup line and moods come from that file
-(the AI's picks) instead of the old rule, so a re-run doesn't undo them.
-
-Run:
-    python pipeline/upload_to_supabase.py            # upload
-    python pipeline/upload_to_supabase.py --dry-run  # just show what it would send
+    python pipeline/upload_to_supabase.py
+    python pipeline/upload_to_supabase.py --dry-run
 """
 
 from __future__ import annotations
@@ -37,7 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ENV_FILE = Path(__file__).resolve().parent / ".env"
 BOOKS_JSON = ROOT / "data" / "books.json"
 PASSAGES_JSON = ROOT / "data" / "passages.json"
-FEED_CARDS = ROOT / "data" / "feed_cards.json"  # Step 5: the AI's picks (pick_feed_cards.py)
+FEED_CARDS = ROOT / "data" / "feed_cards.json"  # the AI's picks (pick_feed_cards.py)
 
 HOOKS_PER_BOOK = 30  # feed cards per book in the database (the app bundle has 13)
 BATCH_SIZE = 500     # rows per request

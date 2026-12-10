@@ -1,17 +1,9 @@
 """
-mood_tags.py: turns the LLM's raw 0-9 mood ratings into mood tags.
+Turn the LLM's 0-9 mood ratings into tags, relative to each mood.
 
-score_hooks.py saves, for every scored passage, a 0-9 rating per mood
-("mood_ratings"). Its first tagging rule (rating > 4.5) didn't work: the model
-rates almost every hook as thrilling (median 7.8), so "thrilling" ended up on
-99% of feed cards, and cozy ratings are so low it was on 2.
-
-So tags are RELATIVE to each mood's own spread: a passage gets a mood if it's
-in the top 18% of all scored passages for that mood (ties, e.g. the many
-thrilling 9s, broken by hook_score) AND its rating is at least 3 out of 9, so a
-mood the model rarely sees (cozy) isn't handed to passages rated 1. A passage
-keeps at most 3 moods and may have none. No rescoring needed: re-run
-pick_feed_cards.py and make_moods.py, which both use this.
+A passage gets a mood if it is in the top 18% of scored passages for it (ties
+broken by hook_score) and rated at least 3/9; at most 3 moods. A fixed cut-off
+put "thrilling" on 99% of cards and "cozy" on 2%.
 """
 
 from __future__ import annotations

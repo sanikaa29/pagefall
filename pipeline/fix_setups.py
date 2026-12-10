@@ -1,33 +1,15 @@
 """
-fix_setups.py: rewrites and fact-checks the setup line of every feed card.
+Rewrite and fact-check the setup line of every feed card.
 
-The setup line is the one-sentence "what's going on" shown above a card. The
-first lines came from score_hooks.py, where the model wrote them alongside its
-scores and sometimes used its own (wrong) memory of the book: "Dorian
-confesses his secret love to Basil" over a passage where Dorian tells Lord
-Henry about Sibyl Vane, or Stubb called the captain of the Pequod.
+1. Write a line from the card text only (no outside knowledge, <= 15 words).
+2. Check it with a second call ({"consistent", "reason"}).
+3. On failure, write once more with the reason; if that fails too, hide it.
 
-For each card in data/feed_cards.json (from pick_feed_cards.py), using the
-card's own text (what the reader sees):
-  1. WRITE a new line with a strict prompt: only names, relationships and
-     events in the text; no outside knowledge of the book; unknown people are
-     described generically ("a young man"); at most 15 words (asks for 12); no spoilers.
-     A line that runs long is sent back to be shortened first (up to twice).
-  2. CHECK it: a second call gets the text and the line and answers
-     {"consistent": true/false, "reason": ...}. A line still over 15 words fails.
-  3. If it fails, WRITE again (told why the first failed) and CHECK again.
-     If that fails as well, the card gets no setup line: none is better
-     than a wrong one.
+Resumable; results in data/ai/setups.jsonl (status passed / regenerated /
+hidden), which pick_feed_cards.py uses.
 
-Results go to data/ai/setups.jsonl (committed), one line per card:
-status "passed" | "regenerated" | "hidden", and setup (null when hidden).
-Resumable: cards already in the file are skipped. pick_feed_cards.py reads
-the file and uses these lines in place of the scorer's.
-
-Run (Ollama running, `ollama pull qwen3:8b` done):
     pipeline/.venv/bin/python -u pipeline/fix_setups.py | tee -a data/ai/fix_setups.log
-    pipeline/.venv/bin/python pipeline/fix_setups.py --limit 20   # a quick test
-    pipeline/.venv/bin/python pipeline/fix_setups.py --report     # counts + 20 random cards
+    pipeline/.venv/bin/python pipeline/fix_setups.py --report   # counts + 20 random cards
 """
 
 from __future__ import annotations
