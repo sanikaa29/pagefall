@@ -191,7 +191,7 @@ from reading signals (dwell time, quick skips, saves, continues).
    - Screenshots in `docs/screenshots/reader/` (small phone, large phone portrait + landscape,
      tablet, desktop; all three modes; night).
 6. **Extras** (later): "Catch me up" summaries, quote cards, audio mode.
-7. **Public launch** (in progress):
+7. ✅ **Public launch**:
    - Web app on GitHub Pages: https://sanikaa29.github.io/pagefall/ via `.github/workflows/deploy-web.yml`
      (repo secrets `EXPO_PUBLIC_SUPABASE_URL` + `EXPO_PUBLIC_SUPABASE_ANON_KEY`; the workflow sets
      `experiments.baseUrl` to `/pagefall` and copies `index.html` to `404.html` for deep links).
@@ -204,6 +204,12 @@ from reading signals (dwell time, quick skips, saves, continues).
    - Errors: `lib/errors.ts` (friendly sign-in errors; free-tier email + guest limits),
      `StatusBanner` on the feed (offline / sign-in limit), `SyncStatus.trouble`.
    - README rewritten (pitch, live link, architecture, stack, how the AI works, run locally).
+   - Feed fixes found on the live site: ranked feeds start with the spinner as the list's empty
+     state and `overflow-anchor: none` on the web (a footer on screen when the first cards arrived
+     made Chrome's scroll anchoring open the feed at its end and loop on match_feed); the next page
+     loads only within 6 cards of the end (`loadNearEnd`). Metrics wait for the guest sign-in.
+   - Tested live on phone (390x844, touch) and desktop (1440x900): onboarding -> seeded For you,
+     reader + deep-link reload, two-page spread, vibe search, magic-link redirect, no errors.
 
 ## Recommender (target design)
 - Score = cosine(user_vector, passage_vector) + hook_score weight + exploration bonus.
