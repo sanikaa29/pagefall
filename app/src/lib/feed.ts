@@ -138,5 +138,7 @@ export function useFeed(filter: FeedFilter) {
     [requestPage],
   );
 
-  return { items, hasMore, loading: rankedOn && ranked.loading, loadMore, reorder };
+  // A ranked feed that couldn't reach the server (showing the phone's own cards instead).
+  const offline = isRanked(filter) && ranked?.filter === filter && ranked.offline;
+  return { items, hasMore, loading: rankedOn && ranked.loading, offline, loadMore, reorder };
 }

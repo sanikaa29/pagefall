@@ -11,7 +11,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0f4f4e",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -20,7 +20,12 @@
     },
     "web": {
       "favicon": "./assets/favicon.png",
-      "bundler": "metro"
+      "bundler": "metro",
+      "name": "Pagefall",
+      "shortName": "Pagefall",
+      "description": "Swipe through passages from classic books; tap Continue reading to open the whole book.",
+      "themeColor": "#0f4f4e",
+      "backgroundColor": "#0f4f4e"
     },
     "plugins": [
       [
@@ -31,7 +36,19 @@
       ],
       "expo-status-bar",
       "expo-font",
-      "expo-splash-screen"
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#0f4f4e",
+          "dark": {
+            "image": "./assets/splash-icon.png",
+            "backgroundColor": "#0a3433"
+          }
+        }
+      ]
     ],
     "scheme": "pagefall"
   }

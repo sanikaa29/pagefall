@@ -32,7 +32,8 @@ import { mergePositions, type Positions } from './positions';
 import type { ReadingState } from './reading';
 import type { Settings } from './settings';
 import { applyRemote, clearLocal, KEYS, load, save } from './storage';
-import { cloudEnabled, ensureSignedIn, supabase } from './supabase';
+import type { Trouble } from './errors';
+import { cloudEnabled, ensureSignedIn, lastSignInTrouble, supabase } from './supabase';
 import type { EventSource } from './ai';
 import type { TasteState } from './taste';
 
@@ -76,9 +77,10 @@ export type SyncStatus = {
   pending: number; // changes waiting in the outbox
   online: boolean | null; // did the last attempt reach the cloud? null = not tried yet
   lastSynced: number | null; // when everything last got through (ms)
+  trouble: Trouble; // why the cloud can't be reached: offline, or the free tier's sign-in limit
 };
 
-let status: SyncStatus = { userId: null, email: null, pending: 0, online: null, lastSynced: null };
+let status: SyncStatus = { userId: null, email: null, pending: 0, online: null, lastSynced: null, trouble: null };
 const watchers = new Set<() => void>();
 const setStatus = (change: Partial<SyncStatus>) => {
   status = { ...status, ...change };
@@ -245,7 +247,7 @@ function flush(): Promise<boolean> {
       setStatus({ online: true });
       return true;
     } catch {
-      setStatus({ online: false });
+      setStatus({ online: false, trouble: 'offline' });
       return false;
     } finally {
       flushing = null;
@@ -431,7 +433,7 @@ export function syncNow(): Promise<void> {
   syncing ??= (async () => {
     try {
       const userId = await ensureSignedIn();
-      if (!userId) return setStatus({ online: false });
+      if (!userId) return setStatus({ online: false, trouble: lastSignInTrouble ?? 'offline' });
       const { data } = await supabase.auth.getSession();
 
       await outboxReady;
@@ -447,9 +449,9 @@ export function syncNow(): Promise<void> {
       setStatus({ userId, email: data.session?.user.email || null });
       if (!(await flush())) return;
       await pull();
-      setStatus({ online: true, lastSynced: Date.now() });
+      setStatus({ online: true, lastSynced: Date.now(), trouble: null });
     } catch {
-      setStatus({ online: false });
+      setStatus({ online: false, trouble: 'offline' });
     } finally {
       syncing = null;
     }

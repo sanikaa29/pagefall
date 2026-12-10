@@ -191,6 +191,19 @@ from reading signals (dwell time, quick skips, saves, continues).
    - Screenshots in `docs/screenshots/reader/` (small phone, large phone portrait + landscape,
      tablet, desktop; all three modes; night).
 6. **Extras** (later): "Catch me up" summaries, quote cards, audio mode.
+7. **Public launch** (in progress):
+   - Web app on GitHub Pages: https://sanikaa29.github.io/pagefall/ via `.github/workflows/deploy-web.yml`
+     (repo secrets `EXPO_PUBLIC_SUPABASE_URL` + `EXPO_PUBLIC_SUPABASE_ANON_KEY`; the workflow sets
+     `experiments.baseUrl` to `/pagefall` and copies `index.html` to `404.html` for deep links).
+     Magic links use `window.location.origin + EXPO_BASE_URL` on the web (`redirectUrl`).
+   - Icon C (open book, page turning, genre band) in `app/assets/` (`icon.svg` is the source),
+     splash on `#0f4f4e`.
+   - First run: `app/welcome.tsx` asks for 2-3 genres; migration `20261210120000_seed_taste.sql`
+     (`seed_taste`) starts the taste vector from them; the feed then opens on For you and retries the
+     seed when back online (`settings.onboarded / favoriteGenres / tasteSeeded`, device only).
+   - Errors: `lib/errors.ts` (friendly sign-in errors; free-tier email + guest limits),
+     `StatusBanner` on the feed (offline / sign-in limit), `SyncStatus.trouble`.
+   - README rewritten (pitch, live link, architecture, stack, how the AI works, run locally).
 
 ## Recommender (target design)
 - Score = cosine(user_vector, passage_vector) + hook_score weight + exploration bonus.
