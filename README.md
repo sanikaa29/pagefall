@@ -74,16 +74,41 @@ HNSW index) and one small Edge Function for search, so it fits comfortably in fr
 
 ## How the AI works
 
-1. **Embeddings.** Every passage gets a 384-d vector from gte-small, run locally. Vectors are
-   mean-centred, because old prose all points the same way and similarities were squeezed together.
-2. **Hook scores.** Qwen3 8B rates each candidate passage 0–9 for tension, curiosity, clarity and
-   prose. The score is the expected value from the model's token probabilities, which avoids
-   "everything is a 7". The top 30 per book become feed cards, each ending on a cliffhanger.
-3. **Setup lines.** Each card's one-line context is written from the card text only. A second LLM
-   call checks it, and a name check hides any line that mentions someone not in the card.
-4. **Recommender.** Your taste vector starts from the genres you pick and moves with every read,
-   skip, save, heart and continue. `match_feed` ranks cards by 0.7 × similarity + 0.3 × hook score,
-   with ~15% exploration and no repeats.
+**1. Embeddings: what each passage is about.** Every passage gets a 384-number vector from
+gte-small. Old prose all leans the same way, which squeezed every similarity into 0.83–0.84, so
+vectors are **mean-centred** (the average passage vector is subtracted, then re-normalised). The
+same correction is applied to moods and search queries, which made short searches like "pirates"
+work.
+
+**2. Calibrated hook scoring: which passages make you want more.** Asking an LLM for "a score out
+of 10" gives almost everything a 7 or 8. Instead, Qwen3 rates tension, curiosity, standalone
+clarity and prose (and each mood) from 0 to 9 with a JSON schema, and the score is the **expected
+value from the model's token probabilities**, not the single most likely digit. That spreads the
+scores out. About 80 candidates per book are rated (3,919 passages); the best 30 per book become
+feed cards, spoilers are dropped, and each card is cut to end on the sentence the model picked as
+the cliffhanger. Mood tags are relative: a card gets "cozy" if it's in the top 18% for cozy.
+
+**3. Fact-checked setup lines: context without making things up.** Each card has a one-line setup
+("Holmes reveals the murderer's traits to Lestrade, who remains skeptical"). Small models like to
+fill in names from what they "know" about the book, so the line is:
+1. written from the card text alone, with a strict prompt;
+2. checked by a second LLM call (`{consistent, reason}`), rewritten once if it fails, hidden if it
+   fails again;
+3. then a deterministic check: every capitalised name in the line must appear in that card's text,
+   or the line is hidden.
+
+No line is better than a wrong one: 1,094 of 1,470 cards show a line.
+
+**4. Taste vector + `match_feed`: the recommender.** Each reader has one taste vector in Postgres.
+It starts from the 2–3 genres picked on first run (`seed_taste`), and a trigger nudges it with
+every reading event: toward a passage you read for 4+ s (+1), save (+2), heart (+2.5) or continue
+(+3), away from a quick skip (−0.5). `match_feed()` ranks feed cards by
+
+> 0.7 × similarity to your taste (rescaled) + 0.3 × hook score
+
+with at most 2 cards per book per page, ~15% exploration from genres outside your top two, and no
+repeats of cards seen in the last week. Moods rank by the mood's vector instead of yours. Settings
+› Metrics compares For you with the random "All" feed (continue rate, dwell time, skip rate).
 
 ## Run it locally
 
