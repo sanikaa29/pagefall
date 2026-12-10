@@ -37,3 +37,6 @@ supabase/.branches/
 .vscode/
 .idea/
 data/ai/*.log
+
+# Notes for Claude Code (kept locally, not published)
+CLAUDE.md
