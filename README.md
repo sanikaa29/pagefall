@@ -141,8 +141,8 @@ This runs on a bundled sample of cards. To use your own backend, set up a free S
 I'm **Sanika Ajgaonkar**. I built Pagefall from the data pipeline to the app, and I'd love to hear
 what you think.
 
-- LinkedIn: [your LinkedIn](https://www.linkedin.com/in/your-profile)
-- Portfolio: [your portfolio](https://your-portfolio.example)
+- LinkedIn: [linkedin.com/in/sanikaa29](https://www.linkedin.com/in/sanikaa29/)
+- Portfolio: [sanikaajgaonkar.vercel.app](https://sanikaajgaonkar.vercel.app/)
 
 ## License
 
