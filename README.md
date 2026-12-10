@@ -1,17 +1,8 @@
-<p align="center"><img src="app/assets/icon.png" width="96" alt="Pagefall icon"></p>
-
 <h1 align="center">Pagefall</h1>
 
 <p align="center"><b>Scroll classic books like Reels. When a passage hooks you, keep reading the whole book.</b></p>
 
 <p align="center"><a href="https://sanikaa29.github.io/pagefall/"><b>Try the live app →</b></a></p>
-
-<p align="center">
-  <img src="docs/images/feed-card.jpg" width="200" alt="A feed card">
-  <img src="docs/images/mood-picker.jpg" width="200" alt="The mood picker">
-  <img src="docs/images/vibe-search.jpg" width="200" alt="Vibe search">
-  <img src="docs/images/onboarding.jpg" width="200" alt="Picking genres on first run">
-</p>
 
 ## Why I built this
 
@@ -40,16 +31,6 @@ search.
   account. You start as a guest and can add an email later.
 - **Comfortable to read.** Light, dark and a warm night mode, text sizes, and a dyslexia-friendly
   font, all checked for WCAG AA contrast.
-
-<p align="center">
-  <img src="docs/images/reader-spread.jpg" width="820" alt="The two-page reader on desktop">
-</p>
-<p align="center">
-  <img src="docs/images/reader-cover.jpg" width="200" alt="A book cover drawn in code">
-  <img src="docs/images/reader-night.jpg" width="200" alt="Night mode in the reader">
-  <img src="docs/images/dark-card.jpg" width="200" alt="A card in dark mode">
-  <img src="docs/images/bookshelf.jpg" width="200" alt="The bookshelf">
-</p>
 
 ## Architecture
 
