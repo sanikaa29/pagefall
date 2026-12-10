@@ -112,59 +112,21 @@ repeats of cards seen in the last week. Moods rank by the mood's vector instead 
 
 ## Run it locally
 
-You need Node 22+, and Python 3.12+ for the pipeline.
-
 ```bash
 git clone https://github.com/sanikaa29/pagefall.git
-cd pagefall/app
-npm install
+cd pagefall/app && npm install
 npx expo start      # press w for the web, or scan the QR code with Expo Go
 ```
 
-That runs on the bundled sample of 637 cards, with everything kept on the device. To connect your
-own backend:
-
-1. Create a free [Supabase](https://supabase.com) project. In Authentication, turn on **Anonymous**
-   and **Email** sign-ins and add `http://localhost:8081` to the redirect URLs.
-2. Run the files in `supabase/migrations/` in order in the SQL Editor.
-3. Copy `app/.env.example` to `app/.env` (Project URL + the `sb_publishable_` key) and
-   `pipeline/.env.example` to `pipeline/.env` (Project URL + the `sb_secret_` key). Both files are
-   gitignored; the secret key is only for the pipeline, never the app.
-4. Build and upload the data:
+This runs on a bundled sample of 637 cards, kept on the device. To use your own free Supabase
+project, run `supabase/migrations/` in its SQL Editor, copy `app/.env.example` to `app/.env`
+(URL + `sb_publishable_` key) and `pipeline/.env.example` to `pipeline/.env` (URL + `sb_secret_`
+key, pipeline only), then upload the data:
 
 ```bash
-python3 -m venv pipeline/.venv
-pipeline/.venv/bin/pip install -r requirements.txt -r pipeline/requirements-ai.txt
-
-pipeline/.venv/bin/python pipeline/fetch_books.py        # ~50 books from Gutendex
-pipeline/.venv/bin/python pipeline/make_passages.py      # -> data/passages.json
-pipeline/.venv/bin/python pipeline/upload_to_supabase.py # books + passages
-pipeline/.venv/bin/python pipeline/embed_passages.py     # gte-small vectors (~2 min on Apple silicon)
-
-ollama pull qwen3:8b
-caffeinate -ims pipeline/.venv/bin/python pipeline/score_hooks.py  # hours; resumable
-pipeline/.venv/bin/python pipeline/pick_feed_cards.py
-pipeline/.venv/bin/python pipeline/fix_setups.py         # setup lines + fact-check; resumable
-pipeline/.venv/bin/python pipeline/pick_feed_cards.py    # again, to use the checked lines
-pipeline/.venv/bin/python pipeline/make_moods.py
-python3 pipeline/make_feed_sample.py                     # refresh the app's bundled sample
-
-npx supabase functions deploy vibe-search --remote=<your-project-ref> --yes
+pip install -r requirements.txt
+python pipeline/fetch_books.py && python pipeline/make_passages.py
+python pipeline/upload_to_supabase.py && python pipeline/pick_feed_cards.py
 ```
 
-The scored data is committed (`data/feed_cards.json`, `data/ai/*.jsonl`), so you can skip the
-overnight LLM steps and run only `pick_feed_cards.py` after uploading.
-
-**Deploy your own copy:** the workflow in `.github/workflows/deploy-web.yml` publishes the web app
-to GitHub Pages. Add the repo secrets `EXPO_PUBLIC_SUPABASE_URL` and
-`EXPO_PUBLIC_SUPABASE_ANON_KEY`, set Pages to "GitHub Actions", and add
-`https://<you>.github.io/<repo>/**` to Supabase's redirect URLs.
-
-| Folder | What's inside |
-|---|---|
-| `app/` | The Expo app (screens in `src/app/`, logic in `src/lib/`, UI in `src/components/`) |
-| `pipeline/` | Python scripts: fetch, split, embed, score, pick, upload |
-| `supabase/` | Database migrations and the `vibe-search` Edge Function |
-| `data/` | Book list, feed cards and the AI's saved results |
-| `docs/screenshots/` | Screenshots of every step |
-| `prototype/` | The first HTML prototype of the feed |
+The AI results are committed in `data/`, so the overnight model steps are optional.
