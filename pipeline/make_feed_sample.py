@@ -51,6 +51,7 @@ QUOTES = "\"“‘'"
 
 CARD_MIN_WORDS = 100  # card_text window size
 CARD_MAX_WORDS = 160
+MIN_END_WORDS = 4  # a card never ends on a scrap like "Hi!" or "No."
 
 # The smallest card we design for: an iPhone SE (375x667) at the app's 14 px
 # minimum Medium text size. Measured in the web build: the text box is 283 px
@@ -100,6 +101,12 @@ def is_complete(sentence: str) -> bool:
     line of dialogue ("I thought you—”). A dash outside quotes ("he cried out--")
     introduces speech, so it doesn't count."""
     return bool(re.search(r"([.!?][\"”’')\]]*|(—|--)[\"”’]+)$", sentence))
+
+
+def good_ending(sentence: str) -> bool:
+    """A sentence a card can end on: complete, and not a very short line
+    ("Hi!", "Yes, sir."), which reads like the card was cut off."""
+    return is_complete(sentence) and len(sentence.split()) >= MIN_END_WORDS
 
 
 def suspense(sentence: str, is_dialogue: bool) -> float:
@@ -165,7 +172,7 @@ def ending_choices(text: str, opening: bool) -> list[int]:
     total, choices = 0, []
     for j, (_, sentence) in enumerate(units):
         total += len(sentence.split())
-        if total >= CARD_MIN_WORDS and is_complete(sentence) and (not opening or total <= CARD_MAX_WORDS):
+        if total >= CARD_MIN_WORDS and good_ending(sentence) and (not opening or total <= CARD_MAX_WORDS):
             choices.append(j)
     return choices
 
@@ -204,7 +211,7 @@ def card_window(text: str, opening: bool, end_at: int | None = None) -> str:
             if total > CARD_MAX_WORDS:
                 break
             p_index, last = units[j]
-            if total < CARD_MIN_WORDS or not is_complete(last):
+            if total < CARD_MIN_WORDS or not good_ending(last):
                 continue
             if end_at is not None and j != end_at:
                 continue  # Step 5: the AI chose the sentence the card ends on
@@ -226,7 +233,12 @@ def card_window(text: str, opening: bool, end_at: int | None = None) -> str:
     if best is None and opening:
         return card_window(text, opening=False)  # the first lines are too long: use any window
     if best is None:
-        return text  # no window fits (e.g. very long sentences, or a short passage)
+        # No window fits (very long sentences, or a short passage): the whole
+        # passage, cut back to its last good ending if it ends on a scrap.
+        ends = [j for j, (_, s) in enumerate(units) if good_ending(s) and sum(words[: j + 1]) >= CARD_MIN_WORDS // 2]
+        if not ends or ends[-1] == len(units) - 1:
+            return text
+        best = (0, ends[-1])
 
     # Rebuild the text, joining sentences of the same paragraph with spaces.
     out, prev_para = "", None
@@ -246,8 +258,13 @@ def card_se_words(card_text: str, full_text: str, position: int) -> int:
 def ai_card_window(text: str, position: int, end_at: int | None) -> str:
     """The card ending on the AI's cliffhanger, unless that can't fit a small
     phone (only long sentences lead up to it): then the rule's window, if it
-    fits better."""
+    fits better. If the AI picked a very short line ("Hi!"), the card ends on
+    the last good sentence before it instead."""
     opening = position == 0
+    if end_at is not None:
+        _, units = sentence_units(text)
+        while end_at > 0 and end_at < len(units) and not good_ending(units[end_at][1]):
+            end_at -= 1
     ai = card_window(text, opening, end_at=end_at)
     ai_fit = card_se_words(ai, text, position)
     if ai_fit >= SE_TARGET_WORDS:

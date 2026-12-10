@@ -8,7 +8,15 @@ anything in Supabase's passage_ai), and for every book:
   3. rebuilds each card's card_text so it ENDS on the sentence the model chose
      as the cliffhanger (make_feed_sample.card_window(end_at=...) picks where
      it starts, with the same small-phone rules as before),
-  4. tops up with the old rule's picks if a book has fewer than 30 scored.
+  4. reserves up to 3 cozy cards per book where the book has them (hook-score
+     picking favours tense passages, which squeezed cozy out of the feed),
+  5. tops up with the old rule's picks if a book has fewer than 30 scored.
+
+Moods come from mood_tags.relative_moods (top 18% per mood), not the
+scorer's original fixed cut-off. Setup lines come from fix_setups.py's
+checked lines (data/ai/setups.jsonl) where a card has one; a card whose line
+failed the check twice gets none. Re-run fix_setups.py after this if the
+picks change, so new cards get checked lines too.
 
 Writes data/feed_cards.json (committed: upload_to_supabase.py and
 make_feed_sample.py use it), then updates Supabase: the chosen passages get
@@ -28,7 +36,9 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import fix_setups
 from make_feed_sample import ai_card_window, card_se_words, card_window, hook_score, pick_for_book, sentence_units
+from mood_tags import relative_moods
 from score_hooks import load_results
 from upload_to_supabase import ENV_FILE, Supabase, load_env
 
@@ -37,6 +47,8 @@ PASSAGES_JSON = ROOT / "data" / "passages.json"
 OUTPUT = ROOT / "data" / "feed_cards.json"
 
 CARDS_PER_BOOK = 30
+COZY_PER_BOOK = 3  # reserved cozy cards per book, if it has that many...
+COZY_MIN_HOOK = 5.0  # ...that are still decent hooks
 
 
 def cloud_results(db: Supabase | None) -> dict[str, dict]:
@@ -67,7 +79,9 @@ def pick(passages: list[dict], results: dict[str, dict]) -> dict[str, dict]:
 
     by_id = {p["id"]: p for p in passages}
     cards: dict[str, dict] = {}
-    stats = {"ai": 0, "rule": 0, "spoilers": 0}
+    tags = relative_moods(results)
+    checked = fix_setups.load_results()  # passage_id -> fact-checked setup line (or None: hidden)
+    stats = {"ai": 0, "rule": 0, "spoilers": 0, "cozy_swaps": 0}
     for gid, mine in sorted(by_book.items()):
         mine.sort(key=lambda p: p["position"])
         scored = [p for p in mine if p["id"] in results]
@@ -76,14 +90,27 @@ def pick(passages: list[dict], results: dict[str, dict]) -> dict[str, dict]:
         good.sort(key=lambda p: (-results[p["id"]]["hook_score"], -hook_score(p["text"])))
         chosen = good[:CARDS_PER_BOOK]
 
+        # Reserve cozy cards: swap the weakest non-cozy picks for the best cozy passages left over.
+        def cozy(p: dict) -> bool:
+            return "cozy" in tags.get(p["id"], [])
+        want = COZY_PER_BOOK - sum(map(cozy, chosen))
+        spare = [p for p in good[CARDS_PER_BOOK:] if cozy(p) and results[p["id"]]["hook_score"] >= COZY_MIN_HOOK]
+        for extra in spare[:max(0, want)]:
+            weakest = next((p for p in reversed(chosen) if not cozy(p)), None)
+            if weakest is None:
+                break
+            chosen.remove(weakest)
+            chosen.append(extra)
+            stats["cozy_swaps"] += 1
+
         for p in chosen:
             r = results[p["id"]]
             cards[p["id"]] = {
                 # Ends on the AI's cliffhanger (unless that can't fit a small phone).
                 "card_text": ai_card_window(p["text"], p["position"], ending_index(p["text"], r)),
                 "hook_score": r["hook_score"],
-                "setup": r["setup"],
-                "moods": r["moods"],
+                "setup": checked[p["id"]]["setup"] if p["id"] in checked else r["setup"],
+                "moods": tags.get(p["id"], []),
             }
         stats["ai"] += len(chosen)
 
@@ -104,7 +131,16 @@ def pick(passages: list[dict], results: dict[str, dict]) -> dict[str, dict]:
     print(f"{on_ai_end}/{stats['ai']} AI cards end on the AI's cliffhanger; iPhone SE: lowest {small[0]} words, "
           f"{sum(w >= 90 for w in small)}/{len(small)} cards at 90+")
     print(f"{len(cards)} cards: {stats['ai']} picked by AI score, {stats['rule']} by the old rule "
-          f"({stats['spoilers']} spoilers dropped)")
+          f"({stats['spoilers']} spoilers dropped, {stats['cozy_swaps']} swapped for cozy cards)")
+    counts: dict[str, int] = defaultdict(int)
+    for c in cards.values():
+        for m in c["moods"]:
+            counts[m] += 1
+    print(f"Setup lines: {sum(pid in checked for pid in cards)} fact-checked, "
+          f"{sum(pid in checked and checked[pid]['setup'] is None for pid in cards)} hidden, "
+          f"{sum(pid not in checked for pid in cards)} not checked yet")
+    print("Mood tags on cards: " + ", ".join(f"{m} {n}" for m, n in sorted(counts.items(), key=lambda kv: -kv[1]))
+          + f"; {sum(not c['moods'] for c in cards.values())} cards with no mood")
     return cards
 
 

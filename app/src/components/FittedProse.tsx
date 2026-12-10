@@ -39,7 +39,8 @@ type Props = {
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 
 export function FittedProse({ text, keepStart, prose, color, marginTop }: Props) {
-  const sentences = useMemo(() => splitSentences(text), [text]);
+  // Gutenberg writes a dash as "--": show a real em dash.
+  const sentences = useMemo(() => splitSentences(text.replace(/--/g, '—')), [text]);
   const [box, setBox] = useState(0); // height available for the text
   const [size, setSize] = useState(prose.size); // font size in use (may shrink)
   const [drop, setDrop] = useState(0); // how many sentences we're dropping now

@@ -27,6 +27,7 @@ from pathlib import Path
 import numpy as np
 
 from embed_passages import VECTOR_IDS, VECTORS, centre, corpus_mean, embed_texts, load_model, to_pgvector
+from mood_tags import relative_moods
 from upload_to_supabase import ENV_FILE, Supabase, load_env
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -61,16 +62,17 @@ MOODS = [
 
 
 def tagged_centroids() -> dict[str, np.ndarray]:
-    """Average vector of the passages the LLM tagged with each mood."""
+    """Average vector of the passages tagged with each mood (relative tags from the LLM ratings)."""
     if not (RESULTS.exists() and VECTORS.exists()):
         return {}
     ids = json.loads(VECTOR_IDS.read_text())
     vectors = np.load(VECTORS)
     index = {pid: i for i, pid in enumerate(ids)}
     rows = [json.loads(line) for line in RESULTS.read_text(encoding="utf-8").splitlines() if line.strip()]
+    tags = relative_moods({r["passage_id"]: r for r in rows})  # top 18% per mood, see mood_tags.py
     out = {}
     for mood_id, _, _ in MOODS:
-        members = [index[r["passage_id"]] for r in rows if mood_id in r["moods"] and r["passage_id"] in index]
+        members = [index[pid] for pid, moods in tags.items() if mood_id in moods and pid in index]
         if len(members) >= 10:  # too few tagged passages would be noise
             out[mood_id] = centre(vectors[members], corpus_mean()).mean(axis=0)
             print(f"  {mood_id:<13} {len(members):>4} tagged passages")
